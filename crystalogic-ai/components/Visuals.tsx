@@ -167,7 +167,7 @@ export const DiffusionVisual: React.FC = () => {
           
           {/* Layer 1: Input Noise */}
           <div className="relative w-10 h-32 bg-slate-50 border border-slate-300 rounded flex flex-col items-center justify-center gap-1 z-10 shadow-sm">
-             <div className="w-full h-full opacity-10 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+             <div className="w-full h-full opacity-10 bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.75%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.4%22/%3E%3C/svg%3E')]"></div>
              <span className="absolute -bottom-6 text-[9px] text-slate-500 font-mono font-bold">NOISE</span>
           </div>
 

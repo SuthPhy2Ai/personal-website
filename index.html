@@ -3,31 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tianhao Su - Physics & Deep Learning Research</title>
+    <meta name="description" content="Tianhao Su — Ph.D. Candidate in Materials Informatics at Shanghai University. Researching geometric deep learning, equivariant electronic structure (DeePAW), deep learning Hamiltonians (EPIC), and autonomous materials discovery.">
+    <title>Tianhao Su — Physics × Geometric Deep Learning</title>
     <style>
         :root {
-            --primary: #1a1a2e;
-            --secondary: #16213e;
+            --primary: #131626;
+            --secondary: #181d33;
+            --secondary-elevated: #1e2540;
             --accent: #0f4c75;
-            --highlight: #3282b8;
-            --text: #e8e8e8;
-            --text-muted: #a0a0a0;
-            --border: #2a2a3e;
+            --highlight: #38bdf8;
+            --highlight-soft: rgba(56, 189, 248, 0.12);
+            --highlight-border: rgba(56, 189, 248, 0.35);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.12);
+            --amber: #fbbf24;
+            --amber-soft: rgba(251, 191, 36, 0.12);
+            --text: #eef2ff;
+            --text-muted: #94a3b8;
+            --border: #28304d;
+            --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
         }
 
         /* Light Mode */
         body.light-mode {
-            --primary: #f5f5f5;
+            --primary: #f8fafc;
             --secondary: #ffffff;
-            --accent: #2196F3;
-            --highlight: #1976D2;
-            --text: #1a1a1a;
-            --text-muted: #666666;
-            --border: #e0e0e0;
+            --secondary-elevated: #f1f5f9;
+            --accent: #0369a1;
+            --highlight: #0284c7;
+            --highlight-soft: rgba(2, 132, 199, 0.09);
+            --highlight-border: rgba(2, 132, 199, 0.32);
+            --emerald: #059669;
+            --emerald-soft: rgba(5, 150, 105, 0.1);
+            --amber: #d97706;
+            --amber-soft: rgba(217, 119, 6, 0.1);
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --card-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
         }
 
         body.light-mode h1 {
-            background: linear-gradient(135deg, #1a1a1a 0%, #444444 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -47,11 +64,11 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif;
             background: var(--primary);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.65;
             min-height: 100vh;
         }
 
-        /* Grid background pattern */
+        /* Subtle crystallographic grid background */
         body::before {
             content: '';
             position: fixed;
@@ -60,34 +77,40 @@
             width: 100%;
             height: 100%;
             background-image:
-                linear-gradient(rgba(48, 130, 184, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(48, 130, 184, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px;
+                linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
             pointer-events: none;
             z-index: 0;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 60px 40px;
+            padding: 56px 40px 72px;
             position: relative;
             z-index: 1;
         }
 
         /* Header */
         header {
-            margin-bottom: 60px;
+            margin-bottom: 48px;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 40px;
+            padding-bottom: 36px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         h1 {
-            font-size: 3.5rem;
+            font-size: 3.4rem;
             font-weight: 300;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #e8e8e8 0%, #a0a0a0 100%);
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -95,18 +118,29 @@
 
         .title-accent {
             display: block;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--highlight);
-            font-weight: 400;
+            font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-top: 8px;
+            margin-top: 4px;
         }
 
-        /* Contact Links */
+        .affiliation-line {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-top: 4px;
+        }
+
+        .affiliation-line strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Contact & Profile Links */
         .contact-links {
             display: flex;
-            gap: 20px;
+            gap: 12px 22px;
             margin-top: 20px;
             flex-wrap: wrap;
         }
@@ -114,37 +148,76 @@
         .contact-link {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             transition: all 0.2s ease;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .contact-link:hover {
             color: var(--highlight);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .contact-link::before {
             content: '→';
             color: var(--highlight);
+            font-weight: 600;
+        }
+
+        /* Quick Section Jump Nav */
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .nav-pill {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--secondary);
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill:hover {
+            color: var(--highlight);
+            border-color: var(--highlight);
+            background: var(--highlight-soft);
         }
 
         /* Section styling */
         section {
-            margin-bottom: 60px;
+            margin-bottom: 64px;
+            scroll-margin-top: 88px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         h2 {
-            font-size: 1.4rem;
-            font-weight: 500;
+            font-size: 1.35rem;
+            font-weight: 600;
             color: var(--text);
-            margin-bottom: 24px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             position: relative;
-            padding-left: 20px;
+            padding-left: 18px;
         }
 
         h2::before {
@@ -156,28 +229,240 @@
             width: 4px;
             height: 20px;
             background: var(--highlight);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .section-subtitle a {
+            color: var(--highlight);
+            text-decoration: none;
+        }
+
+        .section-subtitle a:hover {
+            text-decoration: underline;
+        }
+
+        /* About + Highlights Two-Column Layout */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .about-prose {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
         .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
+            font-size: 1.02rem;
+            line-height: 1.75;
             color: var(--text-muted);
-            max-width: 800px;
+        }
+
+        .about-text strong {
+            color: var(--text);
+        }
+
+        /* Recent News / Highlights Box */
+        .highlights-box {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px 24px;
+        }
+
+        .highlights-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--highlight);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .news-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .news-item {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 12px;
+            font-size: 0.89rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .news-date {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 0.78rem;
+            color: var(--highlight);
+            background: var(--highlight-soft);
+            border: 1px solid var(--highlight-border);
+            border-radius: 4px;
+            padding: 2px 6px;
+            text-align: center;
+            height: fit-content;
+            margin-top: 2px;
+        }
+
+        .news-content strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .news-content a {
+            color: var(--highlight);
+            text-decoration: none;
+        }
+
+        .news-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Academic Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-2px);
+        }
+
+        .metric-value {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--highlight);
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .metric-sub {
+            font-size: 0.75rem;
+            color: var(--emerald);
+            margin-top: 4px;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+        }
+
+        /* Citation Chart */
+        .citation-chart {
+            padding: 24px 24px 20px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .chart-title {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            text-align: center;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 225px;
+            gap: 12px;
+            padding: 0 12px;
+        }
+
+        .bar-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 52px;
+            max-width: 100%;
+            background: linear-gradient(180deg, var(--highlight) 0%, rgba(56, 189, 248, 0.55) 100%);
+            border-radius: 4px 4px 0 0;
+            transition: all 0.3s ease;
+            min-height: 4px;
+        }
+
+        .bar.bar-current {
+            background: linear-gradient(180deg, var(--emerald) 0%, var(--highlight) 100%);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+        }
+
+        .bar:hover {
+            filter: brightness(1.15);
+            transform: scaleY(1.02);
+            transform-origin: bottom;
+        }
+
+        .bar-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+        }
+
+        .bar-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
         }
 
         /* Research grid */
         .research-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin-top: 30px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
         }
 
         .research-item {
             background: var(--secondary);
             border: 1px solid var(--border);
-            padding: 28px;
-            transition: all 0.3s ease;
+            border-radius: 10px;
+            padding: 26px;
+            transition: all 0.28s ease;
             position: relative;
             overflow: hidden;
         }
@@ -197,341 +482,532 @@
 
         .research-item:hover {
             border-color: var(--highlight);
-            transform: translateY(-4px);
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow);
         }
 
         .research-item:hover::before {
             transform: scaleX(1);
         }
 
-        .research-item h3 {
-            font-size: 1.2rem;
-            font-weight: 500;
+        .research-tag {
+            display: inline-block;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 0.74rem;
+            color: var(--highlight);
+            background: var(--highlight-soft);
+            padding: 3px 9px;
+            border-radius: 4px;
             margin-bottom: 12px;
+        }
+
+        .research-item h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
             color: var(--text);
         }
 
         .research-item p {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 0.93rem;
+            line-height: 1.65;
         }
 
-        /* Publications/Projects section */
+        .research-item p strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Selected / Featured Publications */
+        .featured-publications {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 44px;
+        }
+
+        .pub-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.28s ease;
+            position: relative;
+        }
+
+        .pub-card:hover {
+            border-color: var(--highlight);
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .pub-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .venue-badge {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--highlight);
+            background: var(--highlight-soft);
+            border: 1px solid var(--highlight-border);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .role-badge {
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 0.73rem;
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .pub-card-title {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            line-height: 1.42;
+        }
+
+        .pub-card-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .pub-card-title a:hover {
+            color: var(--highlight);
+        }
+
+        .pub-card-authors {
+            color: var(--text-muted);
+            font-size: 0.87rem;
+            margin-bottom: 10px;
+        }
+
+        .author-self {
+            color: var(--highlight);
+            font-weight: 600;
+        }
+
+        .pub-card-abstract {
+            color: var(--text-muted);
+            font-size: 0.89rem;
+            line-height: 1.62;
+            margin-bottom: 16px;
+        }
+
+        .pub-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pub-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text);
+            background: var(--secondary-elevated);
+            border: 1px solid var(--border);
+            padding: 4px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .pub-link-btn:hover {
+            color: var(--highlight);
+            border-color: var(--highlight);
+            background: var(--highlight-soft);
+        }
+
+        /* Full Publications Filter & List */
+        .all-pubs-wrapper {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 26px 28px;
+        }
+
+        .all-pubs-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .all-pubs-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--highlight);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--highlight);
+            border-color: var(--highlight);
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        body.light-mode .filter-btn.active {
+            color: #ffffff;
+        }
+
+        .pub-search {
+            background: var(--primary);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            min-width: 200px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .pub-search:focus {
+            border-color: var(--highlight);
+        }
+
         .publication-list {
             list-style: none;
-            margin-top: 20px;
         }
 
         .publication-item {
-            padding: 20px 0;
+            padding: 15px 0;
             border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
         }
 
         .publication-item:last-child {
             border-bottom: none;
         }
 
+        .publication-item.hidden-item {
+            display: none;
+        }
+
+        .pub-main {
+            flex: 1;
+        }
+
         .pub-title {
             color: var(--text);
             font-weight: 500;
-            margin-bottom: 8px;
-            font-size: 1.05rem;
+            margin-bottom: 5px;
+            font-size: 0.98rem;
+            line-height: 1.45;
+        }
+
+        .pub-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .pub-title a:hover {
+            color: var(--highlight);
         }
 
         .pub-meta {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.86rem;
+            line-height: 1.5;
         }
 
-        /* Featured publication cards with images */
-        .featured-publications {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-            margin-bottom: 50px;
+        .pub-venue {
+            color: var(--text);
+            font-style: italic;
         }
 
-        .pub-card {
-            background: var(--secondary);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .pub-card:hover {
-            border-color: var(--highlight);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-        }
-
-        .pub-card-image {
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-            background: var(--primary);
+        .pub-badges-right {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+            flex-shrink: 0;
+            margin-top: 2px;
         }
 
-        .pub-card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .pub-card-content {
-            padding: 24px;
-        }
-
-        .pub-card-title {
-            font-size: 1.15rem;
-            font-weight: 500;
-            color: var(--text);
-            margin-bottom: 10px;
-            line-height: 1.4;
-        }
-
-        .pub-card-authors {
-            color: var(--highlight);
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-        }
-
-        .pub-card-abstract {
+        .year-pill {
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            margin-top: 12px;
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .cite-pill {
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 0.74rem;
+            color: var(--amber);
+            background: var(--amber-soft);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .expand-pubs-wrap {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .expand-pubs-btn {
+            background: var(--secondary-elevated);
+            border: 1px solid var(--highlight-border);
+            color: var(--highlight);
+            padding: 9px 22px;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .expand-pubs-btn:hover {
+            background: var(--highlight);
+            color: #0f172a;
+        }
+
+        body.light-mode .expand-pubs-btn:hover {
+            color: #ffffff;
+        }
+
+        /* Interactive Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .tool-card {
+            background: linear-gradient(145deg, var(--secondary) 0%, var(--highlight-soft) 100%);
+            border: 1px solid var(--highlight-border);
+            border-radius: 12px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.28s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow);
+            border-color: var(--highlight);
+        }
+
+        .tool-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tool-card-badge {
+            display: inline-block;
+            background: var(--highlight);
+            color: #0f172a;
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        body.light-mode .tool-card-badge {
+            color: #ffffff;
+        }
+
+        .tool-card-badge.badge-emerald {
+            background: var(--emerald);
+            color: #052e16;
+        }
+
+        body.light-mode .tool-card-badge.badge-emerald {
+            color: #ffffff;
+        }
+
+        .tool-card-badge.badge-muted {
+            background: var(--secondary-elevated);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .tool-note {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+        }
+
+        .tool-card h3 {
+            font-size: 1.22rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .tool-card p {
+            color: var(--text-muted);
+            font-size: 0.91rem;
+            line-height: 1.62;
+            margin-bottom: 18px;
+        }
+
+        .tool-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .tool-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--highlight);
+            color: #0f172a;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        body.light-mode .tool-card-btn {
+            color: #ffffff;
+        }
+
+        .tool-card-btn:hover {
+            filter: brightness(1.1);
+            transform: translateX(2px);
+        }
+
+        .tool-card-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.83rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .tool-card-btn-secondary:hover {
+            border-color: var(--highlight);
+            color: var(--highlight);
         }
 
         /* Skills tags */
         .skills-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 24px;
+            gap: 11px;
         }
 
         .skill-tag {
-            background: transparent;
+            background: var(--secondary);
             border: 1px solid var(--border);
             color: var(--text-muted);
-            padding: 8px 16px;
-            font-size: 0.9rem;
-            font-weight: 400;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 0.86rem;
             transition: all 0.2s ease;
-            font-family: 'Courier New', monospace;
-        }
-
-        /* Academic Metrics */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin-top: 24px;
-        }
-
-        .metric-card {
-            background: var(--secondary);
-            border: 1px solid var(--border);
-            padding: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .metric-card:hover {
-            border-color: var(--highlight);
-            transform: translateY(-2px);
-        }
-
-        .metric-value {
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--highlight);
-            margin-bottom: 8px;
-        }
-
-        .metric-label {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Citation Chart */
-        .citation-chart {
-            margin-top: 30px;
-            padding: 20px;
-            background: var(--secondary);
-            border: 1px solid var(--border);
-        }
-
-        .chart-title {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .chart-bars {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            height: 200px;
-            gap: 10px;
-            padding: 0 10px;
-        }
-
-        .bar-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .bar {
-            width: 50px;
-            background: var(--highlight);
-            transition: all 0.3s ease;
-            position: relative;
-            min-height: 5px;
-        }
-
-        .bar:hover {
-            background: rgba(50, 130, 184, 0.8);
-        }
-
-        .bar-value {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .bar-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
+            font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace;
         }
 
         .skill-tag:hover {
             border-color: var(--highlight);
             color: var(--highlight);
-            background: rgba(50, 130, 184, 0.1);
+            background: var(--highlight-soft);
         }
 
-        /* Interactive Tools Card */
-        .tool-card {
-            background: linear-gradient(135deg, var(--secondary) 0%, rgba(50, 130, 184, 0.15) 100%);
-            border: 2px solid var(--highlight);
-            border-radius: 12px;
-            padding: 32px;
-            text-decoration: none;
-            display: block;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tool-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(50, 130, 184, 0.1) 0%, transparent 50%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(50, 130, 184, 0.3);
-            border-color: var(--text);
-        }
-
-        .tool-card:hover::before {
-            opacity: 1;
-        }
-
-        .tool-card-badge {
-            display: inline-block;
-            background: var(--highlight);
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 16px;
-        }
-
-        .tool-card h3 {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--text);
-        }
-
-        .tool-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .tool-card-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--highlight);
-            color: var(--primary);
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-
-        .tool-card:hover .tool-card-btn {
-            background: var(--text);
-            transform: translateX(4px);
-        }
-
-        .tool-card-btn::after {
-            content: '→';
-            transition: transform 0.2s ease;
-        }
-
-        .tool-card:hover .tool-card-btn::after {
-            transform: translateX(4px);
-        }
-
-        /* Back to Top Button */
+        /* Floating Controls */
         .back-to-top {
             position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 50px;
-            height: 50px;
+            bottom: 36px;
+            right: 36px;
+            width: 46px;
+            height: 46px;
             background: var(--highlight);
-            color: var(--primary);
+            color: #0f172a;
             border: none;
             border-radius: 50%;
             cursor: pointer;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             z-index: 1000;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        body.light-mode .back-to-top {
+            color: #ffffff;
         }
 
         .back-to-top.visible {
@@ -540,17 +1016,16 @@
         }
 
         .back-to-top:hover {
-            background: var(--text);
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            filter: brightness(1.1);
         }
 
-        /* Theme Toggle */
         .theme-toggle {
             position: fixed;
-            top: 40px;
-            right: 40px;
-            width: 50px;
-            height: 50px;
+            top: 32px;
+            right: 36px;
+            width: 46px;
+            height: 46px;
             background: var(--secondary);
             border: 1px solid var(--border);
             border-radius: 50%;
@@ -560,7 +1035,7 @@
             justify-content: center;
             transition: all 0.3s ease;
             z-index: 1000;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
         }
 
         .theme-toggle:hover {
@@ -570,55 +1045,90 @@
 
         /* Footer */
         footer {
-            margin-top: 80px;
-            padding-top: 30px;
+            margin-top: 72px;
+            padding-top: 28px;
             border-top: 1px solid var(--border);
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.86rem;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container {
-                padding: 40px 24px;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .research-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Subtle accent animations */
+        /* Subtle ambient glow */
         @keyframes pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.6; }
+            0%, 100% { opacity: 0.28; }
+            50% { opacity: 0.55; }
         }
 
         .accent-dot {
             position: fixed;
-            width: 300px;
-            height: 300px;
+            width: 340px;
+            height: 340px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(50, 130, 184, 0.15), transparent 70%);
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
             pointer-events: none;
             z-index: 0;
             animation: pulse 8s ease-in-out infinite;
         }
 
         .accent-dot:nth-child(1) {
-            top: 10%;
-            right: 10%;
+            top: 8%;
+            right: 8%;
         }
 
         .accent-dot:nth-child(2) {
-            bottom: 20%;
-            left: 5%;
+            bottom: 16%;
+            left: 4%;
             animation-delay: 4s;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-layout,
+            .research-grid,
+            .featured-publications {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 36px 20px 56px;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .theme-toggle {
+                top: 18px;
+                right: 18px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 42px;
+                height: 42px;
+            }
+
+            .publication-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .bar {
+                width: 34px;
+            }
         }
     </style>
 </head>
@@ -628,407 +1138,764 @@
 
     <div class="container">
         <header>
-            <h1>Tianhao Su</h1>
-            <span class="title-accent">Physics × Deep Learning Research</span>
-            <div class="contact-links">
-                <a href="mailto:thsu0407@gmail.com" class="contact-link">thsu0407@gmail.com</a>
-                <a href="https://github.com/SuthPhy2Ai" target="_blank" class="contact-link">GitHub</a>
-                <a href="https://scholar.google.com" target="_blank" class="contact-link">Google Scholar</a>
+            <div class="header-top">
+                <h1>Tianhao Su</h1>
+                <span class="title-accent">Physics × Geometric Deep Learning · AI for Materials Science</span>
+                <p class="affiliation-line">
+                    <strong>Ph.D. Candidate in Materials Informatics</strong> · Materials Genome Institute (MGI), Shanghai University
+                </p>
             </div>
+
+            <div class="contact-links">
+                <a href="mailto:sutianhao@shu.edu.cn" class="contact-link">sutianhao@shu.edu.cn</a>
+                <a href="mailto:thsu0407@gmail.com" class="contact-link">thsu0407@gmail.com</a>
+                <a href="https://scholar.google.com/citations?user=bsRniFcAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener" class="contact-link">Google Scholar</a>
+                <a href="https://github.com/SuthPhy2Ai" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+                <a href="https://orcid.org/0000-0003-3092-2535" target="_blank" rel="noopener" class="contact-link">ORCID</a>
+                <a href="https://deepaw.tech" target="_blank" rel="noopener" class="contact-link">DeePAW Cloud</a>
+            </div>
+
+            <nav class="section-nav" aria-label="Section navigation">
+                <a href="#about" class="nav-pill">About &amp; News</a>
+                <a href="#metrics" class="nav-pill">Metrics</a>
+                <a href="#research" class="nav-pill">Research Pillars</a>
+                <a href="#featured-publications-section" class="nav-pill">Publications (40)</a>
+                <a href="#tools" class="nav-pill">Interactive Tools</a>
+                <a href="#expertise" class="nav-pill">Expertise</a>
+            </nav>
         </header>
 
-        <section>
-            <h2>About</h2>
-            <p class="about-text">
-                Hi! I'm a PhD candidate at Shanghai University, where I spend my days teaching computers to understand crystals
-                (yes, they're surprisingly stubborn learners). Here's what I'm up to:
-            </p>
-            <p class="about-text">
-                🔬 <strong>The Mission:</strong> Bridging physics and AI to discover new materials faster than traditional methods.
-                Think of it as giving scientists a crystal ball (pun intended) to predict material properties before spending months in the lab.
-            </p>
-            <p class="about-text">
-                🧠 <strong>The Approach:</strong> I build graph neural networks that actually understand crystallographic symmetries—not just
-                memorizing patterns like a parrot, but genuinely learning the physics. It's like teaching AI to think like a physicist,
-                minus the coffee addiction.
-            </p>
-            <p class="about-text">
-                🎯 <strong>The Goal:</strong> Autonomous materials discovery. Imagine AI exploring vast chemical spaces to find
-                next-generation superconductors, batteries, or catalysts while you sleep. We're not quite there yet, but we're getting close!
-            </p>
-            <p class="about-text">
-                📚 <strong>The Background:</strong> Master's in Physics + current PhD in Materials Informatics = the perfect excuse to
-                combine quantum mechanics, machine learning, and way too many Python scripts.
-            </p>
+        <section id="about">
+            <div class="section-header">
+                <h2>About</h2>
+            </div>
+            <div class="about-layout">
+                <div class="about-prose">
+                    <p class="about-text">
+                        Hi! I'm a Ph.D. candidate in Materials Informatics at <strong>Shanghai University</strong>, working at the intersection of condensed-matter physics, first-principles calculations, and geometric deep learning—teaching computers to understand crystals (yes, they're still stubborn learners, though symmetry helps a lot).
+                    </p>
+                    <p class="about-text">
+                        🔬 <strong>The Mission:</strong> Bridging quantum mechanics and AI to accelerate electronic-structure modeling and materials discovery—giving scientists a physics-grounded "crystal ball" before spending months in wet labs or burning millions of DFT core-hours.
+                    </p>
+                    <p class="about-text">
+                        🧠 <strong>The Approach:</strong> I design symmetry-aware and <strong>SE(3)/O(3)/SU(2)-equivariant neural networks</strong> that respect crystallographic groups, PAW electronic structure, and differential conservation laws—paired with rigorous epistemic uncertainty diagnostics rather than black-box curve fitting.
+                    </p>
+                    <p class="about-text">
+                        🎯 <strong>The Goal:</strong> Closed-loop autonomous materials discovery—spanning universal charge-density &amp; Hamiltonian foundation models, crystal generation, diffraction reconstruction, and retrosynthetic planning.
+                    </p>
+                </div>
+
+                <aside class="highlights-box" aria-label="Recent highlights">
+                    <div class="highlights-title">
+                        <span>Recent Highlights</span>
+                        <span>2025 – 2026</span>
+                    </div>
+                    <ul class="news-list">
+                        <li class="news-item">
+                            <span class="news-date">2026.12</span>
+                            <div class="news-content">Multi-route high-throughput 2D materials discovery over 143k bulk crystals published in <strong>Digital Discovery</strong>.</div>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2026.11</span>
+                            <div class="news-content">First-author paper on epistemic uncertainty diagnostics for deep learning Hamiltonians published in <strong>Nanoscale</strong> (<a href="https://github.com/SuthPhy2Ai/EPIC" target="_blank" rel="noopener">EPIC</a>), alongside cross-modal work function learning in <strong>Advanced Science</strong>.</div>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2026.10</span>
+                            <div class="news-content">First-author retrosynthesis framework <strong>CLRe</strong> published in <strong>Advanced Science</strong>.</div>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2026.09</span>
+                            <div class="news-content">Released first-principles Hirshfeld &amp; iterative-Hirshfeld dataset for 5,080 inorganic crystals in <strong>Data in Brief</strong>.</div>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2026.03</span>
+                            <div class="news-content">Released <strong>DeePAW</strong> (<a href="https://arxiv.org/abs/2603.18650" target="_blank" rel="noopener">arXiv:2603.18650</a> &amp; <a href="https://deepaw.tech" target="_blank" rel="noopener">deepaw.tech</a>) for universal 3D PAW charge-density and orbital-free <em>ab initio</em> prediction.</div>
+                        </li>
+                        <li class="news-item">
+                            <span class="news-date">2026.02</span>
+                            <div class="news-content"><strong>XCCP</strong> (KAN-enhanced contrastive XRD crystal identification) published in <strong>npj Computational Materials</strong>.</div>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
         </section>
 
-        <section>
-            <h2>Academic Metrics</h2>
+        <section id="metrics">
+            <div class="section-header">
+                <h2>Academic Metrics</h2>
+                <span class="section-subtitle">Synced with <a href="https://scholar.google.com/citations?user=bsRniFcAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar ↗</a> (Dec 2026)</span>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">276</div>
+                    <div class="metric-label">Total Citations</div>
+                    <div class="metric-sub">275 since 2021</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">150</div>
+                    <div class="metric-label">2026 Citations</div>
+                    <div class="metric-sub">+100% YoY vs 2025</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">9</div>
+                    <div class="metric-label">h-index</div>
+                    <div class="metric-sub">i10-index: 9</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">40</div>
+                    <div class="metric-label">Publications</div>
+                    <div class="metric-sub">21 works in 2026</div>
+                </div>
+            </div>
+
             <div class="citation-chart">
-                <div class="chart-title">Citations per Year</div>
+                <div class="chart-title">Citations per Year (2021 – 2026)</div>
                 <div class="chart-bars">
                     <div class="bar-container">
                         <div class="bar-value">1</div>
-                        <div class="bar" style="height: 5px;"></div>
+                        <div class="bar" style="height: 4px;"></div>
                         <div class="bar-label">2021</div>
                     </div>
                     <div class="bar-container">
-                        <div class="bar-value">8</div>
-                        <div class="bar" style="height: 18px;"></div>
+                        <div class="bar-value">9</div>
+                        <div class="bar" style="height: 12px;"></div>
                         <div class="bar-label">2022</div>
                     </div>
                     <div class="bar-container">
                         <div class="bar-value">10</div>
-                        <div class="bar" style="height: 22px;"></div>
+                        <div class="bar" style="height: 14px;"></div>
                         <div class="bar-label">2023</div>
                     </div>
                     <div class="bar-container">
-                        <div class="bar-value">23</div>
-                        <div class="bar" style="height: 52px;"></div>
+                        <div class="bar-value">24</div>
+                        <div class="bar" style="height: 30px;"></div>
                         <div class="bar-label">2024</div>
                     </div>
                     <div class="bar-container">
-                        <div class="bar-value">89</div>
-                        <div class="bar" style="height: 200px;"></div>
+                        <div class="bar-value">75</div>
+                        <div class="bar" style="height: 92px;"></div>
                         <div class="bar-label">2025</div>
                     </div>
                     <div class="bar-container">
-                        <div class="bar-value">4</div>
-                        <div class="bar" style="height: 9px;"></div>
+                        <div class="bar-value">150</div>
+                        <div class="bar bar-current" style="height: 184px;"></div>
                         <div class="bar-label">2026</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section>
-            <h2>Research Areas</h2>
-            <div class="research-grid">
-                <div class="research-item">
-                    <h3>Machine Learning for Materials Science</h3>
-                    <p>Developing AI-driven approaches for crystal structure prediction, materials property prediction, and accelerated materials discovery using deep learning and active learning strategies.</p>
-                </div>
-                <div class="research-item">
-                    <h3>Graph Neural Networks for Crystals</h3>
-                    <p>Creating specialized GNN architectures like ASUGNN for crystal property prediction, incorporating crystallographic symmetries and geometric features into neural network designs.</p>
-                </div>
-                <div class="research-item">
-                    <h3>Physics-guided Deep Learning</h3>
-                    <p>Integrating physical laws and domain knowledge into neural networks for structure reconstruction from diffraction patterns, learning physics laws, and computational materials design.</p>
-                </div>
+        <section id="research">
+            <div class="section-header">
+                <h2>Research Pillars</h2>
             </div>
-        </section>
-
-        <section>
-            <h2>Interactive Tools</h2>
             <div class="research-grid">
-                <a href="e3nn-viz/" class="tool-card">
-                    <span class="tool-card-badge">Live Demo</span>
-                    <h3>E3NN Spherical Harmonics Visualizer</h3>
-                    <p>Interactive 3D visualization of spherical harmonics used in E(3)-equivariant neural networks. Explore different angular momentum quantum numbers (l) and magnetic quantum numbers (m) with real-time rendering.</p>
-                    <span class="tool-card-btn">Launch Tool</span>
-                </a>
-                <a href="deepaw/" class="tool-card">
-                    <span class="tool-card-badge">Live Demo</span>
-                    <h3>DeePAW - Charge Density Predictor</h3>
-                    <p>Advanced charge density prediction using Projector Augmented Wave (PAW) method integrated with E(3)-equivariant neural networks. Generate high-fidelity representations of crystalline structures with sub-angstrom resolution.</p>
-                    <span class="tool-card-btn">Launch Tool</span>
-                </a>
-                <a href="diffraction/" class="tool-card">
-                    <span class="tool-card-badge">Live Demo</span>
-                    <h3>Diffraction - Vectorized Matter</h3>
-                    <p>AI-powered image editing interface combining XRD diffraction aesthetics with vector database abstractions. Transform and manipulate images using advanced AI models with a cyber-physical design inspired by crystallographic analysis.</p>
-                    <span class="tool-card-btn">Launch Tool</span>
-                </a>
-                <a href="crystalogic-ai/" class="tool-card">
-                    <span class="tool-card-badge">Live Demo</span>
-                    <h3>CrystaLogic AI</h3>
-                    <p>A next-generation crystal structure generation and editing platform powered by Deep Learning and Gemini 2.5 Flash Image. Design, visualize, and manipulate crystal structures with AI-assisted tools for materials discovery.</p>
-                    <span class="tool-card-btn">Launch Tool</span>
-                </a>
-                <a href="neurocell/" class="tool-card">
-                    <span class="tool-card-badge">Live Demo</span>
-                    <h3>NeuroCell: Bio-Digital Interface</h3>
-                    <p>A visually immersive application merging the microscopic organic world with neural network aesthetics. Features AI-powered image generation and intelligent chat capabilities.</p>
-                    <span class="tool-card-btn">Launch Tool</span>
-                </a>
+                <div class="research-item">
+                    <span class="research-tag">Equivariant Electronic Structure</span>
+                    <h3>Charge Density, Hamiltonians &amp; Uncertainty</h3>
+                    <p>Building SE(3)/O(3)/SU(2)-equivariant architectures for 3D PAW charge density prediction (<strong>DeePAW</strong>), spin-crossover PES, deep learning Hamiltonians, and energy-propagated epistemic uncertainty quantification (<strong>EPIC</strong>).</p>
+                </div>
+                <div class="research-item">
+                    <span class="research-tag">Crystallographic Symmetry &amp; Generation</span>
+                    <h3>Generative &amp; Symmetry-Aware Crystal Modeling</h3>
+                    <p>Encoding space groups, Wyckoff positions, and asymmetric units (ASU) into crystal generative models and flow/graph architectures (<strong>CGWGAN</strong>, <strong>ASUGNN</strong>, <strong>AtomicFlow</strong>) for inverse materials design.</p>
+                </div>
+                <div class="research-item">
+                    <span class="research-tag">Multimodal Physics Pretraining</span>
+                    <h3>Diffraction Reconstruction &amp; KAN Contrastive Learning</h3>
+                    <p>Bridging experimental diffraction observables and electronic landscapes with atomic structures via twin-tower reconstruction (<strong>DD2D</strong>, <strong>CPICANN</strong>) and Kolmogorov–Arnold contrastive pretraining (<strong>XCCP</strong>, <strong>KCCP</strong>).</p>
+                </div>
+                <div class="research-item">
+                    <span class="research-tag">Autonomous Discovery</span>
+                    <h3>Active Learning, Retrosynthesis &amp; Physics Agents</h3>
+                    <p>Accelerating experimental and computational discovery across alloys, electrocatalysts, nanozymes, one-step chemical retrosynthesis (<strong>CLRe</strong>), and LLM-driven symbolic constitutive law discovery.</p>
+                </div>
             </div>
         </section>
 
         <section id="featured-publications-section">
-            <h2>Featured Publications</h2>
+            <div class="section-header">
+                <h2>Selected Publications</h2>
+                <span class="section-subtitle">Representative first-author &amp; core AI4Science works</span>
+            </div>
+
             <div class="featured-publications">
-                <!-- DD2D Paper 2025 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/dd2d_2025.jpg" alt="DD2D Framework">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Physics-guided deep learning strategy for 2D structure reconstruction from diffraction patterns</div>
-                        <div class="pub-card-authors">Fu, R., Su, T., Li, M., Wu, Y., et al. (2025)</div>
-                        <div class="pub-card-abstract">
-                            Introduced DD2D, a physics-guided deep learning method that predicts 2D structures directly from diffraction patterns.
-                            The model employs a twin-tower framework with crystallographic geometric encoder and site texture encoder,
-                            achieving 99.0% prediction accuracy with robust anti-interference capabilities and reliable interpretability.
+                <!-- DeePAW 2026 -->
+                <article class="pub-card">
+                    <div>
+                        <div class="pub-card-top">
+                            <span class="venue-badge">arXiv · Universal OF-DFT</span>
+                            <span class="role-badge">2026 · First Author</span>
                         </div>
+                        <h3 class="pub-card-title">
+                            <a href="https://arxiv.org/abs/2603.18650" target="_blank" rel="noopener">DeePAW: A universal machine learning model for orbital-free ab initio calculations</a>
+                        </h3>
+                        <div class="pub-card-authors">
+                            <span class="author-self">Tianhao Su</span>, Shunbo Hu, Yue Wu, Runhai Ouyang, Xitao Wang, Musen Li, Jeffrey Reimers, Tong-Yi Zhang
+                        </div>
+                        <p class="pub-card-abstract">
+                            Presents a universal SE(3)-equivariant dual-message-passing model predicting sub-angstrom 3D PAW electron charge densities and crystal formation energies across the periodic table, generalizing zero-shot from bulk crystals to 2D sheets, 1D nanotubes, and defects.
+                        </p>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2603.18650" target="_blank" rel="noopener" class="pub-link-btn">arXiv ↗</a>
+                        <a href="https://deepaw.tech" target="_blank" rel="noopener" class="pub-link-btn">Cloud Platform ↗</a>
+                        <a href="https://github.com/SuthPhy2Ai/DeeeeePAW" target="_blank" rel="noopener" class="pub-link-btn">GitHub ↗</a>
+                        <a href="https://suthphy2ai.github.io/DeeeeePAW" target="_blank" rel="noopener" class="pub-link-btn">Docs ↗</a>
+                        <a href="https://zenodo.org/records/18311602" target="_blank" rel="noopener" class="pub-link-btn">Zenodo Weights ↗</a>
+                    </div>
+                </article>
+
+                <!-- Nanoscale 2026 Epistemic Uncertainty -->
+                <article class="pub-card">
+                    <div>
+                        <div class="pub-card-top">
+                            <span class="venue-badge">Nanoscale (RSC)</span>
+                            <span class="role-badge">2026 · First Author</span>
+                        </div>
+                        <h3 class="pub-card-title">
+                            <a href="https://pubs.rsc.org/nr/article-pdf/18/44/24255/14983588/d6nr02280d.pdf" target="_blank" rel="noopener">Epistemic uncertainty as a diagnostic probe for deep learning Hamiltonians</a>
+                        </h3>
+                        <div class="pub-card-authors">
+                            <span class="author-self">Tianhao Su</span>, Zeyun Gao, Shunbo Hu, Tong-Yi Zhang
+                        </div>
+                        <p class="pub-card-abstract">
+                            Establishes epistemic uncertainty quantification as a rigorous, label-free diagnostic probe to map the physical applicability domain, out-of-distribution failure modes, and electronic observable reliability of equivariant deep learning Hamiltonians.
+                        </p>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://pubs.rsc.org/nr/article-pdf/18/44/24255/14983588/d6nr02280d.pdf" target="_blank" rel="noopener" class="pub-link-btn">Paper ↗</a>
+                        <a href="https://github.com/SuthPhy2Ai/EPIC" target="_blank" rel="noopener" class="pub-link-btn">EPIC UQ Repo ↗</a>
+                    </div>
+                </article>
+
+                <!-- CLRe Advanced Science 2026 -->
+                <article class="pub-card">
+                    <div>
+                        <div class="pub-card-top">
+                            <span class="venue-badge">Advanced Science</span>
+                            <span class="role-badge">2026 · First Author</span>
+                        </div>
+                        <h3 class="pub-card-title">
+                            <a href="https://doi.org/10.1002/advs.76827" target="_blank" rel="noopener">CLRe: A Synergistic Dual‐Engine Framework for One‐Step Retrosynthesis Prediction</a>
+                        </h3>
+                        <div class="pub-card-authors">
+                            <span class="author-self">Tianhao Su</span>, Xitao Wang, Musen Li, Guanhua Qin, Shunbo Hu, Tong-Yi Zhang
+                        </div>
+                        <p class="pub-card-abstract">
+                            Unifies self-supervised curriculum learning with topological buffering and a label-free contrastive metric to resolve complex reaction center ambiguity and elevate one-step chemical retrosynthesis accuracy.
+                        </p>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1002/advs.76827" target="_blank" rel="noopener" class="pub-link-btn">DOI / Paper ↗</a>
+                    </div>
+                </article>
+
+                <!-- XCCP npj Comput Mater 2026 -->
+                <article class="pub-card">
+                    <div>
+                        <div class="pub-card-top">
+                            <span class="venue-badge">npj Computational Materials</span>
+                            <span class="role-badge">2026 · Core Co-Author</span>
+                        </div>
+                        <h3 class="pub-card-title">
+                            <a href="https://www.nature.com/articles/s41524-026-02015-y" target="_blank" rel="noopener">KAN-enhanced contrastive learning: the accelerator of crystal structure identification from XRD patterns</a>
+                        </h3>
+                        <div class="pub-card-authors">
+                            Chenlei Xu, <span class="author-self">Tianhao Su</span>, Jie Xiong, Yue Wu, Shuya Dong, Tian Jiang, Mengwei He, Shuai Chen, Tong-Yi Zhang
+                        </div>
+                        <p class="pub-card-abstract">
+                            Introduces XRD-Crystal Contrastive Pretraining (XCCP), aligning powder XRD spectra with 3D crystal graphs via a dual-expert diffraction encoder and a Kolmogorov–Arnold Network (KAN) projection head focused on physical Bragg reflections.
+                        </p>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://www.nature.com/articles/s41524-026-02015-y" target="_blank" rel="noopener" class="pub-link-btn">Nature Portfolio ↗</a>
+                    </div>
+                </article>
+
+                <!-- DD2D Comm Phys 2025 -->
+                <article class="pub-card">
+                    <div>
+                        <div class="pub-card-top">
+                            <span class="venue-badge">Communications Physics</span>
+                            <span class="role-badge">2025 · Core Co-Author</span>
+                        </div>
+                        <h3 class="pub-card-title">
+                            <a href="https://doi.org/10.1038/s42005-025-02152-8" target="_blank" rel="noopener">Physics-guided deep learning strategy for 2D structure reconstruction from diffraction patterns</a>
+                        </h3>
+                        <div class="pub-card-authors">
+                            Rong Fu, <span class="author-self">Tianhao Su</span>, Musen Li, Yue Wu, Runhai Ouyang, Danica Solina, Michael Cortie, Tong-Yi Zhang, Shunbo Hu, Zhongming Ren
+                        </div>
+                        <p class="pub-card-abstract">
+                            Proposes DD2D, a twin-tower physics-guided framework pairing a crystallographic geometric encoder with a site-texture encoder to reconstruct 2D crystal structures directly from diffraction patterns with 99.0% accuracy.
+                        </p>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1038/s42005-025-02152-8" target="_blank" rel="noopener" class="pub-link-btn">Nature Portfolio ↗</a>
+                        <a href="https://github.com/SuthPhy2Ai/DD2D" target="_blank" rel="noopener" class="pub-link-btn">GitHub Code ↗</a>
+                    </div>
+                </article>
+
+                <!-- CGWGAN 2024 -->
+                <article class="pub-card">
+                    <div>
+                        <div class="pub-card-top">
+                            <span class="venue-badge">J. Mater. Inf. · 27 Citations</span>
+                            <span class="role-badge">2024 · First Author</span>
+                        </div>
+                        <h3 class="pub-card-title">
+                            <a href="https://doi.org/10.20517/jmi.2024.24" target="_blank" rel="noopener">CGWGAN: crystal generative framework based on Wyckoff generative adversarial network</a>
+                        </h3>
+                        <div class="pub-card-authors">
+                            <span class="author-self">Tianhao Su</span>, Bin Cao, Shunbo Hu, Musen Li, Tong-Yi Zhang
+                        </div>
+                        <p class="pub-card-abstract">
+                            Generates symmetry-constrained crystal templates directly over asymmetric units, Wyckoff sites, space groups, and lattice vectors—discovering seven novel thermodynamically viable crystals in the Ba–Ru–O system.
+                        </p>
+                    </div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.20517/jmi.2024.24" target="_blank" rel="noopener" class="pub-link-btn">DOI / Paper ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Complete 40 Publications List -->
+            <div class="all-pubs-wrapper">
+                <div class="all-pubs-header">
+                    <div class="all-pubs-title">Full Publication List (<span id="pubCountDisplay">40</span>)</div>
+                    <div class="filter-bar">
+                        <button type="button" class="filter-btn active" data-filter="all">All (40)</button>
+                        <button type="button" class="filter-btn" data-filter="lead">First / 2nd Author</button>
+                        <button type="button" class="filter-btn" data-filter="2026">2026 (21)</button>
+                        <button type="button" class="filter-btn" data-filter="2025">2025 (5)</button>
+                        <button type="button" class="filter-btn" data-filter="earlier">2021–2024 (14)</button>
+                        <input type="search" id="pubSearch" class="pub-search" placeholder="Filter by title, journal, topic..." aria-label="Search publications">
                     </div>
                 </div>
 
-                <!-- KAN Paper 2024 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/kan_2024.jpg" alt="KAN Framework">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Kolmogorov–Arnold Network Made Learning Physics Laws Simple</div>
-                        <div class="pub-card-authors">Wu, Y., Su, T., Du, B., Hu, S., et al. (2024)</div>
-                        <div class="pub-card-abstract">
-                            Introduced KCCP (Kolmogorov-Arnold Contrastive Crystal Property Pretraining), a novel contrastive learning framework
-                            that integrates KAN with CLIP principles. The model establishes robust correlations between crystal structures
-                            and physical properties, significantly outperforming traditional MLPs in accuracy and convergence speed.
+                <ul class="publication-list" id="publicationList">
+                    <!-- 2026 (21) -->
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://pubs.rsc.org/dd/article-abstract/doi/10.1039/D6DD00388E/1390848" target="_blank" rel="noopener">A multi-route high-throughput workflow for 2D materials discovery</a></div>
+                            <div class="pub-meta">S. Hu, <span class="author-self">T. Su</span>, Z. Li, J. Zhong, T.-Y. Zhang • <span class="pub-venue">Digital Discovery</span></div>
                         </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://arxiv.org/abs/2611.34547" target="_blank" rel="noopener">SCO-Hyper-Meta-Double-GroupNN: A Double-Group SU(2) Hyper-/Meta-Graph Neural Network for Cooperative Spin-Crossover Potential Energy Surfaces</a></div>
+                            <div class="pub-meta">R. Fu, <span class="author-self">T. Su</span>, S. Hu, M. Li • <span class="pub-venue">arXiv:2611.34547</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://pubs.rsc.org/nr/article-pdf/18/44/24255/14983588/d6nr02280d.pdf" target="_blank" rel="noopener">Epistemic uncertainty as a diagnostic probe for deep learning Hamiltonians</a></div>
+                            <div class="pub-meta"><span class="author-self">T. Su</span>, Z. Gao, S. Hu, T.-Y. Zhang • <span class="pub-venue">Nanoscale</span> 18 (44), 24255–24264</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1002/advs.77166" target="_blank" rel="noopener">Learning Work Function via Implicit Reasoning on Electrostatic Potential Landscapes</a></div>
+                            <div class="pub-meta">H. Wan, Y. Wu, <span class="author-self">T. Su</span>, D. Pan • <span class="pub-venue">Advanced Science</span>, e77166</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1002/advs.76827" target="_blank" rel="noopener">CLRe: A Synergistic Dual‐Engine Framework for One‐Step Retrosynthesis Prediction</a></div>
+                            <div class="pub-meta"><span class="author-self">T. Su</span>, X. Wang, M. Li, G. Qin, S. Hu, T.-Y. Zhang • <span class="pub-venue">Advanced Science</span> 13 (59), e76827</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">1 cite</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1007/s11426-026-3661-8" target="_blank" rel="noopener">Single-atom edge site evolution in layered supports: a first-principles investigation</a></div>
+                            <div class="pub-meta">X. Chen, J. He, L. Gao, <span class="author-self">T. Su</span>, Z. Zhu, S. Qian, C. Xu, Q. Luo, J. Yang • <span class="pub-venue">Science China Chemistry</span>, 1–9</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">4 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1016/j.dib.2026.113228" target="_blank" rel="noopener">A comprehensive Hirshfeld and iterative-Hirshfeld dataset for 5,080 inorganic materials from first-principles calculations</a></div>
+                            <div class="pub-meta"><span class="author-self">T. Su</span>, M. Li, X. Wang, S. Hu, T.-Y. Zhang • <span class="pub-venue">Data in Brief</span>, 113228</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1016/j.cej.2026.181481" target="_blank" rel="noopener">Engineering acid-tolerant RuO2 through dual modulation of d-band center and local proton environment for stable oxygen evolution reaction</a></div>
+                            <div class="pub-meta">Y. Qin, <span class="author-self">T. Su</span>, L. Mao, Y. Liu, L. Cao, K. Li, T.-Y. Zhang • <span class="pub-venue">Chemical Engineering Journal</span>, 181481</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">1 cite</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.mdpi.com/2076-3417/16/15/7819" target="_blank" rel="noopener">Skill-Based Autonomous Agents for Material Creep Database Construction</a></div>
+                            <div class="pub-meta">Y. Wu, <span class="author-self">T. Su</span>, S. Hu, D. Pan • <span class="pub-venue">Applied Sciences</span> 16 (15), 7819</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.researchsquare.com/article/rs-9875186/latest" target="_blank" rel="noopener">Revealing rearrangement of local short-range order in metastable liquid metal under static magnetic field</a></div>
+                            <div class="pub-meta">R. Fu, M. Li, <span class="author-self">T. Su</span>, B. Chen, W. Xuan, H. Lin, J. Ji, M. Cortie, D. Solina, Z. Ren • <span class="pub-venue">Research Square Preprint</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S0926337326007496" target="_blank" rel="noopener">L‑Cysteine‑Assisted Reconstruction of CuS/Cu(OH)2 Heterostructure via Cu–S Bond Stabilization for Efficient CO2 Electroreduction to Formate</a></div>
+                            <div class="pub-meta">X. Dong, L. Lai, X. Wang, <span class="author-self">T. Su</span>, K. Leng, X. Chen, Y. Fu • <span class="pub-venue">Applied Catalysis B: Environment and Energy</span>, 127129</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">1 cite</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://iopscience.iop.org/article/10.1088/2515-7639/ae44d1/meta" target="_blank" rel="noopener">Multi-fidelity, active-learning assisted design of TaNbMoVW refractory high-entropy alloys with superior mechanical properties</a></div>
+                            <div class="pub-meta">T. Jiang, J. Xiong, <span class="author-self">T. Su</span>, S. Chen, T.-Y. Zhang • <span class="pub-venue">Journal of Physics: Materials</span> 9 (2), 025003</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">5 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S1044580326005462" target="_blank" rel="noopener">Resolving lithium distribution in the T1 phase of Al-Cu-Li alloys via crystallography-guided atom probe tomography</a></div>
+                            <div class="pub-meta">X.-Y. Wang, <span class="author-self">T.-H. Su</span>, G.-A. Li, H.-X. Xia, J. Xiong, J.-T. Jiang, L. Zhen • <span class="pub-venue">Materials Characterization</span>, 116509</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S1385894726042476" target="_blank" rel="noopener">Selenium‑tellurium alloy for improved performance of Te-based cathodes in sodium-ion batteries: Distinct reaction kinetics</a></div>
+                            <div class="pub-meta">Y. Huang, Y. Li, <span class="author-self">T. Su</span>, T. Wang, H. Li, Y. Xia, Z. Wang, J. Yang, Q. Li, Z. Yao, J. Wu, T.-Y. Zhang • <span class="pub-venue">Chemical Engineering Journal</span>, 176786</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">1 cite</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://arxiv.org/abs/2603.18650" target="_blank" rel="noopener">DeePAW: A universal machine learning model for orbital-free ab initio calculations</a></div>
+                            <div class="pub-meta"><span class="author-self">T. Su</span>, S. Hu, Y. Wu, R. Ouyang, X. Wang, M. Li, J. Reimers, T.-Y. Zhang • <span class="pub-venue">arXiv:2603.18650</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">2 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://arxiv.org/abs/2603.19241" target="_blank" rel="noopener">Engineering-Oriented Symbolic Regression: LLMs as Physics Agents for Discovery of Simulation-Ready Constitutive Laws</a></div>
+                            <div class="pub-meta">Y. Wu, <span class="author-self">T. Su</span>, M. Zhao, S. Hu, D. Pan • <span class="pub-venue">arXiv:2603.19241</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">2 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://arxiv.org/abs/2603.09756" target="_blank" rel="noopener">Epistemic Closure: Autonomous Mechanism Completion for Physically Consistent Simulation</a></div>
+                            <div class="pub-meta">Y. Wu, <span class="author-self">T. Su</span>, R. Hu, M. Zhao, S. Hu, D. Pan, J. Huang • <span class="pub-venue">arXiv:2603.09756</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.nature.com/articles/s41524-026-02015-y" target="_blank" rel="noopener">KAN-enhanced contrastive learning: the accelerator of crystal structure identification from XRD patterns</a></div>
+                            <div class="pub-meta">C. Xu, <span class="author-self">T. Su</span>, J. Xiong, Y. Wu, S. Dong, T. Jiang, M. He, S. Chen, T.-Y. Zhang • <span class="pub-venue">npj Computational Materials</span> 12 (1), 144</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">5 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://arxiv.org/abs/2602.16551" target="_blank" rel="noopener">Automated Extraction of Mechanical Constitutive Models from Scientific Literature using Large Language Models: Applications in Cultural Heritage Conservation</a></div>
+                            <div class="pub-meta">R. Hu, Y. Wu, <span class="author-self">T. Su</span>, Y. Wang, S. Hu, J. Huang • <span class="pub-venue">arXiv:2602.16551</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">2 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S2211383526000377" target="_blank" rel="noopener">Trojan horse-inspired smart single-atom nanozyme delivery system for synergistic therapy of inflammatory bowel disease</a></div>
+                            <div class="pub-meta">T. Li, Z. Wang, X. Chang, <span class="author-self">T. Su</span>, Z. Wang, L. Lin, Z. Li, et al., L. Feng • <span class="pub-venue">Acta Pharmaceutica Sinica B</span></div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">7 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2026" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://pubs.acs.org/aamick/article-abstract/18/1/1533/5105456" target="_blank" rel="noopener">Rational Design of Dual-Functional Mo-Doped Co9S8 Superstructures for Synergistic Sulfur Electrochemistry and Lithium Stabilization in Advanced Li–S Batteries</a></div>
+                            <div class="pub-meta">L. Sun, H. Xu, T. Wang, Y. Yuan, Y. Qiao, X. Lu, <span class="author-self">T. Su</span>, Z. Xia • <span class="pub-venue">ACS Applied Materials &amp; Interfaces</span> 18 (1), 1533–1543</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">4 cites</span><span class="year-pill">2026</span></div>
+                    </li>
+
+                    <!-- 2025 (5) -->
+                    <li class="publication-item" data-year="2025" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1002/agt2.70060" target="_blank" rel="noopener">Interpretable Active Learning Identifies Iron‐Doped Carbon Dots With High Photothermal Conversion Efficiency for Antitumor Synergistic Therapy</a></div>
+                            <div class="pub-meta">T. Li, B. Cao, Y. Wang, L. Lin, L. Chen, <span class="author-self">T. Su</span>, et al., T.-Y. Zhang • <span class="pub-venue">Aggregate</span> 6 (7), e70060</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">9 cites</span><span class="year-pill">2025</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2025" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1038/s42005-025-02152-8" target="_blank" rel="noopener">Physics-guided deep learning strategy for 2D structure reconstruction from diffraction patterns</a></div>
+                            <div class="pub-meta">R. Fu, <span class="author-self">T. Su</span>, M. Li, Y. Wu, R. Ouyang, D. Solina, M. Cortie, T.-Y. Zhang, S. Hu, Z. Ren • <span class="pub-venue">Communications Physics</span> 8 (1), 221</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">5 cites</span><span class="year-pill">2025</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2025" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S0304885324009764" target="_blank" rel="noopener">Compositional optimization of rare earth permanent magnetic alloy by machine learning</a></div>
+                            <div class="pub-meta">L. Zhang, <span class="author-self">T. Su</span>, Y. Cui, G. Qin, S. Yan, S. Hu, X. Sun, L. Yang, H. Su, W. Ren • <span class="pub-venue">Journal of Magnetism and Magnetic Materials</span> 614, 172685</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">1 cite</span><span class="year-pill">2025</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2025" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1002/smll.202408750" target="_blank" rel="noopener">Machine Learning‐Engineered Nanozyme System for Synergistic Anti‐Tumor Ferroptosis/Apoptosis Therapy</a></div>
+                            <div class="pub-meta">T. Li, B. Cao, <span class="author-self">T. Su</span>, L. Lin, D. Wang, X. Liu, H. Wan, et al., T.-Y. Zhang • <span class="pub-venue">Small</span> 21 (5), 2408750</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">26 cites</span><span class="year-pill">2025</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2025" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://journals.iucr.org/paper?S1600576724011336" target="_blank" rel="noopener">ASUGNN: an asymmetric-unit-based graph neural network for crystal property prediction</a></div>
+                            <div class="pub-meta">B. Cao, D. Anderson, L. Davis • <span class="pub-venue">Applied Crystallography</span> 58 (1), 87–95</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">4 cites</span><span class="year-pill">2025</span></div>
+                    </li>
+
+                    <!-- 2024 (5) -->
+                    <li class="publication-item" data-year="2024" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1021/acs.jpclett.4c02589" target="_blank" rel="noopener">Kolmogorov–Arnold network made learning physics laws simple</a></div>
+                            <div class="pub-meta">Y. Wu, <span class="author-self">T. Su</span>, B. Du, S. Hu, J. Xiong, D. Pan • <span class="pub-venue">The Journal of Physical Chemistry Letters</span> 15 (50), 12393–12400</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">26 cites</span><span class="year-pill">2024</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2024" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.20517/jmi.2024.24" target="_blank" rel="noopener">CGWGAN: crystal generative framework based on Wyckoff generative adversarial network</a></div>
+                            <div class="pub-meta"><span class="author-self">T. Su</span>, B. Cao, S. Hu, M. Li, T.-Y. Zhang • <span class="pub-venue">Journal of Materials Informatics</span> 4 (4), 24</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">27 cites</span><span class="year-pill">2024</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2024" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1107/s2052252524005323" target="_blank" rel="noopener">Crystallographic phase identifier of a convolutional self-attention neural network (CPICANN) on powder diffraction patterns</a></div>
+                            <div class="pub-meta">S. Zhang, B. Cao, <span class="author-self">T. Su</span>, Y. Wu, Z. Feng, J. Xiong, T.-Y. Zhang • <span class="pub-venue">IUCrJ</span> 11 (4), 634–642</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">19 cites</span><span class="year-pill">2024</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2024" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1016/j.matdes.2024.112921" target="_blank" rel="noopener">Active learning accelerates the discovery of high strength and high ductility lead-free solder alloys</a></div>
+                            <div class="pub-meta">B. Cao, <span class="author-self">T. Su</span>, S. Yu, T. Li, T. Zhang, J. Zhang, Z. Dong, T.-Y. Zhang • <span class="pub-venue">Materials &amp; Design</span> 241, 112921</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">45 cites</span><span class="year-pill">2024</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2024" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title">蛋白质结构标注中的基于支持向量机的拉氏图优化方法</div>
+                            <div class="pub-meta">王博, <span class="author-self">苏天昊</span>, 徐妍婷, 高恒, 郭聪, 李永乐, 吴伟 • <span class="pub-venue">上海大学学报 (自然科学版)</span> 30 (3), 545–558</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="year-pill">2024</span></div>
+                    </li>
+
+                    <!-- 2023 (3) -->
+                    <li class="publication-item" data-year="2023" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1088/1361-648x/acccc6" target="_blank" rel="noopener">Magnetic transitions of hydrogenated HxCrO2 (x = 0–2) monolayer from a ferromagnetic half-metal to antiferromagnetic insulator</a></div>
+                            <div class="pub-meta">W. Ouyang, B. Shi, <span class="author-self">T. Su</span>, X. Cheng, H. Gao, F. Jia, M.-H. Whangbo, W. Ren • <span class="pub-venue">Journal of Physics: Condensed Matter</span> 35 (30), 305001</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">2 cites</span><span class="year-pill">2023</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2023" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1007/s11433-022-2088-3" target="_blank" rel="noopener">Electric field and charge doping induced superconducting transition in 2D freestanding perovskite barium bismuthate</a></div>
+                            <div class="pub-meta">Y. Cui, <span class="author-self">T. Su</span>, L. Qiao, Z. Gu, G. Profeta, A. Continenza, W. Ren • <span class="pub-venue">Science China Physics, Mechanics &amp; Astronomy</span> 66 (7), 277011</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">3 cites</span><span class="year-pill">2023</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2023" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1039/D3RA02848H" target="_blank" rel="noopener">Cuprate superconducting materials above liquid nitrogen temperature from machine learning</a></div>
+                            <div class="pub-meta">Y. Wang, <span class="author-self">T. Su</span>, Y. Cui, X. Ma, X. Zhou, Y. Wang, S. Hu, W. Ren • <span class="pub-venue">RSC Advances</span> 13 (29), 19836–19845</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">11 cites</span><span class="year-pill">2023</span></div>
+                    </li>
+
+                    <!-- 2022 (3) -->
+                    <li class="publication-item" data-year="2022" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1016/j.mtcomm.2022.104630" target="_blank" rel="noopener">Accurate band gap prediction based on an interpretable Δ-machine learning</a></div>
+                            <div class="pub-meta">L. Zhang, <span class="author-self">T. Su</span>, M. Li, F. Jia, S. Hu, P. Zhang, W. Ren • <span class="pub-venue">Materials Today Communications</span> 33, 104630</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">27 cites</span><span class="year-pill">2022</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2022" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1063/5.0116230" target="_blank" rel="noopener">Volume-matched piezoelectric LaN/REN superlattices from first-principles</a></div>
+                            <div class="pub-meta">X. Yang, <span class="author-self">T. Su</span>, M. Hu, Y. Li, H. Gao, F. Jia, L. Fang, et al., W. Ren • <span class="pub-venue">Applied Physics Letters</span> 121 (17), 172104</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">2 cites</span><span class="year-pill">2022</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2022" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1103/PhysRevB.106.064106" target="_blank" rel="noopener">Strain-induced ferroelectricity and piezoelectricity in centrosymmetric binary oxides</a></div>
+                            <div class="pub-meta">X. Yang, C. Liu, L. Fang, <span class="author-self">T. Su</span>, M. Hu, Y. Chen, B. Zhou, et al., W. Ren • <span class="pub-venue">Physical Review B</span> 106 (6), 064106</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">5 cites</span><span class="year-pill">2022</span></div>
+                    </li>
+
+                    <!-- 2021 (3) -->
+                    <li class="publication-item" data-year="2021" data-lead="true">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1021/acs.jpclett.1c02273" target="_blank" rel="noopener">Physics-Based Feature Makes Machine Learning Cognizing Crystal Properties Simple</a></div>
+                            <div class="pub-meta"><span class="author-self">T. Su</span>, Y. Cui, Z. Lian, M. Hu, M. Li, W. Lu, W. Ren • <span class="pub-venue">The Journal of Physical Chemistry Letters</span> 12 (35), 8521–8527</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">5 cites</span><span class="year-pill">2021</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2021" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1016/j.jallcom.2021.160167" target="_blank" rel="noopener">Volume-matched ferroelectric and piezoelectric ZnO/MgO superlattice</a></div>
+                            <div class="pub-meta">X. Yang, M. Hu, <span class="author-self">T. Su</span>, X. Ma, Y. Chen, X. Kong, W. Ren • <span class="pub-venue">Journal of Alloys and Compounds</span> 876, 160167</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">13 cites</span><span class="year-pill">2021</span></div>
+                    </li>
+                    <li class="publication-item" data-year="2021" data-lead="false">
+                        <div class="pub-main">
+                            <div class="pub-title"><a href="https://doi.org/10.1063/5.0044496" target="_blank" rel="noopener">Ferroic properties and piezoelectric response of Mg2XN3 (X = V, Cr)</a></div>
+                            <div class="pub-meta">M. Hu, X. Yang, <span class="author-self">T. Su</span>, X. Ma, W. Ren • <span class="pub-venue">Applied Physics Letters</span> 118 (12), 122901</div>
+                        </div>
+                        <div class="pub-badges-right"><span class="cite-pill">10 cites</span><span class="year-pill">2021</span></div>
+                    </li>
+                </ul>
+
+                <div class="expand-pubs-wrap" id="expandPubsWrap">
+                    <button type="button" class="expand-pubs-btn" id="expandPubsBtn">Show All 40 Publications ↓</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <div class="section-header">
+                <h2>Interactive Tools &amp; Platforms</h2>
+                <span class="section-subtitle">Browser-native AI4Science visualizers &amp; cloud workspaces</span>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-card-header">
+                            <span class="tool-card-badge badge-emerald">Cloud + Open Weights</span>
+                            <span class="tool-note">PAW Charge Density</span>
+                        </div>
+                        <h3>DeePAW · Charge Density Predictor</h3>
+                        <p>Sub-angstrom 3D crystalline electron charge density prediction integrating the PAW formalism with SE(3)-equivariant dual-graph message passing. Available as a cloud GPU service, Docker/Podman CLI, and browser UI preview.</p>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="https://deepaw.tech" target="_blank" rel="noopener" class="tool-card-btn">deepaw.tech ↗</a>
+                        <a href="deepaw/" class="tool-card-btn-secondary">UI Preview →</a>
+                        <a href="https://github.com/SuthPhy2Ai/DeeeeePAW" target="_blank" rel="noopener" class="tool-card-btn-secondary">GitHub ↗</a>
                     </div>
                 </div>
 
-                <!-- CGWGAN Paper 2024 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/cgwgan_2024.jpg" alt="CGWGAN Framework">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">CGWGAN: crystal generative framework based on Wyckoff generative adversarial network</div>
-                        <div class="pub-card-authors">Su, T., Cao, B., Hu, S., Li, M., Zhang, T.Y. (2024)</div>
-                        <div class="pub-card-abstract">
-                            Developed CGWGAN, a novel crystal generative framework using GAN to produce crystal templates with asymmetry units,
-                            space groups, and lattice vectors. Successfully discovered seven novel crystals in the Ba-Ru-O system,
-                            providing a knowledge-guided AI framework for accelerating crystal discovery.
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-card-header">
+                            <span class="tool-card-badge">Interactive 3D Lab</span>
+                            <span class="tool-note">No login required</span>
                         </div>
+                        <h3>E3NN Spherical Harmonics Visualizer</h3>
+                        <p>Real-time interactive 3D rendering of (l, m) real spherical harmonics basis functions and parity irreps used in E(3)-equivariant neural networks, with bilingual physics explanations.</p>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="e3nn-viz/" class="tool-card-btn">Launch 3D Lab →</a>
                     </div>
                 </div>
 
-                <!-- Active Learning Paper 2024 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/active_learning_2024.jpg" alt="Active Learning Workflow">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Active learning accelerates the discovery of high strength and high ductility lead-free solder alloy</div>
-                        <div class="pub-card-authors">Cao, B., Su, T., Yu, S., Li, T., et al. (2024)</div>
-                        <div class="pub-card-abstract">
-                            Employed active learning with Bayesian optimization to address the strength-ductility trade-off in SAC105 lead-free solders.
-                            After three iterations, discovered a new low-silver SAC solder exhibiting 73.94±5.05 MPa strength and 24.37±5.92% elongation,
-                            representing the best comprehensive mechanical properties. All algorithms open-sourced in Bgolearn framework.
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-card-header">
+                            <span class="tool-card-badge badge-muted">UI Prototype</span>
+                            <span class="tool-note">Any ID opens demo</span>
                         </div>
+                        <h3>CrystaLogic AI</h3>
+                        <p>Deep-learning-assisted 3D crystal structure generation via asymmetric units (ASU), crystallographic symmetry inspection, and interactive unit-cell editing workspace.</p>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="crystalogic-ai/" class="tool-card-btn-secondary">Open Prototype →</a>
                     </div>
                 </div>
 
-                <!-- CPICANN Paper 2024 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/cpicann_2024.jpg" alt="CPICANN Workflow">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Crystallographic phase identifier of a convolutional self-attention neural network (CPICANN) on powder diffraction</div>
-                        <div class="pub-card-authors">Zhang, S., Cao, B., Su, T., Wu, Y., et al. (2024)</div>
-                        <div class="pub-card-abstract">
-                            Developed CPICANN, a real-time crystallographic phase identifier using convolutional self-attention neural network.
-                            Trained on 692,190 simulated XRD patterns, achieving 98.5% accuracy for single-phase identification with elemental information
-                            and 80% accuracy on experimental patterns, significantly outperforming JADE software.
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-card-header">
+                            <span class="tool-card-badge badge-muted">UI Prototype</span>
+                            <span class="tool-note">Reciprocal Space</span>
                         </div>
+                        <h3>Diffraction · Vectorized Matter</h3>
+                        <p>Cyber-physical interface exploring crystallographic diffraction aesthetics, reciprocal-space peak abstractions, and AI-assisted visual transformation workflows.</p>
+                    </div>
+                    <div class="tool-actions">
+                        <a href="diffraction/" class="tool-card-btn-secondary">Open Prototype →</a>
                     </div>
                 </div>
 
-                <!-- Cuprate Paper 2023 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/cuprate_2023.jpg" alt="Cuprate ML Model">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Cuprate superconducting materials above liquid nitrogen temperature from machine learning</div>
-                        <div class="pub-card-authors">Wang, Y., Su, T., Cui, Y., Ma, X., et al. (2023)</div>
-                        <div class="pub-card-abstract">
-                            Investigated ML models using element symbolic and physics knowledge descriptors for cuprate superconductors.
-                            Analysis showed cuprates offer greatest potential as superconducting candidates. SHAP analysis revealed covalent bond length
-                            and hole doping concentration as crucial factors influencing superconducting critical temperature.
+                <div class="tool-card">
+                    <div>
+                        <div class="tool-card-header">
+                            <span class="tool-card-badge badge-muted">Visual Interface</span>
+                            <span class="tool-note">Bio-Digital UI</span>
                         </div>
+                        <h3>NeuroCell · Bio-Digital Interface</h3>
+                        <p>Visually immersive web application merging microscopic organic morphology with neural network aesthetics, interactive synthesis, and conversational controls.</p>
                     </div>
-                </div>
-
-                <!-- Physics-Based Feature Paper 2021 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/physics_feature_2021.jpg" alt="EPW Workflow">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Physics-Based Feature Makes Machine Learning Cognizing Crystal Properties Simple</div>
-                        <div class="pub-card-authors">Su, T., Cui, Y., Lian, Z., Hu, M., et al. (2021)</div>
-                        <div class="pub-card-abstract">
-                            Proposed electron probability waves (EPW) descriptor based on electronic structures extracted from high-symmetry points in Brillouin zone.
-                            Achieved 0.92 accuracy in distinguishing ferromagnetic/antiferromagnetic materials. EPW-based ML model obtained performance
-                            equivalent to crystal graph features-based deep learning models with significantly lower computational cost.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Volume-matched Paper 2021 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/volume_matched_2021.jpg" alt="ZnO/MgO Superlattice">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Volume-matched ferroelectric and piezoelectric ZnO/MgO superlattice</div>
-                        <div class="pub-card-authors">Yang, X., Hu, M., Su, T., Ma, X., et al. (2021)</div>
-                        <div class="pub-card-abstract">
-                            Constructed stable ZnMgO superlattice using volume matching condition and calculated electronic, ferroelectric and piezoelectric properties.
-                            Found epitaxial tensile strain effectively reduces polarization barrier, increases piezoelectric constant e33.
-                            Piezoelectric modulus d33 enhanced by 4 times at 4% strain.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ferroic Properties Paper 2021 -->
-                <div class="pub-card">
-                    <div class="pub-card-image">
-                        <img src="images/papers/ferroic_2021.jpg" alt="Mg2XN3 Properties">
-                    </div>
-                    <div class="pub-card-content">
-                        <div class="pub-card-title">Ferroic properties and piezoelectric response of Mg2XN3 (X = V, Cr)</div>
-                        <div class="pub-card-authors">Hu, M., Yang, X., Su, T., Ma, X., et al. (2021)</div>
-                        <div class="pub-card-abstract">
-                            Investigated ferroic properties and piezoelectric response of Mg2XN3 compounds using density functional theory.
-                            Studied electronic structure, ferroelectric polarization, and piezoelectric coefficients.
-                            Provided insights into multiferroic materials for potential applications in electronic devices.
-                        </div>
+                    <div class="tool-actions">
+                        <a href="neurocell/" class="tool-card-btn-secondary">Open Interface →</a>
                     </div>
                 </div>
             </div>
-
-            <h2>All Publications</h2>
-            <ul class="publication-list">
-                <li class="publication-item">
-                    <div class="pub-title">KAN-Enhanced Contrastive Learning Accelerating Crystal Structure Identification from XRD Patterns</div>
-                    <div class="pub-meta">C Xu, T Su, J Xiong, Y Wu, et al. • arXiv preprint • 2025</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Physics-guided deep learning strategy for 2D structure reconstruction from diffraction patterns</div>
-                    <div class="pub-meta">R Fu, T Su, M Li, Y Wu, et al. • Communications Physics • 3 citations • 2025</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Compositional optimization of rare earth permanent magnetic alloy by machine learning</div>
-                    <div class="pub-meta">L Zhang, T Su, Y Cui, G Qin, et al. • Journal of Magnetism and Magnetic Materials • 2025</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">ASUGNN: an asymmetric-unit-based graph neural network for crystal property prediction</div>
-                    <div class="pub-meta">B Cao, D Anderson, L Davis • Applied Crystallography • 4 citations • 2025</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Machine Learning‐Engineered Nanozyme System for Synergistic Anti‐Tumor Ferroptosis/Apoptosis Therapy</div>
-                    <div class="pub-meta">T Li, B Cao, T Su, L Lin, et al. • Small • 8 citations • 2025</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Interpretable Active Learning Identifies Iron‐Doped Carbon Dots With High Photothermal Conversion Efficiency</div>
-                    <div class="pub-meta">T Li, B Cao, Y Wang, L Lin, et al. • Aggregate • 2 citations • 2025</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Kolmogorov–arnold network made learning physics laws simple</div>
-                    <div class="pub-meta">Y Wu, T Su, B Du, S Hu, et al. • The Journal of Physical Chemistry Letters • 15 citations • 2024</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">CGWGAN: crystal generative framework based on Wyckoff generative adversarial network</div>
-                    <div class="pub-meta">T Su, B Cao, S Hu, M Li, TY Zhang • Journal of Materials Informatics • 17 citations • 2024</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">蛋白质结构标注中的基于支持向量机的拉氏图优化方法</div>
-                    <div class="pub-meta">王博， 苏天昊， 徐妍婷， 高恒， 郭聪， 李永乐， 吴伟 • 上海大学学报 • 2024</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Crystallographic phase identifier of a convolutional self-attention neural network (CPICANN) on powder diffraction patterns</div>
-                    <div class="pub-meta">S Zhang, B Cao, T Su, Y Wu, et al. • IUCrJ • 6 citations • 2024</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Active learning accelerates the discovery of high strength and high ductility lead-free solder alloys</div>
-                    <div class="pub-meta">B Cao, T Su, S Yu, T Li, et al. • Materials & Design • 25 citations • 2024</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Electric field and charge doping induced superconducting transition in 2D freestanding perovskite barium bismuthate</div>
-                    <div class="pub-meta">Y Cui, T Su, L Qiao, Z Gu, et al. • Science China Physics, Mechanics & Astronomy • 1 citation • 2023</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Magnetic transitions of hydrogenated H x CrO2 (x= 0–2) monolayer from a ferromagnetic half-metal to antiferromagnetic insulator</div>
-                    <div class="pub-meta">W Ouyang, B Shi, T Su, X Cheng, et al. • Journal of Physics: Condensed Matter • 2 citations • 2023</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Cuprate superconducting materials above liquid nitrogen temperature from machine learning</div>
-                    <div class="pub-meta">Y Wang, T Su, Y Cui, X Ma, et al. • RSC advances • 6 citations • 2023</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Accurate band gap prediction based on an interpretable Δ-machine learning</div>
-                    <div class="pub-meta">L Zhang, T Su, M Li, F Jia, et al. • Materials Today Communications • 17 citations • 2022</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Volume-matched piezoelectric LaN/REN superlattices from first-principles</div>
-                    <div class="pub-meta">X Yang, T Su, M Hu, Y Li, et al. • Applied Physics Letters • 1 citation • 2022</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Strain-induced ferroelectricity and piezoelectricity in centrosymmetric binary oxides</div>
-                    <div class="pub-meta">X Yang, C Liu, L Fang, T Su, et al. • Physical Review B • 5 citations • 2022</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Volume-matched ferroelectric and piezoelectric ZnO/MgO superlattice</div>
-                    <div class="pub-meta">X Yang, M Hu, T Su, X Ma, et al. • Journal of Alloys and Compounds • 12 citations • 2021</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Physics-Based Feature Makes Machine Learning Cognizing Crystal Properties Simple</div>
-                    <div class="pub-meta">T Su, Y Cui, Z Lian, M Hu, et al. • The Journal of Physical Chemistry Letters • 5 citations • 2021</div>
-                </li>
-                <li class="publication-item">
-                    <div class="pub-title">Ferroic properties and piezoelectric response of Mg2XN3 (X = V, Cr)</div>
-                    <div class="pub-meta">M Hu, X Yang, T Su, X Ma, W Ren • Applied Physics Letters • 7 citations • 2021</div>
-                </li>
-            </ul>
         </section>
 
-        <section>
-            <h2>Technical Expertise</h2>
+        <section id="expertise">
+            <div class="section-header">
+                <h2>Technical Expertise</h2>
+            </div>
             <div class="skills-container">
                 <span class="skill-tag">PyTorch</span>
-                <span class="skill-tag">TensorFlow</span>
+                <span class="skill-tag">E(3) / SE(3) Equivariant NNs (e3nn)</span>
+                <span class="skill-tag">Deep Learning Hamiltonians &amp; MLIPs</span>
+                <span class="skill-tag">Orbital-Free DFT &amp; Charge Density</span>
+                <span class="skill-tag">Crystal Generation &amp; Flow Matching</span>
                 <span class="skill-tag">Graph Neural Networks</span>
-                <span class="skill-tag">Active Learning</span>
-                <span class="skill-tag">Physics-Informed NNs</span>
-                <span class="skill-tag">Crystal Structure Analysis</span>
-                <span class="skill-tag">Materials Science</span>
-                <span class="skill-tag">Computational Materials</span>
-                <span class="skill-tag">Deep Learning</span>
-                <span class="skill-tag">Machine Learning</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">Scientific Computing</span>
+                <span class="skill-tag">Epistemic Uncertainty Quantification</span>
+                <span class="skill-tag">KAN &amp; Contrastive Pretraining</span>
+                <span class="skill-tag">Active Learning (Bgolearn)</span>
+                <span class="skill-tag">First-Principles (VASP / DFT)</span>
+                <span class="skill-tag">Python / C++ / CUDA</span>
+                <span class="skill-tag">LLM Physics Agents</span>
             </div>
         </section>
 
         <footer>
-            <p>Advancing the frontier of physics through machine learning</p>
+            <p>Advancing the frontier of physics and materials discovery through geometric deep learning</p>
+            <p>© 2021–2026 Tianhao Su · Shanghai University · Last updated: Dec 2026</p>
         </footer>
     </div>
 
     <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop">↑</button>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
     <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">🌙</button>
 
     <script>
         // ============================================
-        // 配置开关 / Configuration Toggle
+        // Configuration Toggle
         // ============================================
-        // 设置为 true 显示出版物部分，false 隐藏
-        // Set to true to show publications, false to hide
-        const SHOW_PUBLICATIONS = false;
+        const SHOW_PUBLICATIONS = true;
+        const INITIAL_VISIBLE_PUBS = 12;
         // ============================================
 
         // Back to Top Button
         const backToTopBtn = document.getElementById('backToTop');
-
         window.addEventListener('scroll', () => {
             if (window.pageYOffset > 300) {
                 backToTopBtn.classList.add('visible');
@@ -1045,7 +1912,6 @@
         const themeToggle = document.getElementById('themeToggle');
         const body = document.body;
 
-        // Load saved theme preference
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
             body.classList.add('light-mode');
@@ -1059,14 +1925,93 @@
             localStorage.setItem('theme', isLight ? 'light' : 'dark');
         });
 
-        // Publications Toggle Control
-        // 根据配置开关控制出版物部分的显示
-        if (!SHOW_PUBLICATIONS) {
-            const publicationsSection = document.getElementById('featured-publications-section');
-            if (publicationsSection) {
-                publicationsSection.style.display = 'none';
+        // Publications visibility & interactive filter/search
+        const publicationsSection = document.getElementById('featured-publications-section');
+        if (!SHOW_PUBLICATIONS && publicationsSection) {
+            publicationsSection.style.display = 'none';
+        }
+
+        const pubItems = Array.from(document.querySelectorAll('#publicationList .publication-item'));
+        const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+        const pubSearch = document.getElementById('pubSearch');
+        const expandWrap = document.getElementById('expandPubsWrap');
+        const expandBtn = document.getElementById('expandPubsBtn');
+        const pubCountDisplay = document.getElementById('pubCountDisplay');
+
+        let activeFilter = 'all';
+        let isExpanded = false;
+
+        function applyPublicationFilters() {
+            const query = (pubSearch ? pubSearch.value : '').trim().toLowerCase();
+            const matching = [];
+
+            pubItems.forEach((item) => {
+                const year = item.getAttribute('data-year');
+                const isLead = item.getAttribute('data-lead') === 'true';
+                const text = item.textContent.toLowerCase();
+
+                let passTab = true;
+                if (activeFilter === 'lead') passTab = isLead;
+                else if (activeFilter === '2026') passTab = year === '2026';
+                else if (activeFilter === '2025') passTab = year === '2025';
+                else if (activeFilter === 'earlier') passTab = parseInt(year, 10) <= 2024;
+
+                const passSearch = !query || text.includes(query);
+
+                if (passTab && passSearch) {
+                    matching.push(item);
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+
+            if (pubCountDisplay) {
+                pubCountDisplay.textContent = String(matching.length);
+            }
+
+            const shouldCollapse = !isExpanded && activeFilter === 'all' && !query && matching.length > INITIAL_VISIBLE_PUBS;
+
+            matching.forEach((item, idx) => {
+                if (shouldCollapse && idx >= INITIAL_VISIBLE_PUBS) {
+                    item.classList.add('hidden-item');
+                } else {
+                    item.classList.remove('hidden-item');
+                }
+            });
+
+            if (expandWrap && expandBtn) {
+                if (activeFilter === 'all' && !query && matching.length > INITIAL_VISIBLE_PUBS) {
+                    expandWrap.style.display = 'block';
+                    expandBtn.textContent = isExpanded
+                        ? 'Collapse to Top 12 ↑'
+                        : `Show All ${matching.length} Publications ↓`;
+                } else {
+                    expandWrap.style.display = 'none';
+                }
             }
         }
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.getAttribute('data-filter') || 'all';
+                applyPublicationFilters();
+            });
+        });
+
+        if (pubSearch) {
+            pubSearch.addEventListener('input', applyPublicationFilters);
+        }
+
+        if (expandBtn) {
+            expandBtn.addEventListener('click', () => {
+                isExpanded = !isExpanded;
+                applyPublicationFilters();
+            });
+        }
+
+        applyPublicationFilters();
     </script>
 </body>
 </html>
