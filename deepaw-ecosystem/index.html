@@ -38,6 +38,13 @@
       flex-wrap: wrap;
     }
 
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .nav-back {
       display: inline-flex;
       align-items: center;
@@ -54,6 +61,46 @@
     .nav-back:hover {
       color: #0f172a;
       background: #f1f5f9;
+    }
+
+    /* Twin Ecosystem Switcher: Electronic (DeePAW) | Ionic (AtomicFlow) */
+    .eco-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .eco-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 5px 13px;
+      transition: all 0.18s ease;
+    }
+
+    .eco-tab:hover {
+      color: #0f172a;
+    }
+
+    .eco-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .eco-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
     }
 
     .topbar-right {
@@ -304,12 +351,25 @@
 <body>
 
   <header class="topbar">
-    <a class="nav-back" href="../index.html">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
-      </svg>
-      <span>Home</span>
-    </a>
+    <div class="topbar-left">
+      <a class="nav-back" href="../index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <nav class="eco-switch" aria-label="Ecosystem Switcher">
+        <a class="eco-tab active" href="./" aria-current="page">
+          <span class="eco-dot" style="background:#3b82f6;"></span>
+          <span>Electronic · DeePAW</span>
+        </a>
+        <a class="eco-tab" href="../atomicflow-ecosystem/">
+          <span class="eco-dot" style="background:#0891b2;"></span>
+          <span>Ionic · AtomicFlow</span>
+        </a>
+      </nav>
+    </div>
 
     <div class="topbar-right">
       <div class="mode-switch" role="group" aria-label="Ecosystem Completion View">

@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtomicFlow Ecosystem — Ionic-Step Dynamics &amp; Relaxation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-minimal Academic Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 16px 28px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .nav-back:hover {
+      color: #0f172a;
+      background: #f1f5f9;
+    }
+
+    /* Twin Ecosystem Switcher: Electronic (DeePAW) | Ionic (AtomicFlow) */
+    .eco-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .eco-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 5px 13px;
+      transition: all 0.18s ease;
+    }
+
+    .eco-tab:hover {
+      color: #0f172a;
+    }
+
+    .eco-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .eco-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Sleek Segmented Switch: Current vs Full Vision */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      color: #0f172a;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      transition: background 0.2s ease;
+    }
+
+    .mode-btn[data-mode="current"].active .status-dot {
+      background: #0284c7;
+    }
+
+    .mode-btn[data-mode="vision"].active .status-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
+    }
+
+    .tour-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tour-toggle:hover {
+      color: #0f172a;
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .tour-toggle.playing {
+      color: #c2410c;
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .tour-toggle.hidden-btn {
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      padding: 0;
+      border: none;
+      overflow: hidden;
+    }
+
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .tour-toggle.playing .tour-dot {
+      background: #f97316;
+    }
+
+    /* Frameless Full-Width Canvas */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 20px 24px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      max-width: 1560px;
+    }
+
+    svg#atomicflow-fig {
+      display: block;
+      width: 100%;
+      min-width: 980px;
+      height: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Smooth Transition Between Monochrome Planned State & Full 7-Color Spectrum */
+    .stage-node,
+    .prop-node,
+    .domain-label,
+    .spoke-trunk,
+    .branch-path,
+    .junction-dot,
+    .connector-arrow,
+    .rainbow-bridge,
+    #layer-hub,
+    #active-glow-layer,
+    .flow-beam {
+      transition: filter 0.48s ease, opacity 0.48s ease, stroke-width 0.24s ease;
+    }
+
+    .rainbow-bridge.is-unbuilt {
+      filter: grayscale(100%) contrast(0.75) brightness(1.06);
+      opacity: 0.36;
+    }
+
+    .prop-node text,
+    .domain-label {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    /* Unbuilt / Planned Monochrome Silver-Gray Blueprint Style */
+    .stage-node.is-unbuilt {
+      filter: grayscale(100%) contrast(0.88) brightness(1.03);
+      opacity: 0.48;
+    }
+
+    .stage-node.is-unbuilt .stage-node.is-unbuilt {
+      filter: none;
+      opacity: 1;
+    }
+
+    #layer-hub.is-unbuilt {
+      filter: grayscale(100%) brightness(1.22) contrast(0.76);
+      opacity: 0.56;
+    }
+
+    .prop-node.is-unbuilt {
+      filter: grayscale(100%) contrast(0.88) brightness(1.03);
+      opacity: 0.46;
+      cursor: default;
+    }
+
+    .domain-label.is-unbuilt {
+      filter: grayscale(100%);
+      opacity: 0.44;
+      cursor: default;
+    }
+
+    .spoke-trunk.is-unbuilt,
+    .branch-path.is-unbuilt,
+    .junction-dot.is-unbuilt,
+    .connector-arrow.is-unbuilt {
+      filter: grayscale(100%);
+      opacity: 0.36;
+    }
+
+    /* Interactive Hover Only When Lit */
+    .prop-node:not(.is-unbuilt) {
+      cursor: pointer;
+    }
+
+    .prop-node:not(.is-unbuilt):hover .tile-bg {
+      filter: brightness(0.97);
+      stroke-width: 2.2;
+    }
+
+    .domain-label:not(.is-unbuilt) {
+      cursor: pointer;
+    }
+
+    .domain-label:not(.is-unbuilt):hover {
+      opacity: 0.72;
+    }
+
+    .flow-beam {
+      stroke-dasharray: 5 22;
+      animation: flowDash 1.6s linear infinite;
+      pointer-events: none;
+    }
+
+    .rainbow-pulse-fwd,
+    .rainbow-pulse-rev {
+      stroke-dasharray: 18 72;
+      animation: rainbowFlow 3.6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 54; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes rainbowFlow {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 12px 16px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-back" href="../index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <nav class="eco-switch" aria-label="Ecosystem Switcher">
+        <a class="eco-tab" href="../deepaw-ecosystem/">
+          <span class="eco-dot" style="background:#3b82f6;"></span>
+          <span>Electronic · DeePAW</span>
+        </a>
+        <a class="eco-tab active" href="./" aria-current="page">
+          <span class="eco-dot" style="background:#0891b2;"></span>
+          <span>Ionic · AtomicFlow</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mode-switch" role="group" aria-label="Ecosystem Completion View">
+        <button id="btn-current" class="mode-btn active" data-mode="current" type="button" aria-pressed="true">
+          <span class="status-dot"></span>
+          <span>Current</span>
+        </button>
+        <button id="btn-vision" class="mode-btn" data-mode="vision" type="button" aria-pressed="false">
+          <span class="status-dot"></span>
+          <span>Full Vision</span>
+        </button>
+      </div>
+
+      <button id="btn-tour" class="tour-toggle hidden-btn" type="button" aria-pressed="false">
+        <span class="tour-dot"></span>
+        <span id="tour-text">Auto</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="canvas-wrap">
+      <!-- ==================== HORIZONTAL WIDESCREEN IONIC-STEP 7-COLOR PRISM VECTOR (1660 × 900) ==================== -->
+      <svg id="atomicflow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 900" role="img" aria-label="AtomicFlow, AtomicFlow-F, CVNO, EPIC and RSI AI Agent Router Ionic-Step Ecosystem">
+        <defs>
+          <!-- Soft Shadows & Luminous Glows -->
+          <filter id="tile-shadow" x="-18%" y="-18%" width="136%" height="142%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#0f172a" flood-opacity="0.065"/>
+          </filter>
+          <filter id="chip-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+          </filter>
+          <filter id="af-shadow" x="-20%" y="-20%" width="140%" height="146%">
+            <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0284c7" flood-opacity="0.16"/>
+          </filter>
+          <filter id="hub-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="5" stdDeviation="15" flood-color="#f59e0b" flood-opacity="0.28"/>
+          </filter>
+          <filter id="active-glow" x="-36%" y="-36%" width="172%" height="172%">
+            <feDropShadow id="active-glow-flood" dx="0" dy="0" stdDeviation="9.5" flood-color="#f97316" flood-opacity="0.52"/>
+          </filter>
+          <filter id="rainbow-soft" x="-8%" y="-15%" width="116%" height="130%">
+            <feGaussianBlur stdDeviation="0.7"/>
+          </filter>
+
+          <!-- Unified Bright Academic Pastel Gradients -->
+          <radialGradient id="hub-grad" cx="42%" cy="34%" r="66%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="52%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </radialGradient>
+
+          <linearGradient id="crystal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#eef3f8"/>
+          </linearGradient>
+
+          <linearGradient id="af-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#edf6ff"/>
+            <stop offset="100%" stop-color="#dbeafe"/>
+          </linearGradient>
+
+          <linearGradient id="cvno-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ecfafb"/>
+            <stop offset="100%" stop-color="#d5f1f6"/>
+          </linearGradient>
+
+          <linearGradient id="epic-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f3f5fc"/>
+            <stop offset="100%" stop-color="#e5ecfa"/>
+          </linearGradient>
+
+          <!-- Arrowhead Markers (Strictly 7-Color Rainbow Spectrum: R O Y G C B V) -->
+          <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+          </marker>
+          <marker id="arr-ksdft" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4c6b94"/>
+          </marker>
+          <marker id="arr-rsi-ring" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#d97706"/>
+          </marker>
+
+          <marker id="arr-red" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc3f5b"/>
+          </marker>
+          <marker id="arr-red-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#dc3f5b"/>
+          </marker>
+
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e06b1f"/>
+          </marker>
+          <marker id="arr-orange-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#e06b1f"/>
+          </marker>
+
+          <marker id="arr-yellow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c8910a"/>
+          </marker>
+          <marker id="arr-yellow-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#c8910a"/>
+          </marker>
+
+          <marker id="arr-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#25965e"/>
+          </marker>
+          <marker id="arr-green-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#25965e"/>
+          </marker>
+
+          <marker id="arr-cyan" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/>
+          </marker>
+          <marker id="arr-cyan-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#0d9488"/>
+          </marker>
+
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2574c7"/>
+          </marker>
+          <marker id="arr-blue-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#2574c7"/>
+          </marker>
+
+          <marker id="arr-violet" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c4ec4"/>
+          </marker>
+          <marker id="arr-violet-rev" viewBox="0 0 10 10" refX="1.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+            <path d="M 9.5 1.5 L 1.2 5 L 9.5 8.5 z" fill="#7c4ec4"/>
+          </marker>
+        </defs>
+
+        <!-- Pure White Gallery Canvas -->
+        <rect x="0" y="0" width="1660" height="900" fill="#ffffff"/>
+
+        <!-- ==================== GRAND 7-COLOR BACKGROUND RAINBOW REVERSIBLE BRIDGE (Init ⇄ Equilibrium & Dynamics · RSI) ==================== -->
+        <g id="rainbow-bridge" class="rainbow-bridge" data-requires="router" fill="none" stroke-linecap="round">
+
+          <!-- UPPER GRAND 7-BAND RAINBOW ARCH: Init Crystal ──▶ Equilibrium & Dynamics -->
+          <g opacity="0.27" filter="url(#rainbow-soft)">
+            <path d="M 98 370 C 82 104, 620 78, 1011 350" stroke="#f43f5e" stroke-width="6.7"/>
+            <path d="M 103 372 C 92 114, 620 88, 1006 355" stroke="#fb923c" stroke-width="6.7"/>
+            <path d="M 108 374 C 102 124, 620 98, 1001 361" stroke="#facc15" stroke-width="6.7"/>
+            <path d="M 113 375 C 113 134, 620 108, 996 367" stroke="#34d399" stroke-width="6.7"/>
+            <path d="M 118 377 C 124 144, 620 118, 991 373" stroke="#22d3ee" stroke-width="6.7"/>
+            <path d="M 123 379 C 134 154, 620 128, 986 378" stroke="#3b82f6" stroke-width="6.7"/>
+            <path d="M 128 381 C 144 164, 620 138, 981 384" stroke="#a855f7" stroke-width="6.7"/>
+          </g>
+          <path id="rainbow-pulse-top" class="rainbow-pulse-fwd" d="M 113 375 C 113 134, 620 108, 996 367" stroke="#ffffff" stroke-width="14" stroke-opacity="0.48"/>
+          <g stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-opacity="0.95">
+            <g transform="translate(218, 224) rotate(-26)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(298, 197) rotate(-13)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(403, 184) rotate(-2)"><polyline points="-7,-9 5,0 -7,9"/></g>
+          </g>
+          <g font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#475569">
+            <text x="305" y="144" text-anchor="middle">STRUCTURE  →  EQUILIBRIUM &amp; MD</text>
+          </g>
+
+          <!-- LOWER GRAND 7-BAND RAINBOW ARCH: RSI Inverse & Active Generation ──▶ Init Crystal -->
+          <g opacity="0.27" filter="url(#rainbow-soft)">
+            <path d="M 1011 550 C 620 822, 82 796, 98 530" stroke="#f43f5e" stroke-width="6.7"/>
+            <path d="M 1006 545 C 620 812, 92 786, 103 528" stroke="#fb923c" stroke-width="6.7"/>
+            <path d="M 1001 539 C 620 802, 102 776, 108 526" stroke="#facc15" stroke-width="6.7"/>
+            <path d="M 996 533 C 620 792, 113 766, 113 525" stroke="#34d399" stroke-width="6.7"/>
+            <path d="M 991 527 C 620 782, 124 756, 118 523" stroke="#22d3ee" stroke-width="6.7"/>
+            <path d="M 986 522 C 620 772, 134 746, 123 521" stroke="#3b82f6" stroke-width="6.7"/>
+            <path d="M 981 516 C 620 762, 144 736, 128 519" stroke="#a855f7" stroke-width="6.7"/>
+          </g>
+          <path id="rainbow-pulse-bot" class="rainbow-pulse-rev" d="M 996 533 C 620 792, 113 766, 113 525" stroke="#ffffff" stroke-width="14" stroke-opacity="0.48"/>
+          <g stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-opacity="0.95">
+            <g transform="translate(403, 716) rotate(182)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(298, 703) rotate(193)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(218, 676) rotate(206)"><polyline points="-7,-9 5,0 -7,9"/></g>
+          </g>
+          <g font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#475569">
+            <text x="305" y="770" text-anchor="middle">RSI  ·  STABILITY  →  INVERSE DESIGN</text>
+          </g>
+
+          <!-- Clean Bidirectional Accents at Init Crystal Top & Bottom -->
+          <g fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.72">
+            <polyline points="103,365 113,353 123,365" stroke="#25965e"/>
+            <polyline points="103,544 113,532 123,544" stroke="#2574c7"/>
+          </g>
+        </g>
+
+        <!-- Subtle Concentric Orbit Rings Around Hub (cx=1050, cy=450) -->
+        <g fill="none" stroke="#e9eef5" stroke-width="1.3">
+          <circle cx="1050" cy="450" r="142"/>
+          <circle cx="1050" cy="450" r="184"/>
+          <circle cx="1050" cy="450" r="226"/>
+        </g>
+
+        <!-- ==================== DYNAMIC ACTIVE GLOW LAYER ==================== -->
+        <g id="active-glow-layer" fill="none" stroke-linecap="round">
+          <path id="glow-trunk" d="M 1050 352 L 1050 248" stroke="#f97316" stroke-width="14" stroke-opacity="0.22"/>
+          <path id="glow-branch" d="M 1050 248 L 1050 170" stroke="#f97316" stroke-width="14" stroke-opacity="0.22"/>
+        </g>
+
+        <!-- ==================== 7 RADIATING RAINBOW SPOKES & BRANCHES (Clockwise: 红 橙 黄 绿 青 蓝 紫) ==================== -->
+        <g id="layer-spokes" fill="none" stroke-linecap="round">
+
+          <!-- 1. RED · THERMODYNAMICS & PHASE (10:30 NW) -->
+          <g data-domain="thermo">
+            <path id="trunk-thermo" class="spoke-trunk" d="M 975 387 L 880 310" stroke="#dc3f5b" stroke-width="3.2"/>
+            <path id="branch-convex_hull" class="branch-path" data-prop="convex_hull" d="M 880 310 Q 842 208, 808 130" stroke="#f0a3b2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-red)"/>
+            <path id="branch-phase_diag" class="branch-path" data-prop="phase_diag" d="M 880 310 Q 786 248, 734 198" stroke="#f0a3b2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-red)"/>
+            <path id="branch-melting" class="branch-path" data-prop="melting" d="M 880 310 Q 764 294, 674 274" stroke="#f0a3b2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-red)"/>
+          </g>
+
+          <!-- 2. ORANGE · STRUCTURE RELAXATION (12:00 N) -->
+          <g data-domain="relaxation">
+            <path id="trunk-relaxation" class="spoke-trunk" d="M 1050 352 L 1050 248" stroke="#e06b1f" stroke-width="3.2"/>
+            <path id="branch-relax" class="branch-path" data-prop="relax" d="M 1050 248 L 1050 170" stroke="#f5b88a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-orange)"/>
+            <path id="branch-cell_stress" class="branch-path" data-prop="cell_stress" d="M 1050 248 Q 948 232, 874 194" stroke="#f5b88a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-orange)"/>
+            <path id="branch-symmetry" class="branch-path" data-prop="symmetry" d="M 1050 248 Q 996 202, 962 158" stroke="#f5b88a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-orange)"/>
+            <path id="branch-eos" class="branch-path" data-prop="eos" d="M 1050 248 Q 1104 202, 1138 148" stroke="#f5b88a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-orange)"/>
+            <path id="branch-polymorph" class="branch-path" data-prop="polymorph" d="M 1050 248 Q 1152 232, 1226 194" stroke="#f5b88a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-orange)"/>
+          </g>
+
+          <!-- 3. YELLOW · KINETICS & BARRIERS (1:30 NE) -->
+          <g data-domain="kinetics">
+            <path id="trunk-kinetics" class="spoke-trunk" d="M 1125 387 L 1220 310" stroke="#c8910a" stroke-width="3.2"/>
+            <path id="branch-neb" class="branch-path" data-prop="neb" d="M 1220 310 Q 1264 226, 1306 164" stroke="#ebd27a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-yellow)"/>
+            <path id="branch-diffusion" class="branch-path" data-prop="diffusion" d="M 1220 310 Q 1312 248, 1400 212" stroke="#ebd27a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-yellow)"/>
+            <path id="branch-reaction" class="branch-path" data-prop="reaction" d="M 1220 310 Q 1352 308, 1472 316" stroke="#ebd27a" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-yellow)"/>
+          </g>
+
+          <!-- 4. GREEN · ANHARMONIC & LATTICE (3:00 E) -->
+          <g data-domain="anharmonic">
+            <path id="trunk-anharmonic" class="spoke-trunk" d="M 1148 450 L 1292 450" stroke="#25965e" stroke-width="3.2"/>
+            <path id="branch-ifc" class="branch-path" data-prop="ifc" d="M 1292 450 Q 1362 426, 1428 420" stroke="#8fd6b2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-green)"/>
+            <path id="branch-expansion" class="branch-path" data-prop="expansion" d="M 1292 450 Q 1362 496, 1428 520" stroke="#8fd6b2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-green)"/>
+          </g>
+
+          <!-- 5. CYAN · DEFECTS & INTERFACES (4:30 SE) -->
+          <g data-domain="defects">
+            <path id="trunk-defects" class="spoke-trunk" d="M 1125 513 L 1220 590" stroke="#0d9488" stroke-width="3.2"/>
+            <path id="branch-point_defect" class="branch-path" data-prop="point_defect" d="M 1220 590 Q 1344 598, 1454 620" stroke="#8cd6cf" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-cyan)"/>
+            <path id="branch-grain_bound" class="branch-path" data-prop="grain_bound" d="M 1220 590 Q 1312 642, 1386 694" stroke="#8cd6cf" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-cyan)"/>
+            <path id="branch-surf_relax" class="branch-path" data-prop="surf_relax" d="M 1220 590 Q 1264 676, 1296 736" stroke="#8cd6cf" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-cyan)"/>
+          </g>
+
+          <!-- 6. BLUE · LONG-TIME DYNAMICS (6:00 S) -->
+          <g data-domain="dynamics">
+            <path id="trunk-dynamics" class="spoke-trunk" d="M 1050 548 L 1050 666" stroke="#2574c7" stroke-width="3.2"/>
+            <path id="branch-nvt_md" class="branch-path" data-prop="nvt_md" d="M 1050 666 Q 990 700, 962 736" stroke="#93c0f0" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-blue)"/>
+            <path id="branch-rdf_vdos" class="branch-path" data-prop="rdf_vdos" d="M 1050 666 L 1050 735" stroke="#93c0f0" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-blue)"/>
+            <path id="branch-ionic_cond" class="branch-path" data-prop="ionic_cond" d="M 1050 666 Q 1110 700, 1138 736" stroke="#93c0f0" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-blue)"/>
+          </g>
+
+          <!-- 7. VIOLET · UNCERTAINTY & UQ (7:30 SW) -->
+          <g data-domain="uq">
+            <path id="trunk-uq" class="spoke-trunk" d="M 975 513 L 880 590" stroke="#7c4ec4" stroke-width="3.2"/>
+            <path id="branch-epistemic_uq" class="branch-path" data-prop="epistemic_uq" d="M 880 590 Q 764 598, 674 620" stroke="#c2a8eb" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-violet)"/>
+            <path id="branch-phonon_guard" class="branch-path" data-prop="phonon_guard" d="M 880 590 Q 796 642, 750 692" stroke="#c2a8eb" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-violet)"/>
+            <path id="branch-active_loop" class="branch-path" data-prop="active_loop" d="M 880 590 Q 842 672, 828 735" stroke="#c2a8eb" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-violet)"/>
+          </g>
+
+          <!-- Subtle Animated Flow Overlay Along Active Trunk + Branch -->
+          <path id="pulse-trunk" class="flow-beam" d="M 1050 352 L 1050 248" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.45"/>
+          <path id="pulse-branch" class="flow-beam" d="M 1050 248 L 1050 170" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.45"/>
+
+          <!-- Crisp Uncut Rainbow Junction Dots Layered On Top -->
+          <g id="layer-junctions" stroke="#ffffff" stroke-width="2.4">
+            <circle id="junc-thermo" class="junction-dot" data-domain="thermo" cx="880" cy="310" r="9.5" fill="#dc3f5b"/>
+            <circle id="junc-relaxation" class="junction-dot" data-domain="relaxation" cx="1050" cy="248" r="9.5" fill="#e06b1f"/>
+            <circle id="junc-kinetics" class="junction-dot" data-domain="kinetics" cx="1220" cy="310" r="9.5" fill="#c8910a"/>
+            <circle id="junc-anharmonic" class="junction-dot" data-domain="anharmonic" cx="1292" cy="450" r="9.5" fill="#25965e"/>
+            <circle id="junc-defects" class="junction-dot" data-domain="defects" cx="1220" cy="590" r="9.5" fill="#0d9488"/>
+            <circle id="junc-dynamics" class="junction-dot" data-domain="dynamics" cx="1050" cy="666" r="9.5" fill="#2574c7"/>
+            <circle id="junc-uq" class="junction-dot" data-domain="uq" cx="880" cy="590" r="9.5" fill="#7c4ec4"/>
+          </g>
+        </g>
+
+        <!-- ==================== LEFT 4-STAGE IONIC CORE PIPELINE (Unified Bright Pastel System, All h=152) ==================== -->
+        <g id="layer-pipeline">
+          <!-- 1. Init Crystal (x: 56..170, w=114, h=152) -->
+          <g id="node-init_crystal" class="stage-node" data-node="init_crystal" transform="translate(56, 374)">
+            <rect x="0" y="0" width="114" height="152" rx="20" fill="url(#crystal-grad)" stroke="#94a3b8" stroke-width="1.7" filter="url(#tile-shadow)"/>
+            <!-- Slightly Perturbed / Rattled 3D Crystal Lattice Icon -->
+            <g transform="translate(25, 22)" stroke="#334155" stroke-width="1.6" fill="none">
+              <polygon points="8,20 46,16 43,55 5,57" stroke="#334155"/>
+              <polygon points="22,6 60,4 57,42 19,44" stroke="#64748b"/>
+              <line x1="8" y1="20" x2="22" y2="6"/>
+              <line x1="46" y1="16" x2="60" y2="4"/>
+              <line x1="5" y1="57" x2="19" y2="44"/>
+              <line x1="43" y1="55" x2="57" y2="42"/>
+              <circle cx="8" cy="20" r="3.1" fill="#ffffff"/>
+              <circle cx="46" cy="16" r="3.1" fill="#ffffff"/>
+              <circle cx="5" cy="57" r="3.1" fill="#ffffff"/>
+              <circle cx="43" cy="55" r="3.1" fill="#ffffff"/>
+              <circle cx="22" cy="6" r="2.7" fill="#e2e8f0" stroke="#64748b"/>
+              <circle cx="60" cy="4" r="2.7" fill="#e2e8f0" stroke="#64748b"/>
+              <circle cx="57" cy="42" r="2.7" fill="#e2e8f0" stroke="#64748b"/>
+              <!-- Displaced center atom + tiny relaxation cue -->
+              <circle cx="32" cy="31" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <circle cx="27" cy="35" r="4.8" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+            </g>
+            <text x="57" y="110" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Init</text>
+            <text x="57" y="130" text-anchor="middle" font-size="14.5" font-weight="600" fill="#475569">Crystal</text>
+          </g>
+
+          <!-- Arrow 1: input -->
+          <g id="arrow-input" class="connector-arrow" data-requires="af_suite">
+            <line x1="172" y1="450" x2="222" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+            <text x="198" y="435" text-anchor="middle" font-size="15.5" font-weight="500" fill="#334155">input</text>
+          </g>
+
+          <!-- 2. Shared-Trunk Twin Frame: AtomicFlow + AtomicFlow-F (x: 228..384, w=156, h=152) -->
+          <g id="node-af_suite" class="stage-node" data-node="af_suite" transform="translate(228, 374)">
+            <rect x="0" y="0" width="156" height="152" rx="20" fill="url(#af-grad)" stroke="#3b82f6" stroke-width="1.9" filter="url(#af-shadow)"/>
+            <text x="78" y="27" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.9" fill="#1d4ed8">SHARED TRUNK</text>
+            <line x1="22" y1="36" x2="134" y2="36" stroke="#bfdbfe" stroke-width="1.1"/>
+
+            <!-- Twin Chip 1: AtomicFlow (Force-Free Quotient-Manifold Flow) -->
+            <g id="node-atomicflow" class="stage-node" data-node="atomicflow" transform="translate(15, 45)">
+              <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#chip-shadow)"/>
+              <!-- Mini Geodesic Flow Descent Icon -->
+              <g transform="translate(10, 10)" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round">
+                <path d="M 2 3 C 4 12, 7 16, 10 17"/>
+                <path d="M 18 3 C 16 12, 13 16, 10 17"/>
+                <circle cx="10" cy="17" r="2.2" fill="#0284c7" stroke="none"/>
+              </g>
+              <text x="76" y="25" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0f2b5b">AtomicFlow</text>
+            </g>
+
+            <!-- Shared Backbone Indicator -->
+            <g stroke="#3b82f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <line x1="68" y1="88" x2="68" y2="98"/>
+              <polyline points="65,95 68,98 71,95"/>
+              <line x1="88" y1="98" x2="88" y2="88"/>
+              <polyline points="85,91 88,88 91,91"/>
+            </g>
+
+            <!-- Twin Chip 2: AtomicFlow-F (Conservative Force Field -∇E) -->
+            <g id="node-atomicflow_f" class="stage-node" data-node="atomicflow_f" transform="translate(15, 101)">
+              <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#chip-shadow)"/>
+              <!-- Mini Conservative Gradient Vector Icon -->
+              <g transform="translate(10, 11)" fill="none" stroke="#1d4ed8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 2 14 Q 10 1, 18 14"/>
+                <line x1="10" y1="5" x2="10" y2="16"/>
+                <polyline points="7,13 10,16 13,13"/>
+              </g>
+              <text x="76" y="25" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0f2b5b">AtomicFlow-F</text>
+            </g>
+          </g>
+
+          <!-- Arrow 2: G*, F (Exact optical match to "input") -->
+          <g id="arrow-gf" class="connector-arrow" data-requires="cvno">
+            <line x1="386" y1="450" x2="436" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+            <text x="412" y="435" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="600" fill="#334155">G*, F</text>
+          </g>
+
+          <!-- 3. CVNO (x: 442..568, w=126, h=152, Continuous-Time Velocity Neural Operator) -->
+          <g id="node-cvno" class="stage-node" data-node="cvno" transform="translate(442, 374)">
+            <rect x="0" y="0" width="126" height="152" rx="20" fill="url(#cvno-grad)" stroke="#0891b2" stroke-width="1.8" filter="url(#tile-shadow)"/>
+            <!-- Continuous-Time Phase/Trajectory Rollout Graphic -->
+            <g transform="translate(18, 22)" fill="none">
+              <!-- Time stride ticks -->
+              <line x1="8" y1="60" x2="82" y2="60" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.45"/>
+              <line x1="22" y1="57" x2="22" y2="63" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.6"/>
+              <line x1="45" y1="57" x2="45" y2="63" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.6"/>
+              <line x1="68" y1="57" x2="68" y2="63" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.6"/>
+              <!-- Smooth continuous semigroup velocity operator curves -->
+              <path d="M 8 44 C 22 14, 34 14, 46 34 C 58 54, 70 22, 82 14" stroke="#0e7490" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M 8 50 C 24 24, 36 26, 48 42 C 60 56, 72 32, 82 26" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,2.5" stroke-linecap="round"/>
+              <!-- Forward stride jump dots -->
+              <circle cx="22" cy="24" r="3" fill="#ffffff" stroke="#0e7490" stroke-width="1.6"/>
+              <circle cx="46" cy="34" r="3" fill="#ffffff" stroke="#0e7490" stroke-width="1.6"/>
+              <circle cx="68" cy="28" r="3" fill="#06b6d4" stroke="#0e7490" stroke-width="1.6"/>
+              <polyline points="77,11 83,13 80,19" stroke="#0e7490" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="63" y="119" text-anchor="middle" font-size="17" font-weight="800" fill="#164e63" letter-spacing="0.4">CVNO</text>
+          </g>
+
+          <!-- Arrow 3: CVNO -> EPIC -->
+          <g id="arrow-epic" class="connector-arrow" data-requires="epic">
+            <line x1="570" y1="450" x2="620" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+          </g>
+
+          <!-- 4. EPIC (x: 626..752, w=126, h=152, Energy-Propagated Intrinsic Confidence) -->
+          <g id="node-epic" class="stage-node" data-node="epic" transform="translate(626, 374)">
+            <rect x="0" y="0" width="126" height="152" rx="20" fill="url(#epic-grad)" stroke="#5b78a8" stroke-width="1.8" filter="url(#tile-shadow)"/>
+            <!-- Energy-Propagated NIG Uncertainty Envelope Graphic -->
+            <g transform="translate(18, 22)" fill="none">
+              <!-- Calibrated epistemic confidence band -->
+              <path d="M 8 36 Q 32 10, 56 26 T 82 14 L 82 40 Q 58 54, 34 38 T 8 54 Z" fill="#6366f1" fill-opacity="0.16"/>
+              <path d="M 8 36 Q 32 10, 56 26 T 82 14" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-opacity="0.8"/>
+              <path d="M 8 54 Q 32 28, 56 44 T 82 40" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-opacity="0.8"/>
+              <!-- Mean conservative PES curve -->
+              <path d="M 8 45 Q 32 19, 56 35 T 82 27" stroke="#1e3a5f" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Anchor points with vertical error bar cue -->
+              <line x1="45" y1="19" x2="45" y2="41" stroke="#4f46e5" stroke-width="1.5"/>
+              <circle cx="45" cy="30" r="3.4" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+              <circle cx="72" cy="30" r="3.2" fill="#4f46e5"/>
+            </g>
+            <text x="63" y="119" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a5f" letter-spacing="0.5">EPIC</text>
+          </g>
+
+          <!-- Horizontal Feed Arrow: EPIC -> AI Agent Router -->
+          <g id="arrow-router" class="connector-arrow" data-requires="router">
+            <line x1="754" y1="450" x2="942" y2="450" stroke="#4c6b94" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+          </g>
+        </g>
+
+        <!-- ==================== CENTRAL HUB: RSI AI AGENT ROUTER ==================== -->
+        <g id="layer-hub" data-node="router">
+          <g fill="none" stroke="#d97706" stroke-width="1.9" stroke-opacity="0.72" stroke-linecap="round">
+            <path d="M 968 380 A 108 108 0 0 1 1022 346" marker-end="url(#arr-rsi-ring)"/>
+            <path d="M 1132 520 A 108 108 0 0 1 1078 554" marker-end="url(#arr-rsi-ring)"/>
+          </g>
+
+          <circle cx="1050" cy="450" r="98" fill="url(#hub-grad)" stroke="#fef3c7" stroke-width="3.5" filter="url(#hub-glow)"/>
+          <circle cx="1050" cy="450" r="88" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+
+          <g transform="translate(1010, 370) scale(1.05)" stroke="#1e293b" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 34 8 C 20 8, 12 16, 12 26 C 6 29, 6 40, 12 44 C 11 54, 20 62, 34 60 Z"/>
+            <path d="M 42 8 C 56 8, 64 16, 64 26 C 70 29, 70 40, 64 44 C 65 54, 56 62, 42 60 Z"/>
+            <polyline points="19,20 25,20 28,24"/>
+            <polyline points="17,35 25,35"/>
+            <polyline points="19,49 25,49 28,45"/>
+            <polyline points="57,20 51,20 48,24"/>
+            <polyline points="59,35 51,35"/>
+            <polyline points="57,49 51,49 48,45"/>
+            <circle cx="18" cy="20" r="1.8" fill="#1e293b"/>
+            <circle cx="16" cy="35" r="1.8" fill="#1e293b"/>
+            <circle cx="18" cy="49" r="1.8" fill="#1e293b"/>
+            <circle cx="58" cy="20" r="1.8" fill="#1e293b"/>
+            <circle cx="60" cy="35" r="1.8" fill="#1e293b"/>
+            <circle cx="58" cy="49" r="1.8" fill="#1e293b"/>
+            <rect x="25" y="22" width="26" height="26" rx="5" fill="#fde047" stroke="#1e293b" stroke-width="2.0"/>
+            <text x="38" y="40" text-anchor="middle" stroke="none" fill="#1e293b" font-size="13.5" font-weight="800">AI</text>
+          </g>
+
+          <text x="1050" y="472" text-anchor="middle" font-size="21.5" font-weight="800" fill="#1e293b" letter-spacing="-0.2">AI Agent</text>
+          <text x="1050" y="497" text-anchor="middle" font-size="21.5" font-weight="800" fill="#1e293b" letter-spacing="-0.2">Router</text>
+
+          <g transform="translate(1018, 509)">
+            <rect x="0" y="0" width="64" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.72" stroke="#b45309" stroke-opacity="0.32" stroke-width="1"/>
+            <g transform="translate(10, 5.2)" fill="none" stroke="#92400e" stroke-width="1.45" stroke-linecap="round">
+              <path d="M 9 3.5 A 4.5 4.5 0 1 0 7.8 8.6"/>
+              <polyline points="7.5,1.5 9.8,3.6 7.4,5.1"/>
+            </g>
+            <text x="40" y="14.5" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="0.6" fill="#78350f">RSI</text>
+          </g>
+        </g>
+
+        <!-- ==================== 7 RAINBOW IONIC DOMAIN HEADERS (红 橙 黄 绿 青 蓝 紫) ==================== -->
+        <g id="layer-headers" font-size="14" font-weight="700" letter-spacing="1.1">
+          <!-- 1. Red (10:30 NW) -->
+          <text class="domain-label" data-domain="thermo" x="556" y="128" text-anchor="middle" fill="#dc3f5b">THERMODYNAMICS</text>
+          <text class="domain-label" data-domain="thermo" x="556" y="147" text-anchor="middle" fill="#dc3f5b">&amp; PHASE</text>
+
+          <!-- 2. Orange (12:00 N) -->
+          <text class="domain-label" data-domain="relaxation" x="1050" y="28" text-anchor="middle" fill="#e06b1f">STRUCTURE RELAXATION</text>
+
+          <!-- 3. Yellow (1:30 NE) -->
+          <text class="domain-label" data-domain="kinetics" x="1528" y="152" text-anchor="middle" fill="#b88205">KINETICS &amp;</text>
+          <text class="domain-label" data-domain="kinetics" x="1528" y="171" text-anchor="middle" fill="#b88205">BARRIERS</text>
+
+          <!-- 4. Green (3:00 E) -->
+          <text class="domain-label" data-domain="anharmonic" x="1574" y="468" text-anchor="middle" fill="#25965e" transform="rotate(90 1574 468)">ANHARMONIC</text>
+
+          <!-- 5. Cyan (4:30 SE) -->
+          <text class="domain-label" data-domain="defects" x="1534" y="762" text-anchor="middle" fill="#0d9488">DEFECTS &amp;</text>
+          <text class="domain-label" data-domain="defects" x="1534" y="781" text-anchor="middle" fill="#0d9488">INTERFACES</text>
+
+          <!-- 6. Blue (6:00 S) -->
+          <text class="domain-label" data-domain="dynamics" x="1050" y="874" text-anchor="middle" fill="#2574c7">LONG-TIME DYNAMICS</text>
+
+          <!-- 7. Violet (7:30 SW) -->
+          <text class="domain-label" data-domain="uq" x="572" y="762" text-anchor="middle" fill="#7c4ec4">UNCERTAINTY</text>
+          <text class="domain-label" data-domain="uq" x="572" y="781" text-anchor="middle" fill="#7c4ec4">&amp; UQ</text>
+        </g>
+
+        <!-- ==================== 22 FLOATING IONIC-STEP ICON TILES IN STRICT 7-COLOR RAINBOW ORDER ==================== -->
+        <g id="layer-tiles">
+
+          <!-- ========== 1. RED · THERMODYNAMICS & PHASE (10:30 NW) ========== -->
+          <!-- Convex Hull (LIT in Current) -->
+          <g class="prop-node" data-domain="thermo" data-prop="convex_hull" transform="translate(739, 83)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fde2e7" stroke="#e87a8f" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <!-- Convex Hull Lower Envelope -->
+            <line x1="10" y1="20" x2="52" y2="20" stroke="#9f1d35" stroke-width="1.2" stroke-dasharray="2.5,2" stroke-opacity="0.55"/>
+            <polyline points="11,20 22,42 38,46 51,20" fill="#dc3f5b" fill-opacity="0.16" stroke="#9f1d35" stroke-width="1.9" stroke-linejoin="round"/>
+            <circle cx="22" cy="42" r="3" fill="#dc3f5b"/>
+            <circle cx="38" cy="46" r="3" fill="#dc3f5b"/>
+            <circle cx="30" cy="31" r="2.3" fill="#ffffff" stroke="#9f1d35" stroke-width="1.3"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Convex</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Hull</text>
+          </g>
+
+          <!-- Phase Diagram -->
+          <g class="prop-node" data-domain="thermo" data-prop="phase_diag" transform="translate(665, 145)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fde2e7" stroke="#e87a8f" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <!-- Ternary Gibbs Phase Triangle -->
+            <polygon points="31,11 52,48 10,48" fill="none" stroke="#9f1d35" stroke-width="1.6" stroke-linejoin="round"/>
+            <line x1="31" y1="11" x2="26" y2="33" stroke="#9f1d35" stroke-width="1.2"/>
+            <line x1="10" y1="48" x2="26" y2="33" stroke="#9f1d35" stroke-width="1.2"/>
+            <line x1="52" y1="48" x2="26" y2="33" stroke="#9f1d35" stroke-width="1.2"/>
+            <line x1="21" y1="29" x2="41" y2="29" stroke="#dc3f5b" stroke-width="1.2" stroke-dasharray="2,2"/>
+            <circle cx="26" cy="33" r="3" fill="#dc3f5b"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Phase</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Diagram</text>
+          </g>
+
+          <!-- Melting Point -->
+          <g class="prop-node" data-domain="thermo" data-prop="melting" transform="translate(603, 235)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fde2e7" stroke="#e87a8f" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#9f1d35" stroke-width="1.5"/>
+            <!-- Solid-to-liquid enthalpy step at T_m -->
+            <path d="M 14 43 L 28 37 L 31 21 L 49 14" fill="none" stroke="#9f1d35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="29.5" y1="16" x2="29.5" y2="48" stroke="#dc3f5b" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Melting</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Point</text>
+          </g>
+
+          <!-- ========== 2. ORANGE · STRUCTURE RELAXATION (12:00 N) ========== -->
+          <!-- Cell & Stress -->
+          <g class="prop-node" data-domain="relaxation" data-prop="cell_stress" transform="translate(835, 87)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#ffedd5" stroke="#f19b5c" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <rect x="17" y="17" width="28" height="28" rx="3" fill="#ea580c" fill-opacity="0.16" stroke="#9a3412" stroke-width="1.6"/>
+            <g stroke="#9a3412" stroke-width="1.5" stroke-linecap="round">
+              <line x1="9" y1="31" x2="15" y2="31"/>
+              <line x1="47" y1="31" x2="53" y2="31"/>
+              <line x1="31" y1="9" x2="31" y2="15"/>
+              <line x1="31" y1="47" x2="31" y2="53"/>
+            </g>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Cell &amp;</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stress</text>
+          </g>
+
+          <!-- Symmetry -->
+          <g class="prop-node" data-domain="relaxation" data-prop="symmetry" transform="translate(919, 57)">
+            <rect class="tile-bg" x="0" y="0" width="58" height="58" rx="13" fill="#ffedd5" stroke="#f19b5c" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polygon points="29,9 48,29 29,49 10,29" fill="none" stroke="#9a3412" stroke-width="1.5"/>
+            <line x1="29" y1="9" x2="29" y2="49" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+            <line x1="10" y1="29" x2="48" y2="29" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+            <circle cx="29" cy="29" r="4" fill="#ea580c"/>
+            <text x="29" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">Symmetry</text>
+          </g>
+
+          <!-- Ground-State Relax (Hero Center Tile, LIT in Current) -->
+          <g class="prop-node" data-domain="relaxation" data-prop="relax" transform="translate(1015, 52)">
+            <rect class="tile-bg" x="0" y="0" width="70" height="70" rx="14" fill="#fed7aa" stroke="#f19b5c" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <g transform="translate(10, 12)" fill="none">
+              <!-- PES Energy Basin + Direct Quotient-Manifold Flow Descent -->
+              <path d="M 4 8 Q 25 56, 46 8" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 10 10 C 14 24, 19 34, 24 38" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <circle cx="10" cy="10" r="2.8" fill="#ffffff" stroke="#9a3412" stroke-width="1.4"/>
+              <circle cx="25" cy="39" r="5" fill="#ea580c" fill-opacity="0.28"/>
+              <circle cx="25" cy="39" r="3.2" fill="#9a3412"/>
+            </g>
+            <text x="35" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Ground-State</text>
+            <text x="35" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Relax</text>
+          </g>
+
+          <!-- EOS Curve -->
+          <g class="prop-node" data-domain="relaxation" data-prop="eos" transform="translate(1123, 57)">
+            <rect class="tile-bg" x="0" y="0" width="58" height="58" rx="13" fill="#ffedd5" stroke="#f19b5c" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,12 11,45 47,45" fill="none" stroke="#9a3412" stroke-width="1.4"/>
+            <path d="M 15 16 C 19 42, 30 42, 46 26" fill="none" stroke="#9a3412" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="25" cy="37" r="2.8" fill="#ea580c"/>
+            <text x="29" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">EOS Curve</text>
+          </g>
+
+          <!-- Polymorphs -->
+          <g class="prop-node" data-domain="relaxation" data-prop="polymorph" transform="translate(1203, 87)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#ffedd5" stroke="#f19b5c" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <!-- Multi-Basin Energy Landscape -->
+            <path d="M 10 20 Q 20 50, 29 29 T 44 45 Q 49 48, 53 22" fill="none" stroke="#9a3412" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="20" cy="37" r="2.8" fill="#ffffff" stroke="#9a3412" stroke-width="1.4"/>
+            <circle cx="44" cy="44" r="3" fill="#ea580c"/>
+            <text x="31" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Polymorphs</text>
+          </g>
+
+          <!-- ========== 3. YELLOW · KINETICS & BARRIERS (1:30 NE) ========== -->
+          <!-- NEB Barrier -->
+          <g class="prop-node" data-domain="kinetics" data-prop="neb" transform="translate(1315, 121)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fef3c7" stroke="#e5be45" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <!-- Activation Barrier Curve E_a -->
+            <path d="M 10 43 C 20 43, 22 16, 31 16 C 40 16, 42 40, 52 40" fill="none" stroke="#854d0e" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13" cy="43" r="2.8" fill="#854d0e"/>
+            <circle cx="31" cy="16" r="3" fill="#eab308" stroke="#854d0e" stroke-width="1.4"/>
+            <circle cx="49" cy="40" r="2.8" fill="#854d0e"/>
+            <line x1="31" y1="21" x2="31" y2="43" stroke="#ca8a04" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">NEB</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Barrier</text>
+          </g>
+
+          <!-- Ion Diffusion -->
+          <g class="prop-node" data-domain="kinetics" data-prop="diffusion" transform="translate(1410, 174)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fef3c7" stroke="#e5be45" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#854d0e" stroke-width="1.5"/>
+            <path d="M 14 45 L 22 39 L 27 41 L 36 28 L 41 30 L 49 17" fill="none" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="45" x2="49" y2="18" stroke="#ca8a04" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Ion</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Diffusion</text>
+          </g>
+
+          <!-- Reaction Path -->
+          <g class="prop-node" data-domain="kinetics" data-prop="reaction" transform="translate(1482, 286)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fef3c7" stroke="#e5be45" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <circle cx="17" cy="41" r="4.5" fill="#ffffff" stroke="#854d0e" stroke-width="1.5"/>
+            <circle cx="45" cy="21" r="4.5" fill="#eab308" stroke="#854d0e" stroke-width="1.5"/>
+            <path d="M 21 37 Q 31 19, 40 22" fill="none" stroke="#854d0e" stroke-width="1.8" stroke-dasharray="3,2.5"/>
+            <circle cx="31" cy="25" r="2.6" fill="#ca8a04"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Reaction</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Pathway</text>
+          </g>
+
+          <!-- ========== 4. GREEN · ANHARMONIC & LATTICE (3:00 E) ========== -->
+          <!-- Anharmonic IFC -->
+          <g class="prop-node" data-domain="anharmonic" data-prop="ifc" transform="translate(1437, 389)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d4f3e3" stroke="#5ec290" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <!-- Harmonic dashed vs Anharmonic solid well -->
+            <path d="M 14 16 Q 31 58, 48 16" fill="none" stroke="#5ec290" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <path d="M 17 14 C 19 46, 30 48, 50 28" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="27" cy="40" r="2.8" fill="#166534"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Anharmonic</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">IFC</text>
+          </g>
+
+          <!-- Thermal Expansion -->
+          <g class="prop-node" data-domain="anharmonic" data-prop="expansion" transform="translate(1437, 493)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d4f3e3" stroke="#5ec290" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <rect x="20" y="20" width="22" height="22" rx="3" fill="none" stroke="#166534" stroke-width="1.5" stroke-dasharray="2.5,2"/>
+            <rect x="13" y="13" width="36" height="36" rx="4" fill="#25965e" fill-opacity="0.14" stroke="#166534" stroke-width="1.7"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Thermal</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Expansion</text>
+          </g>
+
+          <!-- ========== 5. CYAN · DEFECTS & INTERFACES (4:30 SE) ========== -->
+          <!-- Point Defects -->
+          <g class="prop-node" data-domain="defects" data-prop="point_defect" transform="translate(1463, 591)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d0f4f1" stroke="#5ac6bc" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <!-- 3x3 Lattice Grid with Vacancy -->
+            <g fill="#115e59">
+              <circle cx="17" cy="17" r="3"/>
+              <circle cx="31" cy="17" r="3"/>
+              <circle cx="45" cy="17" r="3"/>
+              <circle cx="17" cy="31" r="3"/>
+              <circle cx="45" cy="31" r="3"/>
+              <circle cx="17" cy="45" r="3"/>
+              <circle cx="31" cy="45" r="3"/>
+              <circle cx="45" cy="45" r="3"/>
+            </g>
+            <circle cx="31" cy="31" r="4.8" fill="none" stroke="#0d9488" stroke-width="1.7" stroke-dasharray="2.5,2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Point</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Defects</text>
+          </g>
+
+          <!-- Grain Boundary -->
+          <g class="prop-node" data-domain="defects" data-prop="grain_bound" transform="translate(1395, 681)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d0f4f1" stroke="#5ac6bc" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <line x1="31" y1="10" x2="31" y2="52" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="3,2"/>
+            <g fill="#115e59">
+              <circle cx="16" cy="18" r="2.6"/><circle cx="24" cy="24" r="2.6"/>
+              <circle cx="16" cy="32" r="2.6"/><circle cx="24" cy="38" r="2.6"/>
+              <circle cx="16" cy="46" r="2.6"/>
+              <circle cx="46" cy="18" r="2.6"/><circle cx="38" cy="24" r="2.6"/>
+              <circle cx="46" cy="32" r="2.6"/><circle cx="38" cy="38" r="2.6"/>
+              <circle cx="46" cy="46" r="2.6"/>
+            </g>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Grain</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Boundary</text>
+          </g>
+
+          <!-- Surface Reconstruction -->
+          <g class="prop-node" data-domain="defects" data-prop="surf_relax" transform="translate(1291, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d0f4f1" stroke="#5ac6bc" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <g fill="#115e59">
+              <circle cx="16" cy="44" r="2.8"/><circle cx="31" cy="44" r="2.8"/><circle cx="46" cy="44" r="2.8"/>
+              <circle cx="16" cy="33" r="2.8"/><circle cx="31" cy="33" r="2.8"/><circle cx="46" cy="33" r="2.8"/>
+            </g>
+            <!-- Reconstructed wavy top layer -->
+            <path d="M 14 21 Q 23 15, 31 22 T 48 18" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+            <circle cx="16" cy="20" r="2.9" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+            <circle cx="31" cy="22" r="2.9" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+            <circle cx="46" cy="19" r="2.9" fill="#14b8a6" stroke="#115e59" stroke-width="1.2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Surface</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Relax</text>
+          </g>
+
+          <!-- ========== 6. BLUE · LONG-TIME DYNAMICS (6:00 S) ========== -->
+          <!-- NVT / NPT MD (LIT in Current) -->
+          <g class="prop-node" data-domain="dynamics" data-prop="nvt_md" transform="translate(913, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#dbeafe" stroke="#69a5e6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#1e40af" stroke-width="1.5"/>
+            <line x1="11" y1="30" x2="51" y2="30" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+            <path d="M 13 33 L 18 24 L 23 36 L 28 22 L 33 34 L 38 25 L 43 35 L 49 27" fill="none" stroke="#1e40af" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">NVT /</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">NPT MD</text>
+          </g>
+
+          <!-- RDF & VDOS -->
+          <g class="prop-node" data-domain="dynamics" data-prop="rdf_vdos" transform="translate(1019, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#dbeafe" stroke="#69a5e6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#1e40af" stroke-width="1.5"/>
+            <path d="M 13 47 L 19 47 L 24 16 L 29 41 L 35 28 L 41 39 L 46 33 L 50 36" fill="#3b82f6" fill-opacity="0.22" stroke="#1e40af" stroke-width="1.7" stroke-linejoin="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">RDF &amp;</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">VDOS</text>
+          </g>
+
+          <!-- Ionic Conductivity -->
+          <g class="prop-node" data-domain="dynamics" data-prop="ionic_cond" transform="translate(1125, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#dbeafe" stroke="#69a5e6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#1e40af" stroke-width="1.5"/>
+            <line x1="16" y1="19" x2="46" y2="42" stroke="#1e40af" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="22" cy="23.5" r="2.7" fill="#3b82f6"/>
+            <circle cx="31" cy="30.5" r="2.7" fill="#3b82f6"/>
+            <circle cx="40" cy="37.5" r="2.7" fill="#3b82f6"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Ionic</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Cond.</text>
+          </g>
+
+          <!-- ========== 7. VIOLET · UNCERTAINTY & UQ (7:30 SW) ========== -->
+          <!-- Epistemic UQ (LIT in Current) -->
+          <g class="prop-node" data-domain="uq" data-prop="epistemic_uq" transform="translate(603, 593)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#ede2fb" stroke="#a47ee0" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <path d="M 11 33 Q 26 14, 38 28 T 51 17 L 51 39 Q 38 49, 26 36 T 11 47 Z" fill="#8b5cf6" fill-opacity="0.26"/>
+            <path d="M 11 40 Q 26 25, 38 38 T 51 28" fill="none" stroke="#53298c" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="31" cy="32" r="2.8" fill="#ffffff" stroke="#53298c" stroke-width="1.6"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Epistemic</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">UQ</text>
+          </g>
+
+          <!-- Phonon Guard -->
+          <g class="prop-node" data-domain="uq" data-prop="phonon_guard" transform="translate(681, 681)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#ede2fb" stroke="#a47ee0" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <path d="M 31 11 L 47 18 L 47 32 C 47 42, 39 48, 31 52 C 23 48, 15 42, 15 32 L 15 18 Z" fill="#c4b5fd" fill-opacity="0.35" stroke="#53298c" stroke-width="1.7" stroke-linejoin="round"/>
+            <polyline points="23,31 29,37 40,25" fill="none" stroke="#53298c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Phonon</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Guard</text>
+          </g>
+
+          <!-- Active Loop -->
+          <g class="prop-node" data-domain="uq" data-prop="active_loop" transform="translate(783, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#ede2fb" stroke="#a47ee0" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <path d="M 43 24 A 14 14 0 1 0 43 38" fill="none" stroke="#53298c" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="38,23 44,25 43,19" fill="none" stroke="#53298c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="31" r="4" fill="#7c4ec4"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Active</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Loop</text>
+          </g>
+
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // IONIC-STEP ECOSYSTEM BUILD PROGRESS (Add IDs as modules are completed)
+      // Core stages:   'init_crystal', 'af_suite', 'atomicflow', 'atomicflow_f', 'cvno', 'epic', 'router'
+      // 1. Red    (Thermo):     'convex_hull', 'phase_diag', 'melting'
+      // 2. Orange (Relaxation): 'relax', 'cell_stress', 'symmetry', 'eos', 'polymorph'
+      // 3. Yellow (Kinetics):   'neb', 'diffusion', 'reaction'
+      // 4. Green  (Anharmonic): 'ifc', 'expansion'
+      // 5. Cyan   (Defects):    'point_defect', 'grain_bound', 'surf_relax'
+      // 6. Blue   (Dynamics):   'nvt_md', 'rdf_vdos', 'ionic_cond'
+      // 7. Violet (UQ):         'epistemic_uq', 'phonon_guard', 'active_loop'
+      // =========================================================================
+      const COMPLETED = new Set([
+        'init_crystal',
+        'af_suite',
+        'atomicflow',
+        'atomicflow_f',
+        'cvno',
+        'epic',
+        'convex_hull',
+        'relax',
+        'nvt_md',
+        'epistemic_uq'
+      ]);
+
+      // Strictly ordered clockwise along the 7-color rainbow spectrum (R -> O -> Y -> G -> C -> B -> V)
+      const DOMAIN_STYLE = {
+        thermo:     { color: '#dc3f5b', glow: '#f43f5e', light: '#f0a3b2', revMarker: 'url(#arr-red-rev)',    defaultProp: 'convex_hull',  props: ['convex_hull', 'phase_diag', 'melting'] },
+        relaxation: { color: '#e06b1f', glow: '#f97316', light: '#f5b88a', revMarker: 'url(#arr-orange-rev)', defaultProp: 'relax',        props: ['relax', 'cell_stress', 'symmetry', 'eos', 'polymorph'] },
+        kinetics:   { color: '#c8910a', glow: '#eab308', light: '#ebd27a', revMarker: 'url(#arr-yellow-rev)', defaultProp: 'neb',          props: ['neb', 'diffusion', 'reaction'] },
+        anharmonic: { color: '#25965e', glow: '#34d399', light: '#8fd6b2', revMarker: 'url(#arr-green-rev)',  defaultProp: 'ifc',          props: ['ifc', 'expansion'] },
+        defects:    { color: '#0d9488', glow: '#14b8a6', light: '#8cd6cf', revMarker: 'url(#arr-cyan-rev)',   defaultProp: 'point_defect', props: ['point_defect', 'grain_bound', 'surf_relax'] },
+        dynamics:   { color: '#2574c7', glow: '#3b82f6', light: '#93c0f0', revMarker: 'url(#arr-blue-rev)',   defaultProp: 'nvt_md',       props: ['nvt_md', 'rdf_vdos', 'ionic_cond'] },
+        uq:         { color: '#7c4ec4', glow: '#a855f7', light: '#c2a8eb', revMarker: 'url(#arr-violet-rev)', defaultProp: 'epistemic_uq', props: ['epistemic_uq', 'phonon_guard', 'active_loop'] }
+      };
+
+      const ORIG_STROKES = {
+        thermo:     '#e87a8f',
+        relaxation: '#f19b5c',
+        kinetics:   '#e5be45',
+        anharmonic: '#5ec290',
+        defects:    '#5ac6bc',
+        dynamics:   '#69a5e6',
+        uq:         '#a47ee0'
+      };
+
+      const DOMAIN_ORDER = Object.keys(DOMAIN_STYLE);
+      let viewMode = 'current';
+      let activeDomain = 'relaxation';
+      let activeProp = 'relax';
+      let tourTimer = null;
+
+      const glowLayer = document.getElementById('active-glow-layer');
+      const glowTrunk = document.getElementById('glow-trunk');
+      const glowBranch = document.getElementById('glow-branch');
+      const pulseTrunk = document.getElementById('pulse-trunk');
+      const pulseBranch = document.getElementById('pulse-branch');
+      const rainbowBridge = document.getElementById('rainbow-bridge');
+      const rainbowPulseTop = document.getElementById('rainbow-pulse-top');
+      const rainbowPulseBot = document.getElementById('rainbow-pulse-bot');
+      const activeGlowFlood = document.getElementById('active-glow-flood');
+      const btnCurrent = document.getElementById('btn-current');
+      const btnVision = document.getElementById('btn-vision');
+      const btnTour = document.getElementById('btn-tour');
+      const tourText = document.getElementById('tour-text');
+      const hubEl = document.getElementById('layer-hub');
+
+      function isNodeLit(id) {
+        if (viewMode === 'vision') return true;
+        if (id === 'af_suite') {
+          return COMPLETED.has('af_suite') || COMPLETED.has('atomicflow') || COMPLETED.has('atomicflow_f');
+        }
+        return COMPLETED.has(id);
+      }
+
+      function isDomainLit(domainKey) {
+        if (viewMode === 'vision') return true;
+        return DOMAIN_STYLE[domainKey].props.some(p => COMPLETED.has(p));
+      }
+
+      function applyProgressLighting() {
+        document.querySelectorAll('.stage-node').forEach(el => {
+          el.classList.toggle('is-unbuilt', !isNodeLit(el.dataset.node));
+        });
+
+        document.querySelectorAll('.connector-arrow').forEach(el => {
+          el.classList.toggle('is-unbuilt', !isNodeLit(el.dataset.requires));
+        });
+
+        const routerLit = isNodeLit('router');
+        hubEl.classList.toggle('is-unbuilt', !routerLit);
+        if (rainbowBridge) rainbowBridge.classList.toggle('is-unbuilt', !routerLit);
+        if (rainbowPulseTop) rainbowPulseTop.style.opacity = routerLit ? '0.48' : '0';
+        if (rainbowPulseBot) rainbowPulseBot.style.opacity = routerLit ? '0.48' : '0';
+
+        DOMAIN_ORDER.forEach(d => {
+          const domHasLitProp = isDomainLit(d);
+          const spokeLit = routerLit && domHasLitProp;
+          const trunk = document.getElementById('trunk-' + d);
+          const junc = document.getElementById('junc-' + d);
+          if (trunk) trunk.classList.toggle('is-unbuilt', !spokeLit);
+          if (junc) junc.classList.toggle('is-unbuilt', !spokeLit);
+
+          document.querySelectorAll(`.domain-label[data-domain="${d}"]`).forEach(lbl => {
+            lbl.classList.toggle('is-unbuilt', !domHasLitProp);
+          });
+        });
+
+        document.querySelectorAll('.prop-node').forEach(node => {
+          const lit = isNodeLit(node.dataset.prop);
+          node.classList.toggle('is-unbuilt', !lit);
+          const br = document.getElementById('branch-' + node.dataset.prop);
+          if (br) br.classList.toggle('is-unbuilt', !(routerLit && lit));
+        });
+      }
+
+      function clearActiveHighlight() {
+        glowLayer.style.opacity = '0';
+        pulseTrunk.style.opacity = '0';
+        pulseBranch.style.opacity = '0';
+
+        DOMAIN_ORDER.forEach(d => {
+          const trunk = document.getElementById('trunk-' + d);
+          if (trunk) {
+            trunk.setAttribute('stroke-width', '3.0');
+            trunk.removeAttribute('marker-start');
+            trunk.removeAttribute('opacity');
+          }
+        });
+
+        document.querySelectorAll('.branch-path').forEach(br => {
+          const d = br.parentElement.dataset.domain;
+          const ds = DOMAIN_STYLE[d];
+          br.setAttribute('stroke', ds.light);
+          br.setAttribute('stroke-width', '1.9');
+          br.setAttribute('stroke-dasharray', '5,5');
+          br.removeAttribute('marker-start');
+          br.removeAttribute('opacity');
+        });
+
+        document.querySelectorAll('.prop-node').forEach(node => {
+          const rect = node.querySelector('.tile-bg');
+          if (!rect) return;
+          rect.setAttribute('filter', 'url(#tile-shadow)');
+          rect.setAttribute('stroke-width', '1.6');
+          rect.setAttribute('stroke', ORIG_STROKES[node.dataset.domain] || '#94a3b8');
+        });
+      }
+
+      function activateRoute(domainKey, propKey) {
+        const style = DOMAIN_STYLE[domainKey];
+        if (!style) return;
+        const targetProp = propKey || style.defaultProp;
+        if (!isNodeLit('router') || !isNodeLit(targetProp)) return;
+
+        activeDomain = domainKey;
+        activeProp = targetProp;
+
+        glowLayer.style.opacity = '1';
+        pulseTrunk.style.opacity = '1';
+        pulseBranch.style.opacity = '1';
+
+        DOMAIN_ORDER.forEach(d => {
+          const trunk = document.getElementById('trunk-' + d);
+          if (trunk) {
+            trunk.setAttribute('stroke-width', d === domainKey ? '4.2' : '3.0');
+            if (d === domainKey) {
+              trunk.setAttribute('marker-start', DOMAIN_STYLE[d].revMarker);
+            } else {
+              trunk.removeAttribute('marker-start');
+            }
+            if (isDomainLit(d)) {
+              trunk.setAttribute('opacity', d === domainKey ? '1' : '0.78');
+            } else {
+              trunk.removeAttribute('opacity');
+            }
+          }
+        });
+
+        document.querySelectorAll('.branch-path').forEach(br => {
+          const p = br.dataset.prop;
+          const d = br.parentElement.dataset.domain;
+          const ds = DOMAIN_STYLE[d];
+          if (p === targetProp) {
+            br.setAttribute('stroke', ds.color);
+            br.setAttribute('stroke-width', '3.8');
+            br.removeAttribute('stroke-dasharray');
+            br.removeAttribute('marker-start');
+            br.setAttribute('opacity', '1');
+          } else {
+            br.setAttribute('stroke', ds.light);
+            br.setAttribute('stroke-width', '1.9');
+            br.setAttribute('stroke-dasharray', '5,5');
+            br.removeAttribute('marker-start');
+            if (isNodeLit(p)) {
+              br.setAttribute('opacity', d === domainKey ? '0.9' : '0.72');
+            } else {
+              br.removeAttribute('opacity');
+            }
+          }
+        });
+
+        const activeTrunkEl = document.getElementById('trunk-' + domainKey);
+        const activeBranchEl = document.getElementById('branch-' + targetProp);
+        if (activeTrunkEl && activeBranchEl) {
+          const trunkD = activeTrunkEl.getAttribute('d');
+          const branchD = activeBranchEl.getAttribute('d');
+          glowTrunk.setAttribute('d', trunkD);
+          glowTrunk.setAttribute('stroke', style.glow);
+          glowBranch.setAttribute('d', branchD);
+          glowBranch.setAttribute('stroke', style.glow);
+
+          pulseTrunk.setAttribute('d', trunkD);
+          pulseBranch.setAttribute('d', branchD);
+        }
+
+        if (activeGlowFlood) {
+          activeGlowFlood.setAttribute('flood-color', style.glow);
+        }
+
+        document.querySelectorAll('.prop-node').forEach(node => {
+          const rect = node.querySelector('.tile-bg');
+          if (!rect) return;
+          const isSelected = node.dataset.prop === targetProp;
+          if (isSelected) {
+            rect.setAttribute('filter', 'url(#active-glow)');
+            rect.setAttribute('stroke-width', '2.8');
+            rect.setAttribute('stroke', style.color);
+          } else {
+            rect.setAttribute('filter', 'url(#tile-shadow)');
+            rect.setAttribute('stroke-width', '1.6');
+            rect.setAttribute('stroke', ORIG_STROKES[node.dataset.domain] || '#94a3b8');
+          }
+        });
+      }
+
+      function stopTour() {
+        if (tourTimer) {
+          clearInterval(tourTimer);
+          tourTimer = null;
+        }
+        btnTour.classList.remove('playing');
+        btnTour.setAttribute('aria-pressed', 'false');
+        tourText.textContent = 'Auto';
+      }
+
+      function toggleTour() {
+        if (tourTimer) {
+          stopTour();
+          return;
+        }
+        if (viewMode !== 'vision') {
+          setViewMode('vision');
+        }
+        btnTour.classList.add('playing');
+        btnTour.setAttribute('aria-pressed', 'true');
+        tourText.textContent = 'Playing';
+        tourTimer = setInterval(() => {
+          const idx = DOMAIN_ORDER.indexOf(activeDomain);
+          const next = DOMAIN_ORDER[(idx + 1) % DOMAIN_ORDER.length];
+          activateRoute(next, DOMAIN_STYLE[next].defaultProp);
+        }, 2800);
+      }
+
+      function setViewMode(mode) {
+        viewMode = mode;
+        const isVision = mode === 'vision';
+
+        btnCurrent.classList.toggle('active', !isVision);
+        btnCurrent.setAttribute('aria-pressed', String(!isVision));
+        btnVision.classList.toggle('active', isVision);
+        btnVision.setAttribute('aria-pressed', String(isVision));
+        btnTour.classList.toggle('hidden-btn', !isVision);
+
+        if (!isVision) {
+          stopTour();
+        }
+
+        applyProgressLighting();
+
+        if (isVision) {
+          activateRoute(activeDomain, activeProp);
+        } else {
+          const firstCompletedProp = isNodeLit('router')
+            ? DOMAIN_ORDER.flatMap(d =>
+                DOMAIN_STYLE[d].props.map(p => ({ d, p }))
+              ).find(item => COMPLETED.has(item.p))
+            : null;
+
+          if (firstCompletedProp) {
+            activateRoute(firstCompletedProp.d, firstCompletedProp.p);
+          } else {
+            clearActiveHighlight();
+          }
+        }
+      }
+
+      btnCurrent.addEventListener('click', () => setViewMode('current'));
+      btnVision.addEventListener('click', () => setViewMode('vision'));
+      btnTour.addEventListener('click', toggleTour);
+
+      document.querySelectorAll('.prop-node').forEach(node => {
+        node.addEventListener('click', () => {
+          if (!isNodeLit(node.dataset.prop)) return;
+          stopTour();
+          activateRoute(node.dataset.domain, node.dataset.prop);
+        });
+      });
+
+      document.querySelectorAll('.domain-label').forEach(lbl => {
+        lbl.addEventListener('click', () => {
+          const d = lbl.dataset.domain;
+          if (!isDomainLit(d)) return;
+          stopTour();
+          const targetProp = viewMode === 'vision'
+            ? DOMAIN_STYLE[d].defaultProp
+            : DOMAIN_STYLE[d].props.find(p => COMPLETED.has(p));
+          if (targetProp) activateRoute(d, targetProp);
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      setViewMode(params.get('view') === 'vision' ? 'vision' : 'current');
+    })();
+  </script>
+</body>
+</html>
