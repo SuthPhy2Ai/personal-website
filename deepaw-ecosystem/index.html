@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeePAW Ecosystem</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-minimal Academic Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 16px 28px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .nav-back:hover {
+      color: #0f172a;
+      background: #f1f5f9;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 0.01em;
+    }
+
+    .tour-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tour-toggle:hover {
+      color: #0f172a;
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .tour-toggle.playing {
+      color: #0f766e;
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .tour-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .tour-toggle.playing .tour-dot {
+      background: #14b8a6;
+    }
+
+    /* Frameless Full-Width Canvas */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 20px 24px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      max-width: 1560px;
+    }
+
+    svg#deepaw-fig {
+      display: block;
+      width: 100%;
+      min-width: 980px;
+      height: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Tactile Read-Only Interactivity */
+    .prop-node {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .prop-node:hover .tile-bg {
+      filter: brightness(0.97);
+      stroke-width: 2.2;
+    }
+
+    .domain-label {
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+
+    .domain-label:hover {
+      opacity: 0.72;
+    }
+
+    .spoke-trunk,
+    .branch-path {
+      transition: opacity 0.24s ease, stroke-width 0.24s ease;
+    }
+
+    .flow-beam {
+      stroke-dasharray: 5 22;
+      animation: flowDash 1.6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 54; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 12px 16px 4px;
+      }
+      .hint-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="nav-back" href="../index.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <div class="topbar-right">
+      <span class="hint-text">Click any property to route</span>
+      <button id="btn-tour" class="tour-toggle" type="button" aria-pressed="false">
+        <span class="tour-dot"></span>
+        <span id="tour-text">Auto</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="canvas-wrap">
+      <!-- ==================== HORIZONTAL WIDESCREEN PURE VECTOR (1660 × 900) ==================== -->
+      <svg id="deepaw-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 900" role="img" aria-label="DeePAW, KS/OFFlow, AISCF and AI Agent Router Horizontal Ecosystem">
+        <defs>
+          <!-- Soft Shadows & Luminous Glows -->
+          <filter id="tile-shadow" x="-18%" y="-18%" width="136%" height="142%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#0f172a" flood-opacity="0.065"/>
+          </filter>
+          <filter id="chip-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+          </filter>
+          <filter id="deepaw-shadow" x="-20%" y="-20%" width="140%" height="146%">
+            <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0284c7" flood-opacity="0.16"/>
+          </filter>
+          <filter id="hub-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="5" stdDeviation="15" flood-color="#f59e0b" flood-opacity="0.28"/>
+          </filter>
+          <filter id="active-glow" x="-36%" y="-36%" width="172%" height="172%">
+            <feDropShadow id="active-glow-flood" dx="0" dy="0" stdDeviation="9.5" flood-color="#14b8a6" flood-opacity="0.58"/>
+          </filter>
+
+          <!-- Unified Bright Academic Pastel Gradients -->
+          <radialGradient id="hub-grad" cx="42%" cy="34%" r="66%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="52%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </radialGradient>
+
+          <linearGradient id="crystal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#eef3f8"/>
+          </linearGradient>
+
+          <linearGradient id="deepaw-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#edf6ff"/>
+            <stop offset="100%" stop-color="#dbeafe"/>
+          </linearGradient>
+
+          <linearGradient id="ksofflow-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ecfafb"/>
+            <stop offset="100%" stop-color="#d5f1f6"/>
+          </linearGradient>
+
+          <linearGradient id="aiscf-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f3f5fc"/>
+            <stop offset="100%" stop-color="#e5ecfa"/>
+          </linearGradient>
+
+          <linearGradient id="seebeck-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fb923c" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.30"/>
+          </linearGradient>
+
+          <!-- Arrowhead Markers -->
+          <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+          </marker>
+          <marker id="arr-ksdft" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4c6b94"/>
+          </marker>
+          <marker id="arr-elec" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#14a395"/>
+          </marker>
+          <marker id="arr-opt" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7068bd"/>
+          </marker>
+          <marker id="arr-mech" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#379e75"/>
+          </marker>
+          <marker id="arr-therm" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc526c"/>
+          </marker>
+          <marker id="arr-mag" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8256bd"/>
+          </marker>
+          <marker id="arr-trans" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2d8fc4"/>
+          </marker>
+          <marker id="arr-surf" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#cf8b31"/>
+          </marker>
+        </defs>
+
+        <!-- Pure White Gallery Canvas -->
+        <rect x="0" y="0" width="1660" height="900" fill="#ffffff"/>
+
+        <!-- Subtle Concentric Orbit Rings Around Hub (cx=1050, cy=450) -->
+        <g fill="none" stroke="#e9eef5" stroke-width="1.3">
+          <circle cx="1050" cy="450" r="142"/>
+          <circle cx="1050" cy="450" r="184"/>
+          <circle cx="1050" cy="450" r="226"/>
+        </g>
+
+        <!-- ==================== DYNAMIC ACTIVE GLOW LAYER (Behind Spokes) ==================== -->
+        <g id="active-glow-layer" fill="none" stroke-linecap="round">
+          <path id="glow-trunk" d="M 1050 352 L 1050 248" stroke="#14b8a6" stroke-width="14" stroke-opacity="0.22"/>
+          <path id="glow-branch" d="M 1050 248 L 1050 170" stroke="#14b8a6" stroke-width="14" stroke-opacity="0.22"/>
+        </g>
+
+        <!-- ==================== 7 RADIATING DOMAIN SPOKES & BRANCHES ==================== -->
+        <g id="layer-spokes" fill="none" stroke-linecap="round">
+
+          <!-- 1. ELECTRONIC STRUCTURE (North, 12:00) -->
+          <g data-domain="electronic">
+            <path id="trunk-electronic" class="spoke-trunk" d="M 1050 352 L 1050 248" stroke="#0d9488" stroke-width="4.2"/>
+            <path id="branch-band" class="branch-path" data-prop="band" d="M 1050 248 L 1050 170" stroke="#0d9488" stroke-width="4.2" marker-end="url(#arr-elec)"/>
+            <path id="branch-dos" class="branch-path" data-prop="dos" d="M 1050 248 Q 948 232, 874 194" stroke="#8ecbc2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-elec)"/>
+            <path id="branch-charge" class="branch-path" data-prop="charge" d="M 1050 248 Q 996 202, 962 158" stroke="#8ecbc2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-elec)"/>
+            <path id="branch-elf" class="branch-path" data-prop="elf" d="M 1050 248 Q 1104 202, 1138 148" stroke="#8ecbc2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-elec)"/>
+            <path id="branch-fermi" class="branch-path" data-prop="fermi" d="M 1050 248 Q 1152 232, 1226 194" stroke="#8ecbc2" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-elec)"/>
+          </g>
+
+          <!-- 2. OPTICAL & RESPONSE (North-East, 1:30) -->
+          <g data-domain="optical">
+            <path id="trunk-optical" class="spoke-trunk" d="M 1125 387 L 1220 310" stroke="#7068bd" stroke-width="3.2"/>
+            <path id="branch-absorption" class="branch-path" data-prop="absorption" d="M 1220 310 Q 1264 226, 1306 164" stroke="#b5afe6" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-opt)"/>
+            <path id="branch-dielectric" class="branch-path" data-prop="dielectric" d="M 1220 310 Q 1312 248, 1400 212" stroke="#b5afe6" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-opt)"/>
+            <path id="branch-reflectivity" class="branch-path" data-prop="reflectivity" d="M 1220 310 Q 1352 308, 1472 316" stroke="#b5afe6" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-opt)"/>
+          </g>
+
+          <!-- 3. MECHANICAL (East, 3:00) -->
+          <g data-domain="mechanical">
+            <path id="trunk-mechanical" class="spoke-trunk" d="M 1148 450 L 1292 450" stroke="#379e75" stroke-width="3.2"/>
+            <path id="branch-elastic" class="branch-path" data-prop="elastic" d="M 1292 450 Q 1362 426, 1428 420" stroke="#90d2b6" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-mech)"/>
+            <path id="branch-stress" class="branch-path" data-prop="stress" d="M 1292 450 Q 1362 496, 1428 520" stroke="#90d2b6" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-mech)"/>
+          </g>
+
+          <!-- 4. THERMAL & PHONON (South-East, 4:30) -->
+          <g data-domain="thermal">
+            <path id="trunk-thermal" class="spoke-trunk" d="M 1125 513 L 1220 590" stroke="#dc526c" stroke-width="3.2"/>
+            <path id="branch-phonon_disp" class="branch-path" data-prop="phonon_disp" d="M 1220 590 Q 1344 598, 1454 620" stroke="#eda4b3" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-therm)"/>
+            <path id="branch-phonon_dos" class="branch-path" data-prop="phonon_dos" d="M 1220 590 Q 1312 642, 1386 694" stroke="#eda4b3" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-therm)"/>
+            <path id="branch-thermal_cond" class="branch-path" data-prop="thermal_cond" d="M 1220 590 Q 1264 676, 1296 736" stroke="#eda4b3" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-therm)"/>
+          </g>
+
+          <!-- 5. MAGNETIC & TOPOLOGICAL (South, 6:00) -->
+          <g data-domain="magnetic">
+            <path id="trunk-magnetic" class="spoke-trunk" d="M 1050 548 L 1050 666" stroke="#8256bd" stroke-width="3.2"/>
+            <path id="branch-mag_mom" class="branch-path" data-prop="mag_mom" d="M 1050 666 Q 990 700, 962 736" stroke="#bfa9e0" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-mag)"/>
+            <path id="branch-berry" class="branch-path" data-prop="berry" d="M 1050 666 L 1050 735" stroke="#bfa9e0" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-mag)"/>
+            <path id="branch-spin_tex" class="branch-path" data-prop="spin_tex" d="M 1050 666 Q 1110 700, 1138 736" stroke="#bfa9e0" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-mag)"/>
+          </g>
+
+          <!-- 6. TRANSPORT (South-West, 7:30) -->
+          <g data-domain="transport">
+            <path id="trunk-transport" class="spoke-trunk" d="M 975 513 L 880 590" stroke="#2d8fc4" stroke-width="3.2"/>
+            <path id="branch-eff_mass" class="branch-path" data-prop="eff_mass" d="M 880 590 Q 764 598, 674 620" stroke="#96cae4" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-trans)"/>
+            <path id="branch-mobility" class="branch-path" data-prop="mobility" d="M 880 590 Q 796 642, 750 692" stroke="#96cae4" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-trans)"/>
+            <path id="branch-seebeck" class="branch-path" data-prop="seebeck" d="M 880 590 Q 842 672, 828 735" stroke="#96cae4" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-trans)"/>
+          </g>
+
+          <!-- 7. SURFACE & INTERFACE (North-West, 10:30) -->
+          <g data-domain="surface">
+            <path id="trunk-surface" class="spoke-trunk" d="M 975 387 L 880 310" stroke="#cf8b31" stroke-width="3.2"/>
+            <path id="branch-adsorption" class="branch-path" data-prop="adsorption" d="M 880 310 Q 764 294, 674 274" stroke="#e4c08d" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-surf)"/>
+            <path id="branch-surf_energy" class="branch-path" data-prop="surf_energy" d="M 880 310 Q 786 248, 734 198" stroke="#e4c08d" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-surf)"/>
+            <path id="branch-work_func" class="branch-path" data-prop="work_func" d="M 880 310 Q 842 208, 808 130" stroke="#e4c08d" stroke-width="1.9" stroke-dasharray="5,5" marker-end="url(#arr-surf)"/>
+          </g>
+
+          <!-- Subtle Animated Flow Overlay Along Active Trunk + Branch -->
+          <path id="pulse-trunk" class="flow-beam" d="M 1050 352 L 1050 248" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.45"/>
+          <path id="pulse-branch" class="flow-beam" d="M 1050 248 L 1050 170" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.45"/>
+
+          <!-- Crisp Uncut Junction Dots Layered On Top -->
+          <g id="layer-junctions" stroke="#ffffff" stroke-width="2.4">
+            <circle cx="1050" cy="248" r="9.5" fill="#0d9488"/>
+            <circle cx="1220" cy="310" r="9.5" fill="#7068bd"/>
+            <circle cx="1292" cy="450" r="9.5" fill="#379e75"/>
+            <circle cx="1220" cy="590" r="9.5" fill="#dc526c"/>
+            <circle cx="1050" cy="666" r="9.5" fill="#8256bd"/>
+            <circle cx="880" cy="590" r="9.5" fill="#2d8fc4"/>
+            <circle cx="880" cy="310" r="9.5" fill="#cf8b31"/>
+          </g>
+        </g>
+
+        <!-- ==================== LEFT 4-STAGE CORE PIPELINE (Unified Bright Pastel System, All h=152) ==================== -->
+        <g id="layer-pipeline">
+          <!-- 1. Crystal Structure (x: 56..170, w=114, h=152, y=374..526) -->
+          <g transform="translate(56, 374)">
+            <rect x="0" y="0" width="114" height="152" rx="20" fill="url(#crystal-grad)" stroke="#94a3b8" stroke-width="1.7" filter="url(#tile-shadow)"/>
+            <g transform="translate(25, 22)" stroke="#334155" stroke-width="1.6" fill="none">
+              <rect x="6" y="18" width="38" height="38" rx="1.5"/>
+              <rect x="20" y="5" width="38" height="38" rx="1.5" stroke="#64748b"/>
+              <line x1="6" y1="18" x2="20" y2="5"/>
+              <line x1="44" y1="18" x2="58" y2="5"/>
+              <line x1="6" y1="56" x2="20" y2="43"/>
+              <line x1="44" y1="56" x2="58" y2="43"/>
+              <line x1="6" y1="18" x2="32" y2="31" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2,2"/>
+              <line x1="58" y1="43" x2="32" y2="31" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2,2"/>
+              <circle cx="6" cy="18" r="3.2" fill="#ffffff"/>
+              <circle cx="44" cy="18" r="3.2" fill="#ffffff"/>
+              <circle cx="6" cy="56" r="3.2" fill="#ffffff"/>
+              <circle cx="44" cy="56" r="3.2" fill="#ffffff"/>
+              <circle cx="20" cy="5" r="2.8" fill="#e2e8f0" stroke="#64748b"/>
+              <circle cx="58" cy="5" r="2.8" fill="#e2e8f0" stroke="#64748b"/>
+              <circle cx="58" cy="43" r="2.8" fill="#e2e8f0" stroke="#64748b"/>
+              <circle cx="32" cy="31" r="4.8" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+            </g>
+            <text x="57" y="110" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Crystal</text>
+            <text x="57" y="130" text-anchor="middle" font-size="14.5" font-weight="600" fill="#475569">Structure</text>
+          </g>
+
+          <!-- Arrow 1: input -->
+          <line x1="172" y1="450" x2="222" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+          <text x="198" y="435" text-anchor="middle" font-size="15.5" font-weight="500" fill="#334155">input</text>
+
+          <!-- 2. DeePAW Model (x: 228..354, w=126, h=152, y=374..526, Luminous Sky-Blue Tint) -->
+          <g transform="translate(228, 374)">
+            <rect x="0" y="0" width="126" height="152" rx="20" fill="url(#deepaw-grad)" stroke="#3b82f6" stroke-width="1.9" filter="url(#deepaw-shadow)"/>
+            <g transform="translate(13, 20)">
+              <!-- PAW Augmentation Sphere & Charge Lobes (Crisp Sapphire on Light Sky) -->
+              <circle cx="75" cy="33" r="23" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="3,2"/>
+              <ellipse cx="75" cy="33" rx="16.5" ry="10.5" transform="rotate(-28 75 33)" fill="#3b82f6" fill-opacity="0.22"/>
+              <ellipse cx="75" cy="33" rx="16.5" ry="10.5" transform="rotate(28 75 33)" fill="#0ea5e9" fill-opacity="0.22"/>
+              <circle cx="75" cy="33" r="8.5" fill="#2563eb" fill-opacity="0.34"/>
+              <circle cx="75" cy="33" r="4" fill="#1d4ed8"/>
+              <!-- Equivariant GNN Edges -->
+              <g stroke="#60a5fa" stroke-width="1.35">
+                <line x1="9" y1="13" x2="35" y2="9"/>
+                <line x1="9" y1="13" x2="35" y2="33"/>
+                <line x1="9" y1="33" x2="35" y2="9"/>
+                <line x1="9" y1="33" x2="35" y2="33"/>
+                <line x1="9" y1="33" x2="35" y2="57"/>
+                <line x1="9" y1="53" x2="35" y2="33"/>
+                <line x1="9" y1="53" x2="35" y2="57"/>
+                <line x1="35" y1="9" x2="71" y2="31" stroke="#3b82f6"/>
+                <line x1="35" y1="33" x2="71" y2="33" stroke="#2563eb" stroke-width="1.6"/>
+                <line x1="35" y1="57" x2="71" y2="35" stroke="#3b82f6"/>
+              </g>
+              <!-- GNN Nodes -->
+              <g fill="#ffffff" stroke="#1d4ed8" stroke-width="1.65">
+                <circle cx="9" cy="13" r="3.7"/>
+                <circle cx="9" cy="33" r="3.7"/>
+                <circle cx="9" cy="53" r="3.7"/>
+                <circle cx="35" cy="9" r="3.9"/>
+                <circle cx="35" cy="33" r="3.9" fill="#3b82f6"/>
+                <circle cx="35" cy="57" r="3.9"/>
+              </g>
+            </g>
+            <text x="63" y="110" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0f2b5b">DeePAW</text>
+            <text x="63" y="130" text-anchor="middle" font-size="14.5" font-weight="600" fill="#2563eb">Model</text>
+          </g>
+
+          <!-- Arrow 2: ρ(r) (Exact optical match to "input" at y=435) -->
+          <line x1="356" y1="450" x2="406" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+          <text x="382" y="435" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16.5" font-weight="600" fill="#334155">ρ(r)</text>
+
+          <!-- 3. KS/OFFlow (x: 412..538, w=126, h=152, y=374..526, Luminous Cerulean-Teal Tint) -->
+          <g transform="translate(412, 374)">
+            <rect x="0" y="0" width="126" height="152" rx="20" fill="url(#ksofflow-grad)" stroke="#0891b2" stroke-width="1.8" filter="url(#tile-shadow)"/>
+            <!-- Flow Matching Descent Vector Field Graphic (Crisp Deep Cerulean on Light Ice) -->
+            <g transform="translate(19, 20)" fill="none">
+              <!-- Subtle potential energy funnel contours -->
+              <path d="M 6 10 Q 44 68, 82 10" stroke="#0891b2" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="3,3"/>
+              <path d="M 16 24 Q 44 64, 72 24" stroke="#0891b2" stroke-width="1" stroke-opacity="0.34"/>
+              <!-- Descending Flow Matching Trajectories converging cleanly to minimum (44, 56) -->
+              <path d="M 12 8 C 16 32, 28 48, 41 55" stroke="#06b6d4" stroke-width="1.65" stroke-linecap="round"/>
+              <path d="M 76 8 C 72 32, 60 48, 47 55" stroke="#06b6d4" stroke-width="1.65" stroke-linecap="round"/>
+              <path d="M 29 5 C 32 24, 36 42, 43 53" stroke="#0e7490" stroke-width="1.95" stroke-linecap="round"/>
+              <path d="M 59 5 C 56 24, 52 42, 45 53" stroke="#0e7490" stroke-width="1.95" stroke-linecap="round"/>
+              <!-- Mid-trajectory sleek downward flow chevrons -->
+              <polyline points="16,32 22,36 22,29" stroke="#0891b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="72,32 66,36 66,29" stroke="#0891b2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="32,30 37,35 39,28" stroke="#155e75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="56,30 51,35 49,28" stroke="#155e75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Top initial sample dots -->
+              <circle cx="12" cy="8" r="2.4" fill="#06b6d4"/>
+              <circle cx="29" cy="5" r="2.4" fill="#0e7490"/>
+              <circle cx="59" cy="5" r="2.4" fill="#0e7490"/>
+              <circle cx="76" cy="8" r="2.4" fill="#06b6d4"/>
+              <!-- Ground-state converged target minimum -->
+              <circle cx="44" cy="56" r="8.5" fill="#06b6d4" fill-opacity="0.25"/>
+              <circle cx="44" cy="56" r="4.3" fill="#0e7490"/>
+            </g>
+            <text x="63" y="119" text-anchor="middle" font-size="16" font-weight="800" fill="#164e63" letter-spacing="0.1">KS/OFFlow</text>
+          </g>
+
+          <!-- Arrow 3: KS/OFFlow -> AISCF -->
+          <line x1="540" y1="450" x2="590" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+
+          <!-- 4. AISCF Framework (x: 596..752, w=156, h=152, y=374..526, Soft Slate-Indigo Tint) -->
+          <g transform="translate(596, 374)">
+            <rect x="0" y="0" width="156" height="152" rx="20" fill="url(#aiscf-grad)" stroke="#5b78a8" stroke-width="1.8" filter="url(#tile-shadow)"/>
+
+            <!-- Framework Header: AISCF -->
+            <text x="78" y="30" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="0.5" fill="#1e3a5f">AISCF</text>
+            <line x1="22" y1="40" x2="134" y2="40" stroke="#c7d5ea" stroke-width="1.1"/>
+
+            <!-- Inner Module 1: NNSCF -->
+            <g transform="translate(18, 50)">
+              <rect x="0" y="0" width="120" height="36" rx="10" fill="#ffffff" stroke="#9db5d8" stroke-width="1.35" filter="url(#chip-shadow)"/>
+              <g transform="translate(14, 9.5)" fill="none" stroke="#0d9488" stroke-width="1.65" stroke-linecap="round">
+                <path d="M 13 6 A 6 6 0 1 0 11 13"/>
+                <polyline points="11,3 14,6 11,8"/>
+              </g>
+              <text x="72" y="23" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">NNSCF</text>
+            </g>
+
+            <!-- Subtle Bidirectional Coupling Arrows between NNSCF and NNXC -->
+            <g stroke="#64748b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <line x1="68" y1="89" x2="68" y2="100"/>
+              <polyline points="65,97 68,100 71,97"/>
+              <line x1="88" y1="100" x2="88" y2="89"/>
+              <polyline points="85,92 88,89 91,92"/>
+            </g>
+
+            <!-- Inner Module 2: NNXC -->
+            <g transform="translate(18, 103)">
+              <rect x="0" y="0" width="120" height="36" rx="10" fill="#ffffff" stroke="#9db5d8" stroke-width="1.35" filter="url(#chip-shadow)"/>
+              <g transform="translate(14, 10.5)" fill="none" stroke="#4f46e5" stroke-width="1.65" stroke-linecap="round">
+                <path d="M 1 12 Q 6 1, 10 9 T 16 4"/>
+              </g>
+              <text x="72" y="23" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">NNXC</text>
+            </g>
+          </g>
+
+          <!-- Horizontal Feed Arrow: AISCF -> AI Agent Router (Refined Balanced Weight) -->
+          <line x1="754" y1="450" x2="942" y2="450" stroke="#4c6b94" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+        </g>
+
+        <!-- ==================== CENTRAL HUB: AI AGENT ROUTER (Redesigned, No "band" Bubble) ==================== -->
+        <g id="layer-hub">
+          <circle cx="1050" cy="450" r="98" fill="url(#hub-grad)" stroke="#fef3c7" stroke-width="3.5" filter="url(#hub-glow)"/>
+          <!-- Subtle Inner Architectural Halo Ring -->
+          <circle cx="1050" cy="450" r="88" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+
+          <!-- Centered Large Symmetrical AI Brain-Circuit Icon -->
+          <g transform="translate(1008, 376) scale(1.1)" stroke="#1e293b" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 34 8 C 20 8, 12 16, 12 26 C 6 29, 6 40, 12 44 C 11 54, 20 62, 34 60 Z"/>
+            <path d="M 42 8 C 56 8, 64 16, 64 26 C 70 29, 70 40, 64 44 C 65 54, 56 62, 42 60 Z"/>
+            <polyline points="19,20 25,20 28,24"/>
+            <polyline points="17,35 25,35"/>
+            <polyline points="19,49 25,49 28,45"/>
+            <polyline points="57,20 51,20 48,24"/>
+            <polyline points="59,35 51,35"/>
+            <polyline points="57,49 51,49 48,45"/>
+            <circle cx="18" cy="20" r="1.8" fill="#1e293b"/>
+            <circle cx="16" cy="35" r="1.8" fill="#1e293b"/>
+            <circle cx="18" cy="49" r="1.8" fill="#1e293b"/>
+            <circle cx="58" cy="20" r="1.8" fill="#1e293b"/>
+            <circle cx="60" cy="35" r="1.8" fill="#1e293b"/>
+            <circle cx="58" cy="49" r="1.8" fill="#1e293b"/>
+            <rect x="25" y="22" width="26" height="26" rx="5" fill="#fde047" stroke="#1e293b" stroke-width="2.0"/>
+            <text x="38" y="40" text-anchor="middle" stroke="none" fill="#1e293b" font-size="13.5" font-weight="800">AI</text>
+          </g>
+
+          <!-- Cleanly Balanced Center Title -->
+          <text x="1050" y="484" text-anchor="middle" font-size="22.5" font-weight="800" fill="#1e293b" letter-spacing="-0.2">AI Agent</text>
+          <text x="1050" y="511" text-anchor="middle" font-size="22.5" font-weight="800" fill="#1e293b" letter-spacing="-0.2">Router</text>
+        </g>
+
+        <!-- ==================== 7 DOMAIN OUTER HEADERS ==================== -->
+        <g id="layer-headers" font-size="14" font-weight="700" letter-spacing="1.1">
+          <text class="domain-label" data-domain="electronic" x="1050" y="28" text-anchor="middle" fill="#1f998b">ELECTRONIC STRUCTURE</text>
+
+          <text class="domain-label" data-domain="optical" x="1528" y="152" text-anchor="middle" fill="#6a61b0">OPTICAL &amp;</text>
+          <text class="domain-label" data-domain="optical" x="1528" y="171" text-anchor="middle" fill="#6a61b0">RESPONSE</text>
+
+          <text class="domain-label" data-domain="mechanical" x="1574" y="468" text-anchor="middle" fill="#32946d" transform="rotate(90 1574 468)">MECHANICAL</text>
+
+          <text class="domain-label" data-domain="thermal" x="1534" y="762" text-anchor="middle" fill="#d44a65">THERMAL &amp;</text>
+          <text class="domain-label" data-domain="thermal" x="1534" y="781" text-anchor="middle" fill="#d44a65">PHONON</text>
+
+          <text class="domain-label" data-domain="magnetic" x="1050" y="874" text-anchor="middle" fill="#7c52b5">MAGNETIC &amp; TOPOLOGICAL</text>
+
+          <text class="domain-label" data-domain="transport" x="598" y="772" text-anchor="middle" fill="#2987ba">TRANSPORT</text>
+
+          <text class="domain-label" data-domain="surface" x="566" y="128" text-anchor="middle" fill="#c7832a">SURFACE &amp;</text>
+          <text class="domain-label" data-domain="surface" x="566" y="147" text-anchor="middle" fill="#c7832a">INTERFACE</text>
+        </g>
+
+        <!-- ==================== 21 FLOATING ICON TILES (Harmonious, Minimalist) ==================== -->
+        <g id="layer-tiles">
+
+          <!-- ========== 1. ELECTRONIC STRUCTURE (5 Tiles, Teal) ========== -->
+          <!-- DOS / PDOS -->
+          <g class="prop-node" data-domain="electronic" data-prop="dos" transform="translate(835, 87)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d4efe9" stroke="#6fc4b6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,48 11,13" fill="none" stroke="#1d6a5f" stroke-width="1.5"/>
+            <polyline points="11,48 51,48" fill="none" stroke="#1d6a5f" stroke-width="1.5"/>
+            <path d="M 13 47 L 18 39 L 23 19 L 28 41 L 34 27 L 39 43 L 45 16 L 50 47" fill="#2a9d8f" fill-opacity="0.28" stroke="#1d6a5f" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">DOS /</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">PDOS</text>
+          </g>
+
+          <!-- Charge Density -->
+          <g class="prop-node" data-domain="electronic" data-prop="charge" transform="translate(919, 57)">
+            <rect class="tile-bg" x="0" y="0" width="58" height="58" rx="13" fill="#d4efe9" stroke="#6fc4b6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polygon points="29,8 47,18 47,40 29,50 11,40 11,18" fill="none" stroke="#1d6a5f" stroke-width="1.3"/>
+            <ellipse cx="23" cy="30" rx="8" ry="6" fill="#2a9d8f" fill-opacity="0.5"/>
+            <ellipse cx="35" cy="28" rx="7.2" ry="5.5" fill="#0d9488" fill-opacity="0.65"/>
+            <text x="29" y="74" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">Charge</text>
+            <text x="29" y="88" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">Density</text>
+          </g>
+
+          <!-- Band Structure (Harmonious Tile, Default Active Highlight) -->
+          <g class="prop-node" data-domain="electronic" data-prop="band" transform="translate(1015, 52)">
+            <rect class="tile-bg" x="0" y="0" width="70" height="70" rx="14" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.6" filter="url(#active-glow)"/>
+            <g transform="translate(10, 14)">
+              <rect x="0" y="0" width="50" height="42" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+              <line x1="17" y1="0" x2="17" y2="42" stroke="#99f6e4" stroke-width="1"/>
+              <line x1="33" y1="0" x2="33" y2="42" stroke="#99f6e4" stroke-width="1"/>
+              <line x1="0" y1="21" x2="50" y2="21" stroke="#14b8a6" stroke-width="1.1" stroke-dasharray="3,2"/>
+              <path d="M 3 9 Q 13 18, 25 10 T 47 9" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+              <path d="M 3 16 Q 15 6, 25 17 T 47 13" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+              <path d="M 3 31 Q 13 23, 25 30 T 47 32" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+              <path d="M 3 37 Q 17 29, 25 36 T 47 38" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+            </g>
+            <text x="35" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">Band</text>
+            <text x="35" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">Structure</text>
+          </g>
+
+          <!-- ELF -->
+          <g class="prop-node" data-domain="electronic" data-prop="elf" transform="translate(1123, 57)">
+            <rect class="tile-bg" x="0" y="0" width="58" height="58" rx="13" fill="#d4efe9" stroke="#6fc4b6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <rect x="10" y="14" width="38" height="30" rx="6" fill="#a7f3d0" stroke="#1d6a5f" stroke-width="1.3"/>
+            <circle cx="21" cy="29" r="4.8" fill="#0f766e" fill-opacity="0.62"/>
+            <circle cx="37" cy="29" r="4.8" fill="#0f766e" fill-opacity="0.62"/>
+            <circle cx="29" cy="29" r="2.6" fill="#ffffff"/>
+            <text x="29" y="75" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b">ELF</text>
+          </g>
+
+          <!-- Fermi Surface -->
+          <g class="prop-node" data-domain="electronic" data-prop="fermi" transform="translate(1203, 87)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d4efe9" stroke="#6fc4b6" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polygon points="31,9 50,20 50,42 31,53 12,42 12,20" fill="none" stroke="#1d6a5f" stroke-width="1.4"/>
+            <circle cx="31" cy="31" r="12.5" fill="#2a9d8f" fill-opacity="0.44" stroke="#1d6a5f" stroke-width="1.5"/>
+            <ellipse cx="31" cy="31" rx="12.5" ry="4.6" fill="none" stroke="#1d6a5f" stroke-width="1.1" stroke-dasharray="2,2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Fermi</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Surface</text>
+          </g>
+
+          <!-- ========== 2. OPTICAL & RESPONSE (3 Tiles, Periwinkle) ========== -->
+          <!-- Optical Absorption -->
+          <g class="prop-node" data-domain="optical" data-prop="absorption" transform="translate(1315, 121)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#e1ddf5" stroke="#9088ca" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#4a4282" stroke-width="1.5"/>
+            <path d="M 13 47 Q 19 45, 23 19 Q 27 37, 32 23 Q 37 14, 42 39 Q 46 46, 50 47" fill="#6c63ac" fill-opacity="0.26" stroke="#4a4282" stroke-width="1.6"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Optical</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Absorption</text>
+          </g>
+
+          <!-- Dielectric Function -->
+          <g class="prop-node" data-domain="optical" data-prop="dielectric" transform="translate(1410, 174)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#e1ddf5" stroke="#9088ca" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#4a4282" stroke-width="1.5"/>
+            <path d="M 13 33 Q 21 32, 24 16 Q 28 50, 35 37 Q 42 30, 50 32" fill="none" stroke="#4a4282" stroke-width="1.6"/>
+            <path d="M 13 45 Q 23 44, 28 21 Q 33 43, 50 45" fill="none" stroke="#7c73c0" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Dielectric</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Function</text>
+          </g>
+
+          <!-- Reflectivity -->
+          <g class="prop-node" data-domain="optical" data-prop="reflectivity" transform="translate(1482, 286)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#e1ddf5" stroke="#9088ca" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#4a4282" stroke-width="1.5"/>
+            <path d="M 13 21 L 24 21 Q 29 21, 33 39 Q 38 45, 50 43" fill="#6c63ac" fill-opacity="0.22" stroke="#4a4282" stroke-width="1.6"/>
+            <text x="31" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Reflectivity</text>
+          </g>
+
+          <!-- ========== 3. MECHANICAL (2 Tiles, Mint Green) ========== -->
+          <!-- Elastic Tensor (Symmetric 6x6 Voigt Matrix) -->
+          <g class="prop-node" data-domain="mechanical" data-prop="elastic" transform="translate(1437, 389)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d0eee3" stroke="#62ba95" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <g transform="translate(12, 12)">
+              <path d="M 4 0 L 0 0 L 0 38 L 4 38 M 34 0 L 38 0 L 38 38 L 34 38" fill="none" stroke="#1e6346" stroke-width="1.6"/>
+              <rect x="5" y="4" width="4" height="4" rx="0.8" fill="#1e6346"/>
+              <rect x="10" y="4" width="4" height="4" rx="0.8" fill="#52b788"/>
+              <rect x="15" y="4" width="4" height="4" rx="0.8" fill="#52b788"/>
+              <rect x="5" y="9" width="4" height="4" rx="0.8" fill="#52b788"/>
+              <rect x="10" y="9" width="4" height="4" rx="0.8" fill="#1e6346"/>
+              <rect x="15" y="9" width="4" height="4" rx="0.8" fill="#52b788"/>
+              <rect x="5" y="14" width="4" height="4" rx="0.8" fill="#52b788"/>
+              <rect x="10" y="14" width="4" height="4" rx="0.8" fill="#52b788"/>
+              <rect x="15" y="14" width="4" height="4" rx="0.8" fill="#1e6346"/>
+              <rect x="20" y="20" width="4" height="4" rx="0.8" fill="#1e6346"/>
+              <rect x="25" y="25" width="4" height="4" rx="0.8" fill="#1e6346"/>
+              <rect x="30" y="30" width="4" height="4" rx="0.8" fill="#1e6346"/>
+            </g>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Elastic</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Tensor</text>
+          </g>
+
+          <!-- Stress-Strain -->
+          <g class="prop-node" data-domain="mechanical" data-prop="stress" transform="translate(1437, 493)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d0eee3" stroke="#62ba95" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#1e6346" stroke-width="1.5"/>
+            <path d="M 11 48 L 27 25 Q 36 16, 49 21" fill="none" stroke="#1e6346" stroke-width="2" stroke-linecap="round"/>
+            <text x="31" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stress-Strain</text>
+          </g>
+
+          <!-- ========== 4. THERMAL & PHONON (3 Tiles, Rose) ========== -->
+          <!-- Phonon Dispersion -->
+          <g class="prop-node" data-domain="thermal" data-prop="phonon_disp" transform="translate(1463, 591)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fbd8df" stroke="#e07087" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <rect x="11" y="12" width="40" height="38" rx="3" fill="none" stroke="#9e2a42" stroke-width="1.4"/>
+            <path d="M 11 50 Q 21 34, 31 36 T 51 50" fill="none" stroke="#9e2a42" stroke-width="1.6"/>
+            <path d="M 11 50 Q 21 25, 31 29 T 51 50" fill="none" stroke="#9e2a42" stroke-width="1.4"/>
+            <path d="M 11 22 Q 31 30, 51 20" fill="none" stroke="#9e2a42" stroke-width="1.5"/>
+            <path d="M 11 17 Q 31 12, 51 17" fill="none" stroke="#9e2a42" stroke-width="1.4"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Phonon</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Dispersion</text>
+          </g>
+
+          <!-- Phonon DOS -->
+          <g class="prop-node" data-domain="thermal" data-prop="phonon_dos" transform="translate(1395, 681)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fbd8df" stroke="#e07087" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#9e2a42" stroke-width="1.5"/>
+            <path d="M 13 47 L 19 36 L 25 19 L 31 39 L 38 16 L 45 42 L 50 47" fill="#d94e67" fill-opacity="0.26" stroke="#9e2a42" stroke-width="1.6" stroke-linejoin="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Phonon</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">DOS</text>
+          </g>
+
+          <!-- Thermal Conductivity -->
+          <g class="prop-node" data-domain="thermal" data-prop="thermal_cond" transform="translate(1291, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#fbd8df" stroke="#e07087" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <rect x="20" y="12" width="10" height="27" rx="5" fill="none" stroke="#9e2a42" stroke-width="1.7"/>
+            <circle cx="25" cy="43" r="6.8" fill="#d94e67" stroke="#9e2a42" stroke-width="1.7"/>
+            <line x1="25" y1="22" x2="25" y2="40" stroke="#d94e67" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M 36 19 L 47 19 L 44 16 M 36 28 L 47 28 L 44 25 M 36 37 L 47 37 L 44 34" fill="none" stroke="#9e2a42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Thermal</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Conductivity</text>
+          </g>
+
+          <!-- ========== 5. MAGNETIC & TOPOLOGICAL (3 Tiles, Lavender) ========== -->
+          <!-- Magnetic Moments -->
+          <g class="prop-node" data-domain="magnetic" data-prop="mag_mom" transform="translate(913, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#e6daf7" stroke="#9a75cc" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <line x1="31" y1="51" x2="31" y2="14" stroke="#533085" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="31,8 25,18 37,18" fill="#533085"/>
+            <circle cx="31" cy="33" r="8.5" fill="#c0a6e8" stroke="#533085" stroke-width="1.7"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Magnetic</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Moments</text>
+          </g>
+
+          <!-- Berry Phase -->
+          <g class="prop-node" data-domain="magnetic" data-prop="berry" transform="translate(1019, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#e6daf7" stroke="#9a75cc" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <path d="M 12 20 Q 31 44, 50 20" fill="none" stroke="#533085" stroke-width="1.7"/>
+            <path d="M 12 44 Q 31 20, 50 44" fill="none" stroke="#533085" stroke-width="1.7"/>
+            <ellipse cx="31" cy="32" rx="14.5" ry="6" fill="none" stroke="#7c52b5" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <circle cx="31" cy="32" r="2.8" fill="#533085"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Berry</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Phase</text>
+          </g>
+
+          <!-- Spin Texture -->
+          <g class="prop-node" data-domain="magnetic" data-prop="spin_tex" transform="translate(1125, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#e6daf7" stroke="#9a75cc" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <circle cx="31" cy="31" r="15.5" fill="none" stroke="#533085" stroke-width="1.3" stroke-dasharray="3,3"/>
+            <circle cx="31" cy="31" r="7.5" fill="none" stroke="#533085" stroke-width="1.3"/>
+            <g stroke="#533085" stroke-width="1.8" stroke-linecap="round">
+              <line x1="31" y1="13" x2="37" y2="16"/>
+              <line x1="49" y1="31" x2="46" y2="37"/>
+              <line x1="31" y1="49" x2="25" y2="46"/>
+              <line x1="13" y1="31" x2="16" y2="25"/>
+            </g>
+            <circle cx="31" cy="31" r="2.5" fill="#533085"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Spin</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Texture</text>
+          </g>
+
+          <!-- ========== 6. TRANSPORT (3 Tiles, Sky Blue) ========== -->
+          <!-- Effective Mass -->
+          <g class="prop-node" data-domain="transport" data-prop="eff_mass" transform="translate(603, 593)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d3eaf8" stroke="#5ea9d4" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <line x1="11" y1="46" x2="51" y2="46" stroke="#1b5c82" stroke-width="1.5"/>
+            <line x1="31" y1="13" x2="31" y2="49" stroke="#1b5c82" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <path d="M 15 16 Q 31 60, 47 16" fill="none" stroke="#1b5c82" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="31" cy="38" r="3.2" fill="#0284c7"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Effective</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Mass</text>
+          </g>
+
+          <!-- Carrier Mobility -->
+          <g class="prop-node" data-domain="transport" data-prop="mobility" transform="translate(681, 681)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d3eaf8" stroke="#5ea9d4" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#1b5c82" stroke-width="1.5"/>
+            <line x1="15" y1="45" x2="46" y2="19" stroke="#1b5c82" stroke-width="1.9" stroke-dasharray="4,3"/>
+            <circle cx="30" cy="32" r="4.5" fill="#2b8cbe" stroke="#1b5c82" stroke-width="1.3"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Carrier</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Mobility</text>
+          </g>
+
+          <!-- Seebeck Coefficient -->
+          <g class="prop-node" data-domain="transport" data-prop="seebeck" transform="translate(783, 743)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#d3eaf8" stroke="#5ea9d4" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <rect x="10" y="19" width="42" height="24" rx="4.5" fill="url(#seebeck-grad)" stroke="#1b5c82" stroke-width="1.5"/>
+            <text x="20" y="35" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">Tₕ</text>
+            <path d="M 27 31 L 35 31 L 33 29 M 35 31 L 33 33" fill="none" stroke="#1b5c82" stroke-width="1.3" stroke-linecap="round"/>
+            <text x="43" y="35" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">T꜀</text>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Seebeck</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Coefficient</text>
+          </g>
+
+          <!-- ========== 7. SURFACE & INTERFACE (3 Tiles, Warm Ochre) ========== -->
+          <!-- Work Function -->
+          <g class="prop-node" data-domain="surface" data-prop="work_func" transform="translate(739, 83)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#f7e3c6" stroke="#d69c51" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <path d="M 11 43 L 26 43 L 31 19 L 51 19" fill="none" stroke="#855312" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="11" y1="33" x2="29" y2="33" stroke="#855312" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <line x1="41" y1="33" x2="41" y2="20" stroke="#b45309" stroke-width="1.7"/>
+            <polygon points="41,17.5 38.5,21.5 43.5,21.5" fill="#b45309"/>
+            <line x1="14" y1="43" x2="11" y2="49" stroke="#855312" stroke-width="1.3"/>
+            <line x1="21" y1="43" x2="18" y2="49" stroke="#855312" stroke-width="1.3"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Work</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Function</text>
+          </g>
+
+          <!-- Surface Energy -->
+          <g class="prop-node" data-domain="surface" data-prop="surf_energy" transform="translate(665, 145)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#f7e3c6" stroke="#d69c51" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <polyline points="11,13 11,48 51,48" fill="none" stroke="#855312" stroke-width="1.5"/>
+            <path d="M 13 42 Q 28 42, 38 28 T 50 17" fill="none" stroke="#855312" stroke-width="2" stroke-linecap="round"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Surface</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Energy</text>
+          </g>
+
+          <!-- Adsorption Energy -->
+          <g class="prop-node" data-domain="surface" data-prop="adsorption" transform="translate(603, 235)">
+            <rect class="tile-bg" x="0" y="0" width="62" height="62" rx="13" fill="#f7e3c6" stroke="#d69c51" stroke-width="1.6" filter="url(#tile-shadow)"/>
+            <line x1="11" y1="43" x2="51" y2="43" stroke="#855312" stroke-width="2"/>
+            <line x1="15" y1="43" x2="12" y2="49" stroke="#855312" stroke-width="1.3"/>
+            <line x1="25" y1="43" x2="22" y2="49" stroke="#855312" stroke-width="1.3"/>
+            <line x1="35" y1="43" x2="32" y2="49" stroke="#855312" stroke-width="1.3"/>
+            <line x1="45" y1="43" x2="42" y2="49" stroke="#855312" stroke-width="1.3"/>
+            <line x1="22" y1="19" x2="31" y2="27" stroke="#855312" stroke-width="1.8"/>
+            <line x1="40" y1="19" x2="31" y2="27" stroke="#855312" stroke-width="1.8"/>
+            <line x1="31" y1="27" x2="31" y2="41" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3,2"/>
+            <circle cx="31" cy="27" r="4.2" fill="#d97706" stroke="#855312" stroke-width="1.4"/>
+            <circle cx="21" cy="18" r="3" fill="#ffffff" stroke="#855312" stroke-width="1.4"/>
+            <circle cx="41" cy="18" r="3" fill="#ffffff" stroke="#855312" stroke-width="1.4"/>
+            <text x="31" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Adsorption</text>
+            <text x="31" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Energy</text>
+          </g>
+
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DOMAIN_STYLE = {
+        electronic: { color: '#0d9488', glow: '#14b8a6', light: '#8ecbc2', defaultProp: 'band' },
+        optical:    { color: '#6358b0', glow: '#7c73d6', light: '#b5afe6', defaultProp: 'absorption' },
+        mechanical: { color: '#2f9169', glow: '#34d399', light: '#90d2b6', defaultProp: 'elastic' },
+        thermal:    { color: '#d44865', glow: '#f43f5e', light: '#eda4b3', defaultProp: 'phonon_disp' },
+        magnetic:   { color: '#7c52b5', glow: '#a855f7', light: '#bfa9e0', defaultProp: 'mag_mom' },
+        transport:  { color: '#2585b8', glow: '#38bdf8', light: '#96cae4', defaultProp: 'eff_mass' },
+        surface:    { color: '#c68127', glow: '#f59e0b', light: '#e4c08d', defaultProp: 'work_func' }
+      };
+
+      const ORIG_STROKES = {
+        electronic: '#6fc4b6',
+        optical: '#9088ca',
+        mechanical: '#62ba95',
+        thermal: '#e07087',
+        magnetic: '#9a75cc',
+        transport: '#5ea9d4',
+        surface: '#d69c51'
+      };
+
+      const DOMAIN_ORDER = Object.keys(DOMAIN_STYLE);
+      let activeDomain = 'electronic';
+      let tourTimer = null;
+
+      const glowTrunk = document.getElementById('glow-trunk');
+      const glowBranch = document.getElementById('glow-branch');
+      const pulseTrunk = document.getElementById('pulse-trunk');
+      const pulseBranch = document.getElementById('pulse-branch');
+      const activeGlowFlood = document.getElementById('active-glow-flood');
+      const btnTour = document.getElementById('btn-tour');
+      const tourText = document.getElementById('tour-text');
+
+      function activateRoute(domainKey, propKey) {
+        const style = DOMAIN_STYLE[domainKey];
+        if (!style) return;
+        const targetProp = propKey || style.defaultProp;
+        activeDomain = domainKey;
+
+        DOMAIN_ORDER.forEach(d => {
+          const trunk = document.getElementById('trunk-' + d);
+          if (trunk) {
+            trunk.setAttribute('stroke-width', d === domainKey ? '4.4' : '3.0');
+            trunk.setAttribute('opacity', d === domainKey ? '1' : '0.78');
+          }
+        });
+
+        document.querySelectorAll('.branch-path').forEach(br => {
+          const p = br.dataset.prop;
+          const d = br.parentElement.dataset.domain;
+          const ds = DOMAIN_STYLE[d];
+          if (p === targetProp) {
+            br.setAttribute('stroke', ds.color);
+            br.setAttribute('stroke-width', '4.0');
+            br.removeAttribute('stroke-dasharray');
+            br.setAttribute('opacity', '1');
+          } else {
+            br.setAttribute('stroke', ds.light);
+            br.setAttribute('stroke-width', '1.9');
+            br.setAttribute('stroke-dasharray', '5,5');
+            br.setAttribute('opacity', d === domainKey ? '0.9' : '0.72');
+          }
+        });
+
+        const activeTrunkEl = document.getElementById('trunk-' + domainKey);
+        const activeBranchEl = document.getElementById('branch-' + targetProp);
+        if (activeTrunkEl && activeBranchEl) {
+          const trunkD = activeTrunkEl.getAttribute('d');
+          const branchD = activeBranchEl.getAttribute('d');
+          glowTrunk.setAttribute('d', trunkD);
+          glowTrunk.setAttribute('stroke', style.glow);
+          glowBranch.setAttribute('d', branchD);
+          glowBranch.setAttribute('stroke', style.glow);
+
+          pulseTrunk.setAttribute('d', trunkD);
+          pulseBranch.setAttribute('d', branchD);
+        }
+
+        if (activeGlowFlood) {
+          activeGlowFlood.setAttribute('flood-color', style.glow);
+        }
+
+        document.querySelectorAll('.prop-node').forEach(node => {
+          const rect = node.querySelector('.tile-bg');
+          if (!rect) return;
+          const isSelected = node.dataset.prop === targetProp;
+          if (isSelected) {
+            rect.setAttribute('filter', 'url(#active-glow)');
+            rect.setAttribute('stroke-width', '2.8');
+            rect.setAttribute('stroke', style.color);
+          } else {
+            rect.setAttribute('filter', 'url(#tile-shadow)');
+            rect.setAttribute('stroke-width', '1.6');
+            rect.setAttribute('stroke', ORIG_STROKES[node.dataset.domain] || '#94a3b8');
+          }
+        });
+      }
+
+      function stopTour() {
+        if (tourTimer) {
+          clearInterval(tourTimer);
+          tourTimer = null;
+        }
+        btnTour.classList.remove('playing');
+        btnTour.setAttribute('aria-pressed', 'false');
+        tourText.textContent = 'Auto';
+      }
+
+      function toggleTour() {
+        if (tourTimer) {
+          stopTour();
+          return;
+        }
+        btnTour.classList.add('playing');
+        btnTour.setAttribute('aria-pressed', 'true');
+        tourText.textContent = 'Playing';
+        tourTimer = setInterval(() => {
+          const idx = DOMAIN_ORDER.indexOf(activeDomain);
+          const next = DOMAIN_ORDER[(idx + 1) % DOMAIN_ORDER.length];
+          activateRoute(next, DOMAIN_STYLE[next].defaultProp);
+        }, 2800);
+      }
+
+      document.querySelectorAll('.prop-node').forEach(node => {
+        node.addEventListener('click', () => {
+          stopTour();
+          activateRoute(node.dataset.domain, node.dataset.prop);
+        });
+      });
+
+      document.querySelectorAll('.domain-label').forEach(lbl => {
+        lbl.addEventListener('click', () => {
+          stopTour();
+          const d = lbl.dataset.domain;
+          activateRoute(d, DOMAIN_STYLE[d].defaultProp);
+        });
+      });
+
+      btnTour.addEventListener('click', toggleTour);
+
+      activateRoute('electronic', 'band');
+    })();
+  </script>
+</body>
+</html>
