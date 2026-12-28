@@ -197,10 +197,24 @@
     .branch-path,
     .junction-dot,
     .connector-arrow,
+    .rainbow-bridge,
     #layer-hub,
     #active-glow-layer,
     .flow-beam {
-      transition: filter 0.42s ease, opacity 0.42s ease, stroke-width 0.24s ease;
+      transition: filter 0.48s ease, opacity 0.48s ease, stroke-width 0.24s ease;
+    }
+
+    .rainbow-bridge.is-unbuilt {
+      filter: grayscale(100%) contrast(0.75) brightness(1.06);
+      opacity: 0.36;
+    }
+
+    .prop-node text,
+    .domain-label {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
     }
 
     /* Unbuilt / Planned Monochrome Silver-Gray Blueprint Style */
@@ -264,8 +278,25 @@
       pointer-events: none;
     }
 
+    .rainbow-pulse-fwd {
+      stroke-dasharray: 18 72;
+      animation: rainbowFlow 3.6s linear infinite;
+      pointer-events: none;
+    }
+
+    .rainbow-pulse-rev {
+      stroke-dasharray: 18 72;
+      animation: rainbowFlow 3.6s linear infinite;
+      pointer-events: none;
+    }
+
     @keyframes flowDash {
       from { stroke-dashoffset: 54; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes rainbowFlow {
+      from { stroke-dashoffset: 180; }
       to { stroke-dashoffset: 0; }
     }
 
@@ -325,6 +356,9 @@
           </filter>
           <filter id="active-glow" x="-36%" y="-36%" width="172%" height="172%">
             <feDropShadow id="active-glow-flood" dx="0" dy="0" stdDeviation="9.5" flood-color="#14b8a6" flood-opacity="0.58"/>
+          </filter>
+          <filter id="rainbow-soft" x="-8%" y="-15%" width="116%" height="130%">
+            <feGaussianBlur stdDeviation="0.8"/>
           </filter>
 
           <!-- Unified Bright Academic Pastel Gradients -->
@@ -425,6 +459,60 @@
 
         <!-- Pure White Gallery Canvas -->
         <rect x="0" y="0" width="1660" height="900" fill="#ffffff"/>
+
+        <!-- ==================== GRAND BACKGROUND RAINBOW REVERSIBLE BRIDGE (Structure ⇄ Properties · RSI) ==================== -->
+        <g id="rainbow-bridge" class="rainbow-bridge" data-requires="router" fill="none" stroke-linecap="round">
+
+          <!-- UPPER GRAND PRISMATIC ARCH: Crystal Structure ──▶ RSI Router & Property Spectrum -->
+          <g opacity="0.26" filter="url(#rainbow-soft)">
+            <path d="M 100 370 C 86 108, 620 82, 1008 352" stroke="#fb7185" stroke-width="7.6"/>
+            <path d="M 105 372 C 97 119, 620 93, 1003 358" stroke="#fbbf24" stroke-width="7.6"/>
+            <path d="M 110 374 C 108 130, 620 104, 998 364" stroke="#34d399" stroke-width="7.6"/>
+            <path d="M 115 376 C 119 141, 620 115, 993 370" stroke="#38bdf8" stroke-width="7.6"/>
+            <path d="M 120 378 C 130 152, 620 126, 988 376" stroke="#818cf8" stroke-width="7.6"/>
+            <path d="M 125 380 C 141 163, 620 137, 983 382" stroke="#c084fc" stroke-width="7.6"/>
+          </g>
+          <!-- Animated Luminous Wave Along Upper Rainbow Arch (Forward: Structure -> Property) -->
+          <path id="rainbow-pulse-top" class="rainbow-pulse-fwd" d="M 113 375 C 114 136, 620 110, 995 367" stroke="#ffffff" stroke-width="14" stroke-opacity="0.48"/>
+          <!-- Sculptural Directional Chevrons Mathematically Tangent Along Upper Arch (→) -->
+          <g stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-opacity="0.95">
+            <g transform="translate(218, 226) rotate(-26)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(298, 199) rotate(-13)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(403, 186) rotate(-2)"><polyline points="-7,-9 5,0 -7,9"/></g>
+          </g>
+          <!-- Subtle Crisp Forward Label Nested cleanly along Upper Arch -->
+          <g font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#475569">
+            <text x="342" y="148" text-anchor="middle">STRUCTURE  →  PROPERTY</text>
+          </g>
+
+          <!-- LOWER GRAND PRISMATIC ARCH: RSI Router & Property Spectrum ──▶ Crystal Structure (Inverse & RSI) -->
+          <g opacity="0.26" filter="url(#rainbow-soft)">
+            <path d="M 1008 548 C 620 818, 86 792, 100 530" stroke="#fb7185" stroke-width="7.6"/>
+            <path d="M 1003 542 C 620 807, 97 781, 105 528" stroke="#fbbf24" stroke-width="7.6"/>
+            <path d="M 998 536 C 620 796, 108 770, 110 526" stroke="#34d399" stroke-width="7.6"/>
+            <path d="M 993 530 C 620 785, 119 759, 115 524" stroke="#38bdf8" stroke-width="7.6"/>
+            <path d="M 988 524 C 620 774, 130 748, 120 522" stroke="#818cf8" stroke-width="7.6"/>
+            <path d="M 983 518 C 620 763, 141 737, 125 520" stroke="#c084fc" stroke-width="7.6"/>
+          </g>
+          <!-- Animated Luminous Wave Along Lower Rainbow Arch (Inverse/RSI: Property -> Structure) -->
+          <path id="rainbow-pulse-bot" class="rainbow-pulse-rev" d="M 995 533 C 620 790, 114 764, 113 525" stroke="#ffffff" stroke-width="14" stroke-opacity="0.48"/>
+          <!-- Sculptural Directional Chevrons Mathematically Tangent Along Lower Arch (←) -->
+          <g stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-opacity="0.95">
+            <g transform="translate(403, 714) rotate(182)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(298, 701) rotate(193)"><polyline points="-7,-9 5,0 -7,9"/></g>
+            <g transform="translate(218, 674) rotate(206)"><polyline points="-7,-9 5,0 -7,9"/></g>
+          </g>
+          <!-- Subtle Crisp Inverse/RSI Label Nested cleanly along Lower Arch -->
+          <g font-size="12.5" font-weight="700" letter-spacing="0.06em" fill="#475569">
+            <text x="342" y="766" text-anchor="middle">RSI  ·  PROPERTY  →  STRUCTURE</text>
+          </g>
+
+          <!-- Clean Bidirectional Entry/Exit Glow Accents at Crystal Structure Top & Bottom -->
+          <g fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.72">
+            <polyline points="103,365 113,353 123,365" stroke="#0891b2"/>
+            <polyline points="103,544 113,532 123,544" stroke="#2563eb"/>
+          </g>
+        </g>
 
         <!-- Subtle Concentric Orbit Rings Around Hub (cx=1050, cy=450) -->
         <g fill="none" stroke="#e9eef5" stroke-width="1.3">
@@ -654,13 +742,6 @@
           <!-- Horizontal Feed Arrow: AISCF -> AI Agent Router (Forward) -->
           <g id="arrow-router" class="connector-arrow" data-requires="router">
             <line x1="754" y1="450" x2="942" y2="450" stroke="#4c6b94" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
-          </g>
-
-          <!-- Grand Reversible Mapping / RSI Feedback Arc: RSI Router -> Crystal Structure -->
-          <g id="rsi-inverse-loop" class="connector-arrow" data-requires="router">
-            <path id="inverse-arc-path" d="M 964 498 C 924 532, 856 558, 780 558 L 560 558 C 480 558, 430 602, 340 602 C 210 602, 113 590, 113 535" fill="none" stroke="url(#inverse-arc-grad)" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arr-inverse)"/>
-            <path id="inverse-arc-pulse" class="flow-beam" d="M 964 498 C 924 532, 856 558, 780 558 L 560 558 C 480 558, 430 602, 340 602 C 210 602, 113 590, 113 535" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.65" stroke-linecap="round"/>
-            <text x="335" y="627" text-anchor="middle" font-size="13" font-weight="600" fill="#475569" letter-spacing="0.01em">RSI Feedback · Reversible Mapping (Property ⇄ Structure)</text>
           </g>
         </g>
 
@@ -1028,7 +1109,9 @@
       const glowBranch = document.getElementById('glow-branch');
       const pulseTrunk = document.getElementById('pulse-trunk');
       const pulseBranch = document.getElementById('pulse-branch');
-      const inverseArcPulse = document.getElementById('inverse-arc-pulse');
+      const rainbowBridge = document.getElementById('rainbow-bridge');
+      const rainbowPulseTop = document.getElementById('rainbow-pulse-top');
+      const rainbowPulseBot = document.getElementById('rainbow-pulse-bot');
       const activeGlowFlood = document.getElementById('active-glow-flood');
       const btnCurrent = document.getElementById('btn-current');
       const btnVision = document.getElementById('btn-vision');
@@ -1065,12 +1148,14 @@
           el.classList.toggle('is-unbuilt', !isNodeLit(req));
         });
 
-        // 3. Central Router Hub (lights up only when 'router' itself is completed or in Full Vision)
+        // 3. Central Router Hub & Grand Background Rainbow Bridge
         const routerLit = isNodeLit('router');
         hubEl.classList.toggle('is-unbuilt', !routerLit);
-        if (inverseArcPulse) {
-          inverseArcPulse.style.opacity = routerLit ? '0.65' : '0';
+        if (rainbowBridge) {
+          rainbowBridge.classList.toggle('is-unbuilt', !routerLit);
         }
+        if (rainbowPulseTop) rainbowPulseTop.style.opacity = routerLit ? '0.48' : '0';
+        if (rainbowPulseBot) rainbowPulseBot.style.opacity = routerLit ? '0.48' : '0';
 
         // 4. Domain Spokes, Junctions, Labels & Property Tiles
         DOMAIN_ORDER.forEach(d => {
