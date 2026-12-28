@@ -936,7 +936,8 @@
         'crystal',
         'deepaw',
         'ksofflow',
-        'nnscf'
+        'nnscf',
+        'charge'
       ]);
 
       const DOMAIN_STYLE = {
@@ -1006,20 +1007,21 @@
           el.classList.toggle('is-unbuilt', !isNodeLit(req));
         });
 
-        // 3. Central Router Hub
-        const routerLit = isNodeLit('router') || DOMAIN_ORDER.some(d => isDomainLit(d));
+        // 3. Central Router Hub (lights up only when 'router' itself is completed or in Full Vision)
+        const routerLit = isNodeLit('router');
         hubEl.classList.toggle('is-unbuilt', !routerLit);
 
         // 4. Domain Spokes, Junctions, Labels & Property Tiles
         DOMAIN_ORDER.forEach(d => {
-          const domLit = isDomainLit(d);
+          const domHasLitProp = isDomainLit(d);
+          const spokeLit = routerLit && domHasLitProp;
           const trunk = document.getElementById('trunk-' + d);
           const junc = document.getElementById('junc-' + d);
-          if (trunk) trunk.classList.toggle('is-unbuilt', !domLit);
-          if (junc) junc.classList.toggle('is-unbuilt', !domLit);
+          if (trunk) trunk.classList.toggle('is-unbuilt', !spokeLit);
+          if (junc) junc.classList.toggle('is-unbuilt', !spokeLit);
 
           document.querySelectorAll(`.domain-label[data-domain="${d}"]`).forEach(lbl => {
-            lbl.classList.toggle('is-unbuilt', !domLit);
+            lbl.classList.toggle('is-unbuilt', !domHasLitProp);
           });
         });
 
@@ -1027,7 +1029,7 @@
           const lit = isNodeLit(node.dataset.prop);
           node.classList.toggle('is-unbuilt', !lit);
           const br = document.getElementById('branch-' + node.dataset.prop);
-          if (br) br.classList.toggle('is-unbuilt', !lit);
+          if (br) br.classList.toggle('is-unbuilt', !(routerLit && lit));
         });
       }
 
@@ -1066,7 +1068,7 @@
         const style = DOMAIN_STYLE[domainKey];
         if (!style) return;
         const targetProp = propKey || style.defaultProp;
-        if (!isNodeLit(targetProp)) return;
+        if (!isNodeLit('router') || !isNodeLit(targetProp)) return;
 
         activeDomain = domainKey;
         activeProp = targetProp;
@@ -1189,10 +1191,12 @@
         if (isVision) {
           activateRoute(activeDomain, activeProp);
         } else {
-          // If any downstream property is already in COMPLETED, highlight the first completed one; otherwise keep serene blueprint
-          const firstCompletedProp = DOMAIN_ORDER.flatMap(d =>
-            DOMAIN_STYLE[d].props.map(p => ({ d, p }))
-          ).find(item => COMPLETED.has(item.p));
+          // Only draw active routing laser if router itself is completed alongside a downstream property
+          const firstCompletedProp = isNodeLit('router')
+            ? DOMAIN_ORDER.flatMap(d =>
+                DOMAIN_STYLE[d].props.map(p => ({ d, p }))
+              ).find(item => COMPLETED.has(item.p))
+            : null;
 
           if (firstCompletedProp) {
             activateRoute(firstCompletedProp.d, firstCompletedProp.p);
