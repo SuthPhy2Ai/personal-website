@@ -645,13 +645,12 @@
           </g>
         </g>
 
-        <!-- ==================== LEFT 4-STAGE IONIC CORE PIPELINE (Unified Bright Pastel System, All h=152) ==================== -->
+        <!-- ==================== LEFT PARALLEL IONIC CORE ARCHITECTURE (True Non-Serial Physics) ==================== -->
         <g id="layer-pipeline">
-          <!-- 1. Init Crystal (x: 56..170, w=114, h=152) -->
+          <!-- 1. Init Crystal (x: 56..168, w=112, h=152) -->
           <g id="node-init_crystal" class="stage-node" data-node="init_crystal" transform="translate(56, 374)">
-            <rect x="0" y="0" width="114" height="152" rx="20" fill="url(#crystal-grad)" stroke="#94a3b8" stroke-width="1.7" filter="url(#tile-shadow)"/>
-            <!-- Slightly Perturbed / Rattled 3D Crystal Lattice Icon -->
-            <g transform="translate(25, 22)" stroke="#334155" stroke-width="1.6" fill="none">
+            <rect x="0" y="0" width="112" height="152" rx="20" fill="url(#crystal-grad)" stroke="#94a3b8" stroke-width="1.7" filter="url(#tile-shadow)"/>
+            <g transform="translate(24, 22)" stroke="#334155" stroke-width="1.6" fill="none">
               <polygon points="8,20 46,16 43,55 5,57" stroke="#334155"/>
               <polygon points="22,6 60,4 57,42 19,44" stroke="#64748b"/>
               <line x1="8" y1="20" x2="22" y2="6"/>
@@ -665,22 +664,21 @@
               <circle cx="22" cy="6" r="2.7" fill="#e2e8f0" stroke="#64748b"/>
               <circle cx="60" cy="4" r="2.7" fill="#e2e8f0" stroke="#64748b"/>
               <circle cx="57" cy="42" r="2.7" fill="#e2e8f0" stroke="#64748b"/>
-              <!-- Displaced center atom + tiny relaxation cue -->
               <circle cx="32" cy="31" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,2"/>
               <circle cx="27" cy="35" r="4.8" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
             </g>
-            <text x="57" y="110" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Init</text>
-            <text x="57" y="130" text-anchor="middle" font-size="14.5" font-weight="600" fill="#475569">Crystal</text>
+            <text x="56" y="110" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Init</text>
+            <text x="56" y="130" text-anchor="middle" font-size="14.5" font-weight="600" fill="#475569">Crystal</text>
           </g>
 
           <!-- Arrow 1: input -->
           <g id="arrow-input" class="connector-arrow" data-requires="af_suite">
-            <line x1="172" y1="450" x2="222" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
-            <text x="198" y="435" text-anchor="middle" font-size="15.5" font-weight="500" fill="#334155">input</text>
+            <line x1="170" y1="450" x2="215" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+            <text x="193" y="435" text-anchor="middle" font-size="15.5" font-weight="500" fill="#334155">input</text>
           </g>
 
-          <!-- 2. Shared-Trunk Twin Frame: AtomicFlow + AtomicFlow-F (x: 228..384, w=156, h=152) -->
-          <g id="node-af_suite" class="stage-node" data-node="af_suite" transform="translate(228, 374)">
+          <!-- 2. Shared-Trunk Twin Frame: AtomicFlow + AtomicFlow-F (x: 221..377, w=156, h=152) -->
+          <g id="node-af_suite" class="stage-node" data-node="af_suite" transform="translate(221, 374)">
             <rect x="0" y="0" width="156" height="152" rx="20" fill="url(#af-grad)" stroke="#3b82f6" stroke-width="1.9" filter="url(#af-shadow)"/>
             <text x="78" y="27" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.9" fill="#1d4ed8">SHARED TRUNK</text>
             <line x1="22" y1="36" x2="134" y2="36" stroke="#bfdbfe" stroke-width="1.1"/>
@@ -688,7 +686,6 @@
             <!-- Twin Chip 1: AtomicFlow (Force-Free Quotient-Manifold Flow) -->
             <g id="node-atomicflow" class="stage-node" data-node="atomicflow" transform="translate(15, 45)">
               <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#chip-shadow)"/>
-              <!-- Mini Geodesic Flow Descent Icon -->
               <g transform="translate(10, 10)" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round">
                 <path d="M 2 3 C 4 12, 7 16, 10 17"/>
                 <path d="M 18 3 C 16 12, 13 16, 10 17"/>
@@ -708,7 +705,6 @@
             <!-- Twin Chip 2: AtomicFlow-F (Conservative Force Field -∇E) -->
             <g id="node-atomicflow_f" class="stage-node" data-node="atomicflow_f" transform="translate(15, 101)">
               <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#chip-shadow)"/>
-              <!-- Mini Conservative Gradient Vector Icon -->
               <g transform="translate(10, 11)" fill="none" stroke="#1d4ed8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M 2 14 Q 10 1, 18 14"/>
                 <line x1="10" y1="5" x2="10" y2="16"/>
@@ -718,61 +714,69 @@
             </g>
           </g>
 
-          <!-- Arrow 2: G*, F (Exact optical match to "input") -->
-          <g id="arrow-gf" class="connector-arrow" data-requires="cvno">
-            <line x1="386" y1="450" x2="436" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
-            <text x="412" y="435" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="600" fill="#334155">G*, F</text>
+          <!-- ===== TRUE PARALLEL FORK FROM SHARED TRUNK (NO FAKE CVNO -> EPIC CHAIN!) ===== -->
+
+          <!-- Branch A (Top Direct Express): AtomicFlow -> Router directly (G*, E equilibrium) -->
+          <g id="arrow-direct-relax" class="connector-arrow" data-requires="router" fill="none">
+            <path d="M 379 406 C 414 352, 464 348, 558 348 C 720 348, 840 398, 945 424" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+            <text x="518" y="339" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="15.5" font-weight="600" fill="#1d4ed8">G*, E</text>
           </g>
 
-          <!-- 3. CVNO (x: 442..568, w=126, h=152, Continuous-Time Velocity Neural Operator) -->
-          <g id="node-cvno" class="stage-node" data-node="cvno" transform="translate(442, 374)">
-            <rect x="0" y="0" width="126" height="152" rx="20" fill="url(#cvno-grad)" stroke="#0891b2" stroke-width="1.8" filter="url(#tile-shadow)"/>
-            <!-- Continuous-Time Phase/Trajectory Rollout Graphic -->
-            <g transform="translate(18, 22)" fill="none">
-              <!-- Time stride ticks -->
-              <line x1="8" y1="60" x2="82" y2="60" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.45"/>
-              <line x1="22" y1="57" x2="22" y2="63" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.6"/>
-              <line x1="45" y1="57" x2="45" y2="63" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.6"/>
-              <line x1="68" y1="57" x2="68" y2="63" stroke="#0891b2" stroke-width="1.2" stroke-opacity="0.6"/>
-              <!-- Smooth continuous semigroup velocity operator curves -->
-              <path d="M 8 44 C 22 14, 34 14, 46 34 C 58 54, 70 22, 82 14" stroke="#0e7490" stroke-width="2.1" stroke-linecap="round"/>
-              <path d="M 8 50 C 24 24, 36 26, 48 42 C 60 56, 72 32, 82 26" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,2.5" stroke-linecap="round"/>
-              <!-- Forward stride jump dots -->
-              <circle cx="22" cy="24" r="3" fill="#ffffff" stroke="#0e7490" stroke-width="1.6"/>
-              <circle cx="46" cy="34" r="3" fill="#ffffff" stroke="#0e7490" stroke-width="1.6"/>
-              <circle cx="68" cy="28" r="3" fill="#06b6d4" stroke="#0e7490" stroke-width="1.6"/>
-              <polyline points="77,11 83,13 80,19" stroke="#0e7490" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Branch B (Middle Parallel): AtomicFlow-F -> CVNO -->
+          <g id="arrow-to-cvno" class="connector-arrow" data-requires="cvno" fill="none">
+            <path d="M 379 448 C 408 448, 412 426, 442 426" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
+          </g>
+
+          <!-- Branch C (Bottom Parallel): Shared Trunk -> EPIC -->
+          <g id="arrow-to-epic" class="connector-arrow" data-requires="epic" fill="none">
+            <path d="M 379 494 C 408 494, 412 532, 442 532" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
+          </g>
+
+          <!-- 3A. PARALLEL UPPER CARD: CVNO (Continuous-Time Dynamics, x: 448..598, y: 386..464, w=150, h=78) -->
+          <g id="node-cvno" class="stage-node" data-node="cvno" transform="translate(448, 386)">
+            <rect x="0" y="0" width="150" height="78" rx="17" fill="url(#cvno-grad)" stroke="#0891b2" stroke-width="1.8" filter="url(#tile-shadow)"/>
+            <!-- Compact Continuous-Time Rollout Icon on Left -->
+            <g transform="translate(13, 14)" fill="none">
+              <line x1="2" y1="44" x2="54" y2="44" stroke="#0891b2" stroke-width="1.1" stroke-opacity="0.45"/>
+              <path d="M 3 34 C 12 10, 22 10, 30 26 C 38 41, 46 18, 53 11" stroke="#0e7490" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 3 39 C 14 19, 23 20, 31 32 C 39 43, 47 25, 53 20" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="2.5,2" stroke-linecap="round"/>
+              <circle cx="15" cy="18" r="2.5" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
+              <circle cx="30" cy="26" r="2.5" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
+              <circle cx="44" cy="22" r="2.5" fill="#06b6d4" stroke="#0e7490" stroke-width="1.4"/>
             </g>
-            <text x="63" y="119" text-anchor="middle" font-size="17" font-weight="800" fill="#164e63" letter-spacing="0.4">CVNO</text>
+            <text x="105" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#164e63" letter-spacing="0.3">CVNO</text>
+            <text x="105" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0e7490">Dynamics</text>
           </g>
 
-          <!-- Arrow 3: CVNO -> EPIC -->
-          <g id="arrow-epic" class="connector-arrow" data-requires="epic">
-            <line x1="570" y1="450" x2="620" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+          <!-- Orthogonal Dashed Sensor Link (EPIC monitors CVNO drift, NOT serial flow!) -->
+          <g id="sensor-cvno-epic" class="connector-arrow" data-requires="epic" fill="none">
+            <line x1="523" y1="466" x2="523" y2="492" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+            <polyline points="519,488 523,493 527,488" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
 
-          <!-- 4. EPIC (x: 626..752, w=126, h=152, Energy-Propagated Intrinsic Confidence) -->
-          <g id="node-epic" class="stage-node" data-node="epic" transform="translate(626, 374)">
-            <rect x="0" y="0" width="126" height="152" rx="20" fill="url(#epic-grad)" stroke="#5b78a8" stroke-width="1.8" filter="url(#tile-shadow)"/>
-            <!-- Energy-Propagated NIG Uncertainty Envelope Graphic -->
-            <g transform="translate(18, 22)" fill="none">
-              <!-- Calibrated epistemic confidence band -->
-              <path d="M 8 36 Q 32 10, 56 26 T 82 14 L 82 40 Q 58 54, 34 38 T 8 54 Z" fill="#6366f1" fill-opacity="0.16"/>
-              <path d="M 8 36 Q 32 10, 56 26 T 82 14" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-opacity="0.8"/>
-              <path d="M 8 54 Q 32 28, 56 44 T 82 40" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3,2.5" stroke-opacity="0.8"/>
-              <!-- Mean conservative PES curve -->
-              <path d="M 8 45 Q 32 19, 56 35 T 82 27" stroke="#1e3a5f" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Anchor points with vertical error bar cue -->
-              <line x1="45" y1="19" x2="45" y2="41" stroke="#4f46e5" stroke-width="1.5"/>
-              <circle cx="45" cy="30" r="3.4" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
-              <circle cx="72" cy="30" r="3.2" fill="#4f46e5"/>
+          <!-- 3B. PARALLEL LOWER CARD: EPIC (Epistemic Confidence & Risk Radar, x: 448..598, y: 495..573, w=150, h=78) -->
+          <g id="node-epic" class="stage-node" data-node="epic" transform="translate(448, 495)">
+            <rect x="0" y="0" width="150" height="78" rx="17" fill="url(#epic-grad)" stroke="#5b78a8" stroke-width="1.8" filter="url(#tile-shadow)"/>
+            <!-- Compact NIG Confidence Envelope Icon on Left -->
+            <g transform="translate(13, 14)" fill="none">
+              <path d="M 3 26 Q 19 8, 35 19 T 53 10 L 53 31 Q 37 41, 21 29 T 3 41 Z" fill="#6366f1" fill-opacity="0.18"/>
+              <path d="M 3 26 Q 19 8, 35 19 T 53 10" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+              <path d="M 3 41 Q 19 23, 35 34 T 53 31" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+              <path d="M 3 33.5 Q 19 15.5, 35 26.5 T 53 20.5" stroke="#1e3a5f" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="29" cy="23" r="2.7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
             </g>
-            <text x="63" y="119" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a5f" letter-spacing="0.5">EPIC</text>
+            <text x="105" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a5f" letter-spacing="0.4">EPIC</text>
+            <text x="105" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4f46e5">UQ Guard</text>
           </g>
 
-          <!-- Horizontal Feed Arrow: EPIC -> AI Agent Router -->
-          <g id="arrow-router" class="connector-arrow" data-requires="router">
-            <line x1="754" y1="450" x2="942" y2="450" stroke="#4c6b94" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+          <!-- Parallel Feed Into Router: CVNO -> AI Agent Router -->
+          <g id="arrow-cvno-router" class="connector-arrow" data-requires="router" fill="none">
+            <path d="M 600 426 C 720 426, 820 450, 942 450" stroke="#0891b2" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+          </g>
+
+          <!-- Parallel Feed Into Router: EPIC -> AI Agent Router -->
+          <g id="arrow-epic-router" class="connector-arrow" data-requires="router" fill="none">
+            <path d="M 600 534 C 730 534, 835 496, 945 474" stroke="#5b78a8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
           </g>
         </g>
 
