@@ -393,7 +393,7 @@
   <main class="stage">
     <div class="canvas-wrap">
       <!-- ==================== HORIZONTAL WIDESCREEN IONIC-STEP 7-COLOR PRISM VECTOR (1660 × 900) ==================== -->
-      <svg id="atomicflow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 900" role="img" aria-label="AtomicFlow, AtomicFlow-F, CVNO, EPIC and RSI AI Agent Router Ionic-Step Ecosystem">
+      <svg id="atomicflow-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 900" role="img" aria-label="AtomicFlow, AtomicFlow-F, AtomicFlow-G, CVNO, EPIC, MLIP Data Prep and RSI AI Agent Router Ionic-Step Ecosystem">
         <defs>
           <!-- Soft Shadows & Luminous Glows -->
           <filter id="tile-shadow" x="-18%" y="-18%" width="136%" height="142%">
@@ -442,9 +442,17 @@
             <stop offset="100%" stop-color="#e5ecfa"/>
           </linearGradient>
 
+          <linearGradient id="mlip-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ecfdf5"/>
+            <stop offset="100%" stop-color="#d1fae5"/>
+          </linearGradient>
+
           <!-- Arrowhead Markers (Strictly 7-Color Rainbow Spectrum: R O Y G C B V) -->
           <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+          </marker>
+          <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
           </marker>
           <marker id="arr-ksdft" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4c6b94"/>
@@ -673,18 +681,18 @@
 
           <!-- Arrow 1: input -->
           <g id="arrow-input" class="connector-arrow" data-requires="af_suite">
-            <line x1="170" y1="450" x2="215" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
-            <text x="193" y="435" text-anchor="middle" font-size="15.5" font-weight="500" fill="#334155">input</text>
+            <line x1="170" y1="450" x2="210" y2="450" stroke="#64748b" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+            <text x="190" y="435" text-anchor="middle" font-size="15.5" font-weight="500" fill="#334155">input</text>
           </g>
 
-          <!-- 2. Shared-Trunk Twin Frame: AtomicFlow + AtomicFlow-F (x: 221..377, w=156, h=152) -->
-          <g id="node-af_suite" class="stage-node" data-node="af_suite" transform="translate(221, 374)">
-            <rect x="0" y="0" width="156" height="152" rx="20" fill="url(#af-grad)" stroke="#3b82f6" stroke-width="1.9" filter="url(#af-shadow)"/>
-            <text x="78" y="27" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.9" fill="#1d4ed8">SHARED TRUNK</text>
-            <line x1="22" y1="36" x2="134" y2="36" stroke="#bfdbfe" stroke-width="1.1"/>
+          <!-- 2. Shared-Trunk Suite Frame: AtomicFlow ⇄ AtomicFlow-F → AtomicFlow-G (x: 216..372, y: 342..558, w=156, h=216) -->
+          <g id="node-af_suite" class="stage-node" data-node="af_suite" transform="translate(216, 342)">
+            <rect x="0" y="0" width="156" height="216" rx="20" fill="url(#af-grad)" stroke="#3b82f6" stroke-width="1.9" filter="url(#af-shadow)"/>
+            <text x="78" y="26" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.9" fill="#1d4ed8">SHARED TRUNK</text>
+            <line x1="22" y1="35" x2="134" y2="35" stroke="#bfdbfe" stroke-width="1.1"/>
 
-            <!-- Twin Chip 1: AtomicFlow (Force-Free Quotient-Manifold Flow) -->
-            <g id="node-atomicflow" class="stage-node" data-node="atomicflow" transform="translate(15, 45)">
+            <!-- Chip 1: AtomicFlow (Force-Free Quotient-Manifold Flow) -->
+            <g id="node-atomicflow" class="stage-node" data-node="atomicflow" transform="translate(15, 44)">
               <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#chip-shadow)"/>
               <g transform="translate(10, 10)" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round">
                 <path d="M 2 3 C 4 12, 7 16, 10 17"/>
@@ -694,89 +702,138 @@
               <text x="76" y="25" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0f2b5b">AtomicFlow</text>
             </g>
 
-            <!-- Shared Backbone Indicator -->
+            <!-- Shared Backbone Bidirectional Indicator (AtomicFlow ⇄ AtomicFlow-F) -->
             <g stroke="#3b82f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <line x1="68" y1="88" x2="68" y2="98"/>
-              <polyline points="65,95 68,98 71,95"/>
-              <line x1="88" y1="98" x2="88" y2="88"/>
-              <polyline points="85,91 88,88 91,91"/>
+              <line x1="68" y1="87" x2="68" y2="97"/>
+              <polyline points="65,94 68,97 71,94"/>
+              <line x1="88" y1="97" x2="88" y2="87"/>
+              <polyline points="85,90 88,87 91,90"/>
             </g>
 
-            <!-- Twin Chip 2: AtomicFlow-F (Conservative Force Field -∇E) -->
-            <g id="node-atomicflow_f" class="stage-node" data-node="atomicflow_f" transform="translate(15, 101)">
+            <!-- Chip 2: AtomicFlow-F (Conservative Force Field -∇E) -->
+            <g id="node-atomicflow_f" class="stage-node" data-node="atomicflow_f" transform="translate(15, 100)">
               <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" filter="url(#chip-shadow)"/>
               <g transform="translate(10, 11)" fill="none" stroke="#1d4ed8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M 2 14 Q 10 1, 18 14"/>
                 <line x1="10" y1="5" x2="10" y2="16"/>
                 <polyline points="7,13 10,16 13,13"/>
               </g>
-              <text x="76" y="25" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0f2b5b">AtomicFlow-F</text>
+              <text x="75" y="25" text-anchor="middle" font-size="12.3" font-weight="700" fill="#0f2b5b">AtomicFlow-F</text>
+            </g>
+
+            <!-- Downward Derivation Indicator (AtomicFlow-F → AtomicFlow-G) -->
+            <g id="arrow-f-to-g" class="connector-arrow" data-requires="atomicflow_g" stroke="#059669" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <line x1="78" y1="143" x2="78" y2="157"/>
+              <polyline points="74.5,153.5 78,157.5 81.5,153.5"/>
+            </g>
+
+            <!-- Chip 3: AtomicFlow-G (Derived from -F · Inverse Generative Variant) -->
+            <g id="node-atomicflow_g" class="stage-node" data-node="atomicflow_g" transform="translate(15, 161)">
+              <rect x="0" y="0" width="126" height="40" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" filter="url(#chip-shadow)"/>
+              <g transform="translate(10, 10)" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Inverse Generative Outward Sampling Motif -->
+                <circle cx="10" cy="15" r="2.2" fill="#059669" stroke="none"/>
+                <path d="M 10 13 C 8 9, 5 6, 2.5 3.5"/>
+                <polyline points="2,7 2.2,3.2 6,3.4"/>
+                <path d="M 10 13 C 12 9, 15 6, 17.5 3.5"/>
+                <polyline points="14,3.4 17.8,3.2 18,7"/>
+                <line x1="10" y1="12" x2="10" y2="3"/>
+                <polyline points="7.8,5.4 10,2.8 12.2,5.4"/>
+              </g>
+              <text x="75" y="25" text-anchor="middle" font-size="12.3" font-weight="700" fill="#064e3b">AtomicFlow-G</text>
             </g>
           </g>
 
-          <!-- ===== TRUE PARALLEL FORK FROM SHARED TRUNK (NO FAKE CVNO -> EPIC CHAIN!) ===== -->
+          <!-- ===== TRUE PARALLEL FORK FROM SHARED TRUNK ===== -->
 
           <!-- Branch A (Top Direct Express): AtomicFlow -> Router directly (G*, E equilibrium) -->
           <g id="arrow-direct-relax" class="connector-arrow" data-requires="router" fill="none">
-            <path d="M 379 406 C 414 352, 464 348, 558 348 C 720 348, 840 398, 945 424" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
-            <text x="518" y="339" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="15.5" font-weight="600" fill="#1d4ed8">G*, E</text>
+            <path d="M 374 402 C 402 336, 446 334, 548 334 C 712 334, 838 396, 945 424" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+            <text x="502" y="325" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="15.5" font-weight="600" fill="#1d4ed8">G*, E</text>
           </g>
 
-          <!-- Branch B (Middle Parallel): AtomicFlow-F -> CVNO -->
+          <!-- Branch B (Upper Parallel): AtomicFlow-F -> CVNO -->
           <g id="arrow-to-cvno" class="connector-arrow" data-requires="cvno" fill="none">
-            <path d="M 379 448 C 408 448, 412 426, 442 426" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
+            <path d="M 374 452 C 398 452, 396 406, 418 406" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
           </g>
 
-          <!-- Branch C (Bottom Parallel): Shared Trunk -> EPIC -->
+          <!-- Branch C (Middle Parallel): AtomicFlow-F -> EPIC -->
           <g id="arrow-to-epic" class="connector-arrow" data-requires="epic" fill="none">
-            <path d="M 379 494 C 408 494, 412 532, 442 532" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
+            <path d="M 374 472 C 398 472, 396 504, 418 504" stroke="#64748b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
           </g>
 
-          <!-- 3A. PARALLEL UPPER CARD: CVNO (Continuous-Time Dynamics, x: 448..598, y: 386..464, w=150, h=78) -->
-          <g id="node-cvno" class="stage-node" data-node="cvno" transform="translate(448, 386)">
-            <rect x="0" y="0" width="150" height="78" rx="17" fill="url(#cvno-grad)" stroke="#0891b2" stroke-width="1.8" filter="url(#tile-shadow)"/>
+          <!-- Branch D (Dedicated Lower Service): AtomicFlow-G -> MLIP Data Prep (Standalone) -->
+          <g id="arrow-to-mlip" class="connector-arrow" data-requires="mlip_data" fill="none">
+            <path d="M 374 523 C 395 523, 391 603, 418 603" stroke="#059669" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-emerald)"/>
+          </g>
+
+          <!-- 3A. PARALLEL UPPER CARD: CVNO (Continuous-Time Dynamics, x: 424..578, y: 371..441, w=154, h=70) -->
+          <g id="node-cvno" class="stage-node" data-node="cvno" transform="translate(424, 371)">
+            <rect x="0" y="0" width="154" height="70" rx="16" fill="url(#cvno-grad)" stroke="#0891b2" stroke-width="1.8" filter="url(#tile-shadow)"/>
             <!-- Compact Continuous-Time Rollout Icon on Left -->
-            <g transform="translate(13, 14)" fill="none">
-              <line x1="2" y1="44" x2="54" y2="44" stroke="#0891b2" stroke-width="1.1" stroke-opacity="0.45"/>
-              <path d="M 3 34 C 12 10, 22 10, 30 26 C 38 41, 46 18, 53 11" stroke="#0e7490" stroke-width="2" stroke-linecap="round"/>
-              <path d="M 3 39 C 14 19, 23 20, 31 32 C 39 43, 47 25, 53 20" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="2.5,2" stroke-linecap="round"/>
-              <circle cx="15" cy="18" r="2.5" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
-              <circle cx="30" cy="26" r="2.5" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
-              <circle cx="44" cy="22" r="2.5" fill="#06b6d4" stroke="#0e7490" stroke-width="1.4"/>
+            <g transform="translate(12, 11)" fill="none">
+              <line x1="2" y1="42" x2="52" y2="42" stroke="#0891b2" stroke-width="1.1" stroke-opacity="0.45"/>
+              <path d="M 3 32 C 12 9, 21 9, 29 24 C 37 39, 45 17, 51 10" stroke="#0e7490" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 3 37 C 13 18, 22 19, 30 30 C 38 41, 46 24, 51 19" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="2.5,2" stroke-linecap="round"/>
+              <circle cx="15" cy="17" r="2.4" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
+              <circle cx="29" cy="24" r="2.4" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
+              <circle cx="43" cy="20" r="2.4" fill="#06b6d4" stroke="#0e7490" stroke-width="1.4"/>
             </g>
-            <text x="105" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#164e63" letter-spacing="0.3">CVNO</text>
-            <text x="105" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0e7490">Dynamics</text>
+            <text x="107" y="34" text-anchor="middle" font-size="15.5" font-weight="800" fill="#164e63" letter-spacing="0.3">CVNO</text>
+            <text x="107" y="50" text-anchor="middle" font-size="10.4" font-weight="600" fill="#0e7490">Dynamics</text>
           </g>
 
           <!-- Orthogonal Dashed Sensor Link (EPIC monitors CVNO drift, NOT serial flow!) -->
           <g id="sensor-cvno-epic" class="connector-arrow" data-requires="epic" fill="none">
-            <line x1="523" y1="466" x2="523" y2="492" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3,2.5"/>
-            <polyline points="519,488 523,493 527,488" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="501" y1="443" x2="501" y2="465" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+            <polyline points="497,461 501,466 505,461" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
 
-          <!-- 3B. PARALLEL LOWER CARD: EPIC (Epistemic Confidence & Risk Radar, x: 448..598, y: 495..573, w=150, h=78) -->
-          <g id="node-epic" class="stage-node" data-node="epic" transform="translate(448, 495)">
-            <rect x="0" y="0" width="150" height="78" rx="17" fill="url(#epic-grad)" stroke="#5b78a8" stroke-width="1.8" filter="url(#tile-shadow)"/>
+          <!-- 3B. PARALLEL MIDDLE CARD: EPIC (Epistemic Confidence & Risk Radar, x: 424..578, y: 469..539, w=154, h=70) -->
+          <g id="node-epic" class="stage-node" data-node="epic" transform="translate(424, 469)">
+            <rect x="0" y="0" width="154" height="70" rx="16" fill="url(#epic-grad)" stroke="#5b78a8" stroke-width="1.8" filter="url(#tile-shadow)"/>
             <!-- Compact NIG Confidence Envelope Icon on Left -->
-            <g transform="translate(13, 14)" fill="none">
-              <path d="M 3 26 Q 19 8, 35 19 T 53 10 L 53 31 Q 37 41, 21 29 T 3 41 Z" fill="#6366f1" fill-opacity="0.18"/>
-              <path d="M 3 26 Q 19 8, 35 19 T 53 10" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="2.5,2"/>
-              <path d="M 3 41 Q 19 23, 35 34 T 53 31" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="2.5,2"/>
-              <path d="M 3 33.5 Q 19 15.5, 35 26.5 T 53 20.5" stroke="#1e3a5f" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="29" cy="23" r="2.7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+            <g transform="translate(12, 11)" fill="none">
+              <path d="M 3 24 Q 18 7, 34 18 T 51 9 L 51 29 Q 36 39, 20 27 T 3 39 Z" fill="#6366f1" fill-opacity="0.18"/>
+              <path d="M 3 24 Q 18 7, 34 18 T 51 9" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+              <path d="M 3 39 Q 18 22, 34 32 T 51 29" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="2.5,2"/>
+              <path d="M 3 31.5 Q 18 14.5, 34 25 T 51 19" stroke="#1e3a5f" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="28" cy="21.5" r="2.6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
             </g>
-            <text x="105" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a5f" letter-spacing="0.4">EPIC</text>
-            <text x="105" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4f46e5">UQ Guard</text>
+            <text x="107" y="34" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e3a5f" letter-spacing="0.4">EPIC</text>
+            <text x="107" y="50" text-anchor="middle" font-size="10.4" font-weight="600" fill="#4f46e5">UQ Guard</text>
+          </g>
+
+          <!-- 3C. DEDICATED STANDALONE SERVICE CARD: MLIP Data Prep (Exclusively served by AtomicFlow-G, x: 424..578, y: 568..638, w=154, h=70) -->
+          <g id="node-mlip_data" class="stage-node" data-node="mlip_data" transform="translate(424, 568)">
+            <rect x="0" y="0" width="154" height="70" rx="16" fill="url(#mlip-grad)" stroke="#059669" stroke-width="1.8" filter="url(#tile-shadow)"/>
+            <!-- Compact Inverse MLIP Dataset Stack + Sampling Icon on Left -->
+            <g transform="translate(13, 12)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Stacked Dataset Cylinders -->
+              <ellipse cx="22" cy="12" rx="14" ry="5" fill="#10b981" fill-opacity="0.22" stroke="#047857" stroke-width="1.5"/>
+              <path d="M 8 12 L 8 23 C 8 25.8, 14.3 28, 22 28 C 29.7 28, 36 25.8, 36 23 L 36 12" stroke="#047857" stroke-width="1.5"/>
+              <path d="M 8 23 L 8 34 C 8 36.8, 14.3 39, 22 39 C 29.7 39, 36 36.8, 36 34 L 36 23" stroke="#047857" stroke-width="1.5"/>
+              <path d="M 10 18.2 C 13.2 20.1, 17.4 21, 22 21 C 26.6 21, 30.8 20.1, 34 18.2" stroke="#10b981" stroke-width="1.15" stroke-dasharray="2,2"/>
+              <!-- Inverse Crystal Sample Points Entering Dataset -->
+              <circle cx="44" cy="12" r="2.6" fill="#34d399" stroke="#047857" stroke-width="1.2"/>
+              <circle cx="47" cy="24" r="2.4" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+              <circle cx="43" cy="35" r="2.6" fill="#10b981" stroke="#047857" stroke-width="1.2"/>
+              <line x1="41" y1="14" x2="37.5" y2="16" stroke="#059669" stroke-width="1.2"/>
+              <line x1="44" y1="24" x2="38" y2="24" stroke="#059669" stroke-width="1.2"/>
+              <line x1="40.5" y1="33.5" x2="37.5" y2="31.5" stroke="#059669" stroke-width="1.2"/>
+            </g>
+            <text x="108" y="34" text-anchor="middle" font-size="14.2" font-weight="800" fill="#064e3b" letter-spacing="0.1">MLIP Data</text>
+            <text x="108" y="50" text-anchor="middle" font-size="10.2" font-weight="600" fill="#047857">Inverse Prep</text>
           </g>
 
           <!-- Parallel Feed Into Router: CVNO -> AI Agent Router -->
           <g id="arrow-cvno-router" class="connector-arrow" data-requires="router" fill="none">
-            <path d="M 600 426 C 720 426, 820 450, 942 450" stroke="#0891b2" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+            <path d="M 580 406 C 710 406, 818 446, 942 446" stroke="#0891b2" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
           </g>
 
           <!-- Parallel Feed Into Router: EPIC -> AI Agent Router -->
           <g id="arrow-epic-router" class="connector-arrow" data-requires="router" fill="none">
-            <path d="M 600 534 C 730 534, 835 496, 945 474" stroke="#5b78a8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
+            <path d="M 580 504 C 722 504, 832 490, 945 474" stroke="#5b78a8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-ksdft)"/>
           </g>
         </g>
 
@@ -1130,7 +1187,7 @@
     (function () {
       // =========================================================================
       // IONIC-STEP ECOSYSTEM BUILD PROGRESS (Add IDs as modules are completed)
-      // Core stages:   'init_crystal', 'af_suite', 'atomicflow', 'atomicflow_f', 'cvno', 'epic', 'router'
+      // Core stages:   'init_crystal', 'af_suite', 'atomicflow', 'atomicflow_f', 'atomicflow_g', 'cvno', 'epic', 'mlip_data', 'router'
       // 1. Red    (Thermo):     'convex_hull', 'phase_diag', 'melting'
       // 2. Orange (Relaxation): 'relax', 'cell_stress', 'symmetry', 'eos', 'polymorph'
       // 3. Yellow (Kinetics):   'neb', 'diffusion', 'reaction'
@@ -1144,8 +1201,10 @@
         'af_suite',
         'atomicflow',
         'atomicflow_f',
+        'atomicflow_g',
         'cvno',
         'epic',
+        'mlip_data',
         'convex_hull',
         'relax',
         'nvt_md',
@@ -1197,7 +1256,7 @@
       function isNodeLit(id) {
         if (viewMode === 'vision') return true;
         if (id === 'af_suite') {
-          return COMPLETED.has('af_suite') || COMPLETED.has('atomicflow') || COMPLETED.has('atomicflow_f');
+          return COMPLETED.has('af_suite') || COMPLETED.has('atomicflow') || COMPLETED.has('atomicflow_f') || COMPLETED.has('atomicflow_g');
         }
         return COMPLETED.has(id);
       }
