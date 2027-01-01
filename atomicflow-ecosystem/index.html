@@ -346,6 +346,91 @@
         padding: 12px 16px 4px;
       }
     }
+
+    /* ==================== SEAMLESS DARK STUDIO & EMBED MODE (?theme=dark&embed=1) ==================== */
+    body.is-embed .topbar {
+      padding: 10px 18px 0;
+      justify-content: flex-end;
+    }
+    body.is-embed .topbar-left {
+      display: none;
+    }
+    body.is-embed .stage {
+      padding: 0 14px 14px;
+    }
+
+    body.theme-dark {
+      background: #080b12;
+      color: #f1f5f9;
+      color-scheme: dark;
+    }
+    body.theme-dark .nav-back {
+      color: #94a3b8;
+    }
+    body.theme-dark .nav-back:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    body.theme-dark .eco-switch,
+    body.theme-dark .mode-switch {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    body.theme-dark .eco-tab,
+    body.theme-dark .mode-btn {
+      color: #94a3b8;
+    }
+    body.theme-dark .eco-tab:hover,
+    body.theme-dark .mode-btn:hover {
+      color: #f8fafc;
+    }
+    body.theme-dark .eco-tab.active,
+    body.theme-dark .mode-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      box-shadow: none;
+    }
+    body.theme-dark .tour-toggle {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+    body.theme-dark .tour-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    body.theme-dark .tour-toggle.playing {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+    }
+    body.theme-dark .prop-node text,
+    body.theme-dark .domain-label {
+      stroke: #080b12;
+      stroke-width: 4.5px;
+    }
+    body.theme-dark .stage-node.is-unbuilt,
+    body.theme-dark .prop-node.is-unbuilt {
+      filter: grayscale(100%) brightness(0.65);
+      opacity: 0.42;
+    }
+    body.theme-dark .domain-label.is-unbuilt,
+    body.theme-dark .spoke-trunk.is-unbuilt,
+    body.theme-dark .branch-path.is-unbuilt,
+    body.theme-dark .junction-dot.is-unbuilt,
+    body.theme-dark .connector-arrow.is-unbuilt,
+    body.theme-dark .rainbow-bridge.is-unbuilt {
+      filter: grayscale(100%) brightness(0.7);
+      opacity: 0.28;
+    }
+    body.theme-dark #layer-hub.is-unbuilt {
+      filter: grayscale(100%) brightness(0.65);
+      opacity: 0.45;
+    }
+    body.theme-dark .prop-node:not(.is-unbuilt):hover .tile-bg {
+      filter: brightness(1.18);
+    }
+
   </style>
 </head>
 <body>
@@ -1506,6 +1591,175 @@
           if (targetProp) activateRoute(d, targetProp);
         });
       });
+
+
+      // ==================== NATIVE DARK STUDIO THEME (?theme=dark&embed=1) ====================
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('embed') === '1') {
+        document.body.classList.add('is-embed');
+      }
+      if (urlParams.get('theme') === 'dark') {
+        document.body.classList.add('theme-dark');
+        const svgRoot = document.querySelector('svg[id$="-fig"]');
+        if (svgRoot) {
+          // 1. Canvas background -> Deep Obsidian matching outer stage
+          const bgRect = svgRoot.querySelector('rect[width="1660"][height="900"]');
+          if (bgRect) bgRect.setAttribute('fill', '#080b12');
+
+          // 2. Dark-glass linear gradients for pipeline stages
+          const darkGrads = {
+            'crystal-grad':  ['#141c2c', '#0e1420'],
+            'deepaw-grad':   ['#102140', '#0b162c'],
+            'af-grad':       ['#102140', '#0b162c'],
+            'ksofflow-grad': ['#0b2633', '#081b25'],
+            'cvno-grad':     ['#0b2633', '#081b25'],
+            'aiscf-grad':    ['#171e38', '#101529'],
+            'epic-grad':     ['#171e38', '#101529'],
+            'mlip-grad':     ['#092920', '#061d17']
+          };
+          Object.entries(darkGrads).forEach(([id, [c0, c1]]) => {
+            const g = svgRoot.querySelector('#' + id);
+            if (!g) return;
+            const stops = g.querySelectorAll('stop');
+            if (stops[0]) stops[0].setAttribute('stop-color', c0);
+            if (stops[1]) stops[1].setAttribute('stop-color', c1);
+          });
+
+          // 3. Concentric rings & junction halos
+          svgRoot.querySelectorAll('g[stroke="#e9eef5"]').forEach(el => {
+            el.setAttribute('stroke', 'rgba(148,163,184,0.14)');
+          });
+          const juncLayer = svgRoot.querySelector('#layer-junctions');
+          if (juncLayer) juncLayer.setAttribute('stroke', '#080b12');
+
+          // 4. Rainbow arches brighter on dark & readable labels
+          svgRoot.querySelectorAll('#rainbow-bridge g[opacity="0.27"]').forEach(el => {
+            el.setAttribute('opacity', '0.38');
+          });
+          svgRoot.querySelectorAll('#rainbow-bridge text').forEach(el => {
+            el.setAttribute('fill', '#94a3b8');
+          });
+
+          // 5. Remap light-mode pastel fills & dark ink strokes inside pipeline & tiles (skip golden central hub)
+          const fillMap = {
+            '#fde2e7': '#2c101a',
+            '#ffedd5': '#2c170b',
+            '#fed7aa': '#3a1d0d',
+            '#fff7ed': '#2c170b',
+            '#fef3c7': '#291f08',
+            '#d4f3e3': '#0b261b',
+            '#d0f4f1': '#092427',
+            '#dbeafe': '#0e1d3a',
+            '#ede2fb': '#1e1236',
+            '#e2e8f0': '#1e293b',
+            '#1e293b': '#f1f5f9',
+            '#0f172a': '#f8fafc',
+            '#0f2b5b': '#e0f2fe',
+            '#164e63': '#cffafe',
+            '#1e3a5f': '#e0e7ff',
+            '#064e3b': '#d1fae5',
+            '#334155': '#cbd5e1',
+            '#475569': '#94a3b8',
+            '#1d4ed8': '#60a5fa',
+            '#0e7490': '#22d3ee',
+            '#047857': '#34d399',
+            '#4f46e5': '#a5b4fc',
+            '#7c2d12': '#fdba74',
+            '#c2410c': '#fb923c',
+            '#9f1d35': '#fda4af',
+            '#9a3412': '#fdba74',
+            '#854d0e': '#fde047',
+            '#166534': '#6ee7b7',
+            '#115e59': '#5eead4',
+            '#1e40af': '#93c5fd',
+            '#53298c': '#c4b5fd',
+            '#dc3f5b': '#fb7185',
+            '#e06b1f': '#fb923c',
+            '#b88205': '#facc15',
+            '#25965e': '#34d399',
+            '#0d9488': '#2dd4bf',
+            '#2574c7': '#60a5fa',
+            '#7c4ec4': '#c084fc'
+          };
+
+          const strokeMap = {
+            '#334155': '#cbd5e1',
+            '#1e293b': '#e2e8f0',
+            '#64748b': '#94a3b8',
+            '#9f1d35': '#fda4af',
+            '#9a3412': '#fdba74',
+            '#854d0e': '#fde047',
+            '#166534': '#6ee7b7',
+            '#115e59': '#5eead4',
+            '#155e75': '#67e8f9',
+            '#1e40af': '#93c5fd',
+            '#53298c': '#c4b5fd',
+            '#1e3a5f': '#c7d2fe',
+            '#0e7490': '#22d3ee',
+            '#047857': '#34d399',
+            '#1d4ed8': '#60a5fa',
+            '#bfdbfe': 'rgba(147,197,253,0.28)',
+            '#c7d5ea': 'rgba(165,180,252,0.28)',
+            '#e87a8f': '#f43f5e',
+            '#f19b5c': '#f97316',
+            '#e5be45': '#eab308',
+            '#5ec290': '#10b981',
+            '#5ac6bc': '#14b8a6',
+            '#69a5e6': '#3b82f6',
+            '#a47ee0': '#8b5cf6'
+          };
+
+          svgRoot.querySelectorAll('#layer-pipeline *, #layer-tiles *, #layer-headers *').forEach(el => {
+            const f = (el.getAttribute('fill') || '').toLowerCase();
+            if (f === '#ffffff') {
+              // White inner chips inside SHARED TRUNK / AISCF become translucent dark glass; small white icon dots become crisp slate
+              const tag = el.tagName.toLowerCase();
+              if (tag === 'rect') {
+                el.setAttribute('fill', '#13223d');
+              } else if (tag === 'circle') {
+                el.setAttribute('fill', '#0f172a');
+              }
+            } else if (fillMap[f]) {
+              el.setAttribute('fill', fillMap[f]);
+            }
+
+            const st = (el.getAttribute('stroke') || '').toLowerCase();
+            if (strokeMap[st]) {
+              el.setAttribute('stroke', strokeMap[st]);
+            }
+          });
+
+          // Soften branch dashed lines slightly for dark background while keeping vivid color
+          const darkBranchColors = {
+            '#f0a3b2': '#9f2c43',
+            '#f5b88a': '#a84f18',
+            '#ebd27a': '#946e0b',
+            '#8fd6b2': '#1c7046',
+            '#8cd6cf': '#106e66',
+            '#93c0f0': '#1f5799',
+            '#c2a8eb': '#603c9c'
+          };
+          svgRoot.querySelectorAll('.branch-path').forEach(br => {
+            const st = (br.getAttribute('stroke') || '').toLowerCase();
+            if (darkBranchColors[st]) br.setAttribute('stroke', darkBranchColors[st]);
+          });
+
+          // Also update ORIG_STROKES / DOMAIN_STYLE light colors so clicking routes keeps dark-mode strokes
+          if (typeof ORIG_STROKES === 'object') {
+            Object.assign(ORIG_STROKES, {
+              thermo: '#f43f5e', relaxation: '#f97316', kinetics: '#eab308',
+              anharmonic: '#10b981', defects: '#14b8a6', dynamics: '#3b82f6', uq: '#8b5cf6',
+              thermal: '#f43f5e', electronic: '#f97316', optical: '#eab308',
+              mechanical: '#10b981', surface: '#14b8a6', transport: '#3b82f6', magnetic: '#8b5cf6'
+            });
+          }
+          if (typeof DOMAIN_STYLE === 'object') {
+            Object.values(DOMAIN_STYLE).forEach(ds => {
+              if (darkBranchColors[ds.light]) ds.light = darkBranchColors[ds.light];
+            });
+          }
+        }
+      }
 
       const params = new URLSearchParams(window.location.search);
       setViewMode(params.get('view') === 'vision' ? 'vision' : 'current');
